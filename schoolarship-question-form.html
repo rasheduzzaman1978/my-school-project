@@ -280,12 +280,12 @@
 
 <script>
   // images list
-  let images = [
-    'schoolarship-question-form/1.jpeg',
-    'schoolarship-question-form/2.jpeg',
-    'schoolarship-question-form/3.jpeg',
-    'schoolarship-question-form/4.jpeg',
-    'schoolarship-question-form/5.jpeg'
+ let pdfFiles = [
+    'schoolarship-question-form/1.pdf',
+    'schoolarship-question-form/2.pdf',
+    'schoolarship-question-form/3.pdf',
+    'schoolarship-question-form/4.pdf',
+    'schoolarship-question-form/5.pdf'
 ];
 
   let currentIndex = 0;
@@ -297,7 +297,7 @@
     modal.setAttribute('aria-hidden','false');
     modalImage.src = src;
     modalImage.classList.remove('zoomed'); // reset zoom
-    currentIndex = images.indexOf(src);
+    currentIndex = pdfFiles.indexOf(src);
     if(currentIndex === -1) currentIndex = 0;
   }
   function closeModal() {
