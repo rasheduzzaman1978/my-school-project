@@ -213,3 +213,22 @@
 function closeForm() {
   document.getElementById("advice-form").style.display = "none";
 }
+
+
+// =====================================
+// NOTICE MARQUEE
+// =====================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const noticeTrack = document.getElementById("noticeTrack");
+
+    if (!noticeTrack) return;
+
+    // Original notice content
+    const originalContent = noticeTrack.innerHTML;
+
+    // Duplicate content for continuous scrolling
+    noticeTrack.innerHTML = originalContent + originalContent;
+
+});

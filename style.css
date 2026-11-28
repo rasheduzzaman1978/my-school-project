@@ -471,3 +471,67 @@ header{
 }
 
 @media (prefers-reduced-motion:reduce){#backToTop{transition:none!important}}
+
+
+
+/* =====================================
+   NOTICE MARQUEE BELOW NAVIGATION BAR
+===================================== */
+
+.notice-marquee {
+    width: 100%;
+    overflow: hidden;
+    background: #fff3cd;
+    border-top: 1px solid #ffc107;
+    border-bottom: 1px solid #ffc107;
+    padding: 12px 0;
+    white-space: nowrap;
+    position: relative;
+    box-sizing: border-box;
+}
+
+.notice-track {
+    display: flex;
+    width: max-content;
+    animation: noticeScroll 45s linear infinite;
+    will-change: transform;
+}
+
+.notice-item {
+    display: inline-block;
+    flex-shrink: 0;
+    padding-right: 80px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: #b30000;
+}
+
+/* Continuous Scrolling Animation */
+@keyframes noticeScroll {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Pause on Mouse Hover */
+.notice-marquee:hover .notice-track {
+    animation-play-state: paused;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+
+    .notice-marquee {
+        padding: 10px 0;
+    }
+
+    .notice-item {
+        font-size: 14px;
+        padding-right: 50px;
+    }
+}
