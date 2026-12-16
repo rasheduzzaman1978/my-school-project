@@ -1027,29 +1027,52 @@ function renderSheet(rec,selection){
 
   const grand=totals.reduce((sum,item)=>sum+item.total,0);
 
-  const perStudent=new Map();
+  // সব শ্রেণির ক্ষেত্রেই ক ও খ—দুই শাখার শিক্ষার্থীদের
+  // তিন পরীক্ষার সম্মিলিত নম্বরের ভিত্তিতে মেধাক্রম হবে।
+  const combineSections = true;
+  const perStudent = new Map();
 
   records.forEach(r=>{
    if(
     canonicalClass(r["শ্রেণি"])!==klass||
-    normalize(r["শাখা"])!==section||
+    (!combineSections && normalize(r["শাখা"])!==section)||
     bnToEn(r["শিক্ষাবর্ষ"])!==bnToEn(year)||
     !exams.includes(getRecordExam(r))
    )return;
 
    const studentRoll=bnToEn(r["রোল"]);
+   const studentSection=normalize(r["শাখা"]);
 
    if(!studentRoll)return;
 
-   perStudent.set(
-    studentRoll,
-    (perStudent.get(studentRoll)||0)+getRecordTotal(r)
-   );
+   // ক ও খ শাখায় একই রোল থাকলেও যেন আলাদা শিক্ষার্থী হিসেবে গণনা হয়।
+   const studentKey=combineSections
+    ? `${studentSection}-${studentRoll}`
+    : studentRoll;
+
+   if(!perStudent.has(studentKey)){
+    perStudent.set(studentKey,{});
+   }
+
+   const student=perStudent.get(studentKey);
+   const examName=getRecordExam(r);
+
+   // একই শিক্ষার্থীর একই পরীক্ষার একাধিক রেকর্ড থাকলে প্রথমটি নেওয়া হবে।
+   if(student[examName]===undefined){
+    student[examName]=getRecordTotal(r);
+   }
   });
 
-  const merit=perStudent.size?
-   calcMeritRank([...perStudent.values()],grand):
-   "";
+  // তিনটি পরীক্ষার নম্বর পাওয়া শিক্ষার্থীদের সম্মিলিত মোট নম্বর।
+  const combinedTotals=[...perStudent.values()]
+   .filter(student=>exams.every(ex=>student[ex]!==undefined))
+   .map(student=>
+    exams.reduce((sum,ex)=>sum+student[ex],0)
+   );
+
+  const merit=combinedTotals.length
+   ? calcMeritRank(combinedTotals,grand)
+   : "";
 
   const examTotalRow=document.createElement("tr");
 
@@ -1080,7 +1103,7 @@ function renderSheet(rec,selection){
   meritRow.className="merit-row";
 
   meritRow.innerHTML=
-   `<td><strong>মেধাক্রম</strong></td>`+
+   `<td><strong>তিন পরীক্ষার সম্মিলিত মেধাক্রম</strong></td>`+
    `<td colspan="${exams.length}"><strong>${merit===""?"—":toBnDigits(merit)}</strong></td>`;
 
   foot.append(
