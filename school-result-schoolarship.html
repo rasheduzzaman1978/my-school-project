@@ -13,6 +13,56 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
+        /* ===== RESULT PUBLICATION CONTROL ===== */
+
+    .publication-notice {
+      display: none;
+      max-width: 850px;
+      margin: 50px auto;
+      padding: 45px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #DDF6D2, #C8E6C9);
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0,0,0,.10);
+      color: #113D43;
+    }
+
+    .publication-notice h2 {
+      color: #00695c;
+      margin-bottom: 15px;
+      font-size: 25px;
+    }
+
+    .publication-notice p {
+      font-size: 17px;
+      margin: 8px 0;
+      line-height: 1.8;
+    }
+
+    .publication-notice .notice-icon {
+      font-size: 45px;
+      margin-bottom: 15px;
+    }
+
+    .hide-results {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .publication-notice {
+        margin: 25px 12px;
+        padding: 35px 15px;
+      }
+
+      .publication-notice h2 {
+        font-size: 21px;
+      }
+
+      .publication-notice p {
+        font-size: 15px;
+      }
+    }
     * {
       margin: 0;
       padding: 0;
@@ -633,6 +683,29 @@
 
   </nav>
 
+      <!-- ===== RESULT NOT PUBLISHED NOTICE ===== -->
+
+    <div id="publicationNotice" class="publication-notice">
+
+      <div class="notice-icon">📢</div>
+
+      <h2>পরীক্ষার ফলাফল এখনো প্রকাশিত হয়নি</h2>
+
+      <p>
+        আমাদের বিদ্যালয়ের পরীক্ষার ফলাফল প্রকাশের কাজ চলছে।
+      </p>
+
+      <p>
+        ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।
+      </p>
+
+      <p><strong>ধন্যবাদান্তে</strong></p>
+      <p>প্রধান শিক্ষক</p>
+      <p>
+        গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়
+      </p>
+
+    </div>
 
   <!-- ===== RESULT SECTION ===== -->
   <section class="main-section" id="results">
@@ -774,27 +847,27 @@
 
                     <div class="class-list">
 
-                      <a href="results-pdf/Class 1 Result 2026..pdf"
+                      <a href="results-pdf/Class 1 Result 2026.pdf"
                          target="_blank" rel="noopener">
                         <span class="badge">১ম</span> শ্রেণি
                       </a>
 
-                      <a href="results-pdf/Class 2 Result 2026..pdf"
+                      <a href="results-pdf/Class 2 Result 2026.pdf"
                          target="_blank" rel="noopener">
                         <span class="badge">২য়</span> শ্রেণি
                       </a>
 
-                      <a href="results-pdf/Class 3 Result 2026..pdf"
+                      <a href="results-pdf/Class 3 Result 2026.pdf"
                          target="_blank" rel="noopener">
                         <span class="badge">৩য়</span> শ্রেণি
                       </a>
 
-                      <a href="results-pdf/Class 4 Result 2026..pdf"
+                      <a href="results-pdf/Class 4 Result 2026.pdf"
                          target="_blank" rel="noopener">
                         <span class="badge">৪র্থ</span> শ্রেণি
                       </a>
 
-                      <a href="results-pdf/Class 5 Result 2026..pdf"
+                      <a href="results-pdf/Class 5 Result 2026.pdf"
                          target="_blank" rel="noopener">
                         <span class="badge">৫ম</span> শ্রেণি
                       </a>
@@ -862,6 +935,33 @@
 
   <!-- ===== JAVASCRIPT ===== -->
   <script>
+          /* =======RESULT PUBLICATION CONTROL======= */
+
+      // false = ফলাফল প্রকাশিত হয়নি
+      // true  = ফলাফল প্রকাশিত হয়েছে
+
+      const RESULT_PUBLISHED = false;
+
+      const resultSection = document.getElementById('results');
+      const publicationNotice = document.getElementById('publicationNotice');
+
+      if (RESULT_PUBLISHED) {
+
+        // ফলাফল পেজ দেখাবে
+        resultSection.classList.remove('hide-results');
+
+        // প্রকাশ না হওয়ার বার্তা লুকাবে
+        publicationNotice.style.display = 'none';
+
+      } else {
+
+        // সম্পূর্ণ ফলাফল পেজ লুকাবে
+        resultSection.classList.add('hide-results');
+
+        // প্রকাশ না হওয়ার বার্তা দেখাবে
+        publicationNotice.style.display = 'block';
+
+      }
 
     /* ===== Navbar ===== */
 

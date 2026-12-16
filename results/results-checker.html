@@ -638,6 +638,10 @@ th{
 
 "use strict";
 
+// ফলাফল প্রকাশের সুইচ:
+// আপাতত false রাখুন। ফলাফল প্রকাশের দিন true করুন।
+const RESULT_PUBLISHED = false;
+
 const $=id=>document.getElementById(id);
 
 const SCHOOL_NAME="গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়";
@@ -756,7 +760,13 @@ async function loadData(){
  );
 }
 
-loadData();
+if (RESULT_PUBLISHED) {
+  loadData();
+} else {
+  $("controlsCard").classList.add("hide");
+  $("publicationNotice").classList.remove("hide");
+  setStatus("warn", "ফলাফল এখনো প্রকাশিত হয়নি", "ফলাফল প্রকাশের জন্য অপেক্ষা করুন-ধন্যবাদ।");
+}
 
 /* আগের ফলাফল পরিষ্কার */
 function clearRenderedResult(){
