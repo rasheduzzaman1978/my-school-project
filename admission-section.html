@@ -595,19 +595,13 @@
                   <label for="class" class="required">যে শ্রেণিতে ভর্তি হতে ইচ্ছুক</label>
                   <select id="class" name="class" required>
                     <option value="">নির্বাচন করুন</option>
-                    <option value="play">প্লে</option>
-                    <option value="nursery">নার্সারি</option>
-                    <option value="kg">কেজি</option>
+                    <option value="play">৪+</option>
+                    <option value="nursery">৫+</option>
                     <option value="1">১ম শ্রেণী</option>
                     <option value="2">২য় শ্রেণী</option>
                     <option value="3">৩য় শ্রেণী</option>
                     <option value="4">৪র্থ শ্রেণী</option>
                     <option value="5">৫ম শ্রেণী</option>
-                    <option value="6">৬ষ্ঠ শ্রেণী</option>
-                    <option value="7">৭ম শ্রেণী</option>
-                    <option value="8">৮ম শ্রেণী</option>
-                    <option value="9">৯ম শ্রেণী</option>
-                    <option value="10">১০ম শ্রেণী</option>
                   </select>
                   <div class="error" id="classError">ক্লাস নির্বাচন করুন</div>
                 </div>
@@ -702,7 +696,7 @@
               <h3>প্রয়োজনীয় কাগজপত্র</h3>
               <p style="margin-bottom:15px">নিচের কাগজপত্রগুলো ভর্তির সময় জমা দিতে হবে:</p>
               <ul style="margin-left:20px; margin-bottom:20px;">
-                <li>ছাত্র/ছাত্রীর স্কু্লড্রেস পরিহিত ১ কপি পাসপোর্ট সাইজের ছবি</li>
+                <li>ছাত্র/ছাত্রীর স্কুলড্রেস পরিহিত ১ কপি পাসপোর্ট সাইজের ছবি</li>
                 <li>জন্ম নিবন্ধন সনদপত্রের ফটোকপি</li>
                 <li>পূর্ববর্তী ক্লাসের progress report (যদি থাকে)</li>
                 <li>পিতামাতার জাতীয় পরিচয়পত্রের ফটোকপি</li>
@@ -737,16 +731,16 @@
           <p><i class="fas fa-map-marker-alt" style="color:var(--primary); width:20px;"></i> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
           <p>
             <i class="fas fa-phone" style="color:var(--primary); width:20px;"></i>
-            <a href="tel:01718724414" style="color:inherit;">০১৭১৮-৭২৪৪১৪</a>
+            <a href="tel:01716651946" style="color:inherit;">01716651946</a>
           </p>
           <p>
             <i class="fas fa-envelope" style="color:var(--primary); width:20px;"></i>
             <a href="mailto:ggps1929@gmail.com" style="color:inherit;">ggps1929@gmail.com</a>
           </p>
           <div class="btn-container">
-            <a class="btn btn-primary" href="tel:01718724414"><i class="fas fa-phone"></i> কল করুন</a>
+            <a class="btn btn-primary" href="tel:01716651946"><i class="fas fa-phone"></i> কল করুন</a>
             <a class="btn btn-outline" href="mailto:ggps1929@gmail.com"><i class="fas fa-envelope"></i> ইমেইল</a>
-            <a class="btn btn-outline" href="https://wa.me/8801718724414" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a class="btn btn-outline" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
           </div>
         </div>
 
@@ -760,10 +754,8 @@
 
         <div class="info-item">
           <h4>ভর্তি ফি</h4>
-          <p>প্লে - ২য় শ্রেণি: ৫০০ টাকা</p>
-          <p>৩য় - ৫ম শ্রেণি: ৬০০ টাকা</p>
-          <p>৬ষ্ঠ - ৮ম শ্রেণি: ৭০০ টাকা</p>
-          <p>৯ম - ১০ম শ্রেণি: ৮০০ টাকা</p>
+          <p>প্লে - ২য় শ্রেণি: ০০ টাকা</p>
+          <p>৩য় - ৫ম শ্রেণি: ০০ টাকা</p>
         </div>
       </aside>
     </div>
@@ -943,7 +935,7 @@
     function mapVal(k, v){
       if(k==='gender') return v==='male' ? 'পুরুষ' : v==='female' ? 'মহিলা' : v==='other' ? 'অন্যান্য' : '';
       if(k==='class'){
-        const m = { play:'প্লে', nursery:'নার্সারি', kg:'কেজি', 1:'১ম শ্রেণী', 2:'২য় শ্রেণী', 3:'৩য় শ্রেণী', 4:'৪র্থ শ্রেণী', 5:'৫ম শ্রেণী', 6:'৬ষ্ঠ শ্রেণী', 7:'৭ম শ্রেণী', 8:'৮ম শ্রেণী', 9:'৯ম শ্রেণী', 10:'১০ম শ্রেণী' };
+        const m = { play:'৪+', nursery:'৫+', 1:'১ম শ্রেণী', 2:'২য় শ্রেণী', 3:'৩য় শ্রেণী', 4:'৪র্থ শ্রেণী', 5:'৫ম শ্রেণী', 6:'৬ষ্ঠ শ্রেণী', 7:'৭ম শ্রেণী', 8:'৮ম শ্রেণী', 9:'৯ম শ্রেণী', 10:'১০ম শ্রেণী' };
         return m[v] || '';
       }
       if(k==='bloodGroup' && !v) return 'নাই';

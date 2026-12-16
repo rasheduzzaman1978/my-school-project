@@ -18,7 +18,8 @@
     font-family:"Noto Sans Bengali","SutonnyMJ","Kalpurush",Arial,sans-serif;
     background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
     min-height:100vh; line-height:1.6; color:#113D43;
-    font-size:18px; /* ডিফল্ট ফন্ট সাইজ */
+    font-size:18px;
+    overflow-x:hidden;
   }
 
   /* ===== NAVBAR ===== */
@@ -71,7 +72,7 @@
   .search-box button:hover{background:linear-gradient(135deg,#FF9800,#F57C00); transform:scale(1.05)}
 
   /* Hamburger */
-  .menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1)}
+  .menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1); border:none}
   .menu-toggle:hover{background:rgba(255,255,255,.2); transform:scale(1.1)}
   .menu-toggle.rotated{transform:rotate(180deg); transition:transform .3s ease}
 
@@ -87,14 +88,21 @@
     box-shadow:0 6px 18px rgba(76,175,80,.28);
     z-index:3500;
   }
-  .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
+  .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35)}
 
   /* ===== RESPONSIVE ===== */
+  @media (max-width:1200px){
+    .main-section{
+      margin-left:16px;
+      margin-right:16px;
+    }
+  }
+
   @media (max-width:1024px){
     .search-box input{width:150px}
     .nav_bar a{font-size:16px; padding:10px 12px}
     .dropdown-content{min-width:180px}
-    body{font-size:16px;}
+    body{font-size:16px}
   }
 
   @media (max-width:768px){
@@ -114,8 +122,8 @@
     }
     .nav_bar.active a{transform:translateX(0); opacity:1}
 
-    .dropdown{width:80%;}
-    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.1); margin:5px 0; border-radius:8px; transform:none; opacity:1; transition:none;}
+    .dropdown{width:80%}
+    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.1); margin:5px 0; border-radius:8px; transform:none; opacity:1; transition:none}
     .dropdown.active .dropdown-content{display:block}
     .dropdown-content a{padding:10px 15px; text-align:center; font-size:14px}
 
@@ -131,152 +139,138 @@
     .search-box{width:80%; margin:15px 0 10px; opacity:0; transform:translateY(-20px); transition:all .3s ease; position:static; right:auto; top:auto}
     .nav_bar.active .search-box{opacity:1; transform:translateY(0); transition-delay:.5s}
     .search-box input{flex:1; width:auto}
-    body{font-size:15px;}
-    .main-section{padding:18px 6px;}
-    .section-main-header{font-size:22px;}
-    .section-box h3{font-size:18px;}
-    .section-box p{font-size:15px;}
+    body{font-size:15px}
+    .main-section{padding:18px 6px}
+    .section-main-header{font-size:22px}
+    .section-box h3{font-size:18px}
+    .section-box p{font-size:15px}
+  }
+
+  @media (max-width:600px){
+    .main-section{
+      margin-left:6px;
+      margin-right:6px;
+      padding:18px 6px;
+    }
   }
 
   @media (max-width:480px){
-    .gallery-buttons a {
+    .gallery-buttons a{
       padding:10px 15px;
       font-size:13px;
     }
-    .section-main-header{font-size:18px;}
-    .section-box h3{font-size:15px;}
-    .section-box p{font-size:13px;}
-    body{font-size:13px;}
+    .section-main-header{font-size:18px}
+    .section-box h3{font-size:15px}
+    .section-box p{font-size:13px}
+    body{font-size:13px}
   }
 
-  /* Animations (fade only; header removed) */
+  @media (max-width:320px){
+    .gallery-buttons a{
+      min-width:90%;
+      padding:8px 10px;
+      font-size:12px;
+    }
+    .main-section{padding:8px 2px}
+    .section-main-header{font-size:15px}
+    .section-box h3{font-size:12px}
+    .section-box p{font-size:11px}
+    body{font-size:11px}
+  }
+
+  /* Animations */
   @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
 
   @media (prefers-reduced-motion: reduce){
-    .nav_bar a, .dropdown-content, .search-box, .menu-toggle {transition:none !important}
+    .nav_bar a, .dropdown-content, .search-box, .menu-toggle{transition:none !important}
   }
 
   /* ===== Sections ===== */
-  .main-section {
-    background: #fff;
-    border-radius: 12px;
-    padding: 30px 40px;
-    box-shadow: 0 4px 20px rgba(0,0,0,.1);
-    display: flex;
-    flex-direction: column;
-    gap: 30px;
-    margin: 30px auto;
-    max-width: 1200px;
-    width: 100%;
+  .main-section{
+    background:#fff;
+    border-radius:12px;
+    padding:30px 40px;
+    box-shadow:0 4px 20px rgba(0,0,0,.1);
+    display:flex;
+    flex-direction:column;
+    gap:30px;
+    margin:30px auto;
+    max-width:1200px;
+    width:100%;
   }
   .section-main-header{display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#1a4b5f;border-bottom:3px solid #3498db;padding-bottom:12px;margin-bottom:8px;background:linear-gradient(to right,#eaf6ff,#fff);border-radius:8px;text-shadow:1px 1px 2px rgba(0,0,0,.1)}
   .section-content{display:flex;flex-direction:column;gap:25px}
-  .section-box{background:#f9f9f9;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition: transform .3s ease, box-shadow .3s ease; border-left:4px solid #4CAF50;}
+  .section-box{background:#f9f9f9;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition:transform .3s ease, box-shadow .3s ease; border-left:4px solid #4CAF50}
   .section-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
   .section-box h3{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:600;color:#2c3e50;margin-bottom:12px}
   .section-box p{font-size:18px;color:#3a3a3a;text-align:justify;line-height:1.8;margin-bottom:0}
 
   /* গ্যালারি */
-  .gallery-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    justify-content: center;
-    align-items: center;
+  .gallery-buttons{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    align-items:center;
   }
 
-  .gallery-buttons a {
-    padding: 12px 20px;
-    background: #DDF6D2;
-    border: 2px solid #78c841;
-    border-radius: 30px;
-    text-decoration: none;
-    color: #113D43;
-    transition: all 0.3s ease;
-    white-space: normal;      /* পরিবর্তন: nowrap → normal */
-    text-align: center;
-    min-width: 120px;
+  .gallery-buttons a{
+    padding:12px 20px;
+    background:#DDF6D2;
+    border:2px solid #78c841;
+    border-radius:30px;
+    text-decoration:none;
+    color:#113D43;
+    transition:all 0.3s ease;
+    white-space:normal;
+    text-align:center;
+    min-width:120px;
     font-size:16px;
-    word-break: break-word;   /* নতুন যোগ */
-    overflow-wrap: break-word;/* নতুন যোগ */
+    word-break:break-word;
+    overflow-wrap:break-word;
   }
 
-  .gallery-buttons a:hover {
-    background: #78c841;
-    color: white;
+  .gallery-buttons a:hover{
+    background:#78c841;
+    color:white;
   }
 
   /* Prevent horizontal overflow */
   .section-container,
-  .section-container * {
-    max-width: 100%;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-  }
-
-  /* Ensure no elements go outside viewport */
-  body {
-    overflow-x: hidden;
-  }
-
-  /* Fix for very small screens */
-  @media (max-width:320px){
-    .gallery-buttons a {
-      min-width:90%;
-      padding:8px 10px;
-      font-size:12px;
-    }
-    .main-section{padding:8px 2px;}
-    .section-main-header{font-size:15px;}
-    .section-box h3{font-size:12px;}
-    .section-box p{font-size:11px;}
-    body{font-size:11px;}
-  }
-
-  /* ছোটো স্ক্রিনে ডানে-বামে মার্জিন */
-  @media (max-width:1200px){
-    .main-section {
-      margin-left:16px;
-      margin-right:16px;
-    }
-  }
-  @media (max-width:600px){
-    .main-section {
-      margin-left:6px;
-      margin-right:6px;
-      padding:18px 6px;
-    }
+  .section-container *{
+    max-width:100%;
+    word-wrap:break-word;
+    overflow-wrap:break-word;
   }
 </style>
 </head>
 <body>
 
   <!-- Navbar -->
-
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
+      <a href="index.html#school-info">বিদ্যালয়ের তথ্য</a>
+      <a href="index.html#teachers">শিক্ষক</a>
+      <a href="index.html#students">শিক্ষার্থী</a>
+      <a href="index.html#results">ফলাফল</a>
+      <a href="index.html#notices">নোটিশ বোর্ড</a>
+      <a href="index.html#gallery">গ্যালারি</a>
+      <a href="index.html#admission">ভর্তি</a>
+      <a href="index.html#advice">পরামর্শ</a>
 
       <!-- Dropdown -->
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
+          <a href="index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
         </div>
       </div>
 
-      <a href="#contact">যোগাযোগ</a>
+      <a href="index.html#contact">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
@@ -284,23 +278,23 @@
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
- <!-- গ্যালারি -->
-      <section class="main-section" id="gallery">
-        <div class="section-box">
-        <div class="section-main-header">🖼️ গ্যালারি</div>
-        <p style="text-align:center; margin-bottom: 20px;">বিভিন্ন অনুষ্ঠানের ছবি দেখতে নিচের বাটনগুলোতে ক্লিক করুন:</p>
-        <div class="gallery-buttons">
-          <a href="school-gallery.html">বিদ্যালয়ের ছবি</a>
-          <a href="pre-primary-image-gallery.html">শিশু-শ্রেণি ও শিক্ষার্থীবৃন্দ</a>
-          <a href="ex-five-student-teachers.html">বিভিন্ন সালে ৫ম শ্রেণির বিদায়ী শিক্ষার্থীবৃন্দ</a>
-          <a href="meritorious-student-image.html">কৃতি শিক্ষার্থীদের ছবি</a>
-          <a href="different-occasion-image.html" target="_blank">বিভিন্ন অনুষ্ঠানের ছবি</a>
-        </div>
-        </div>
-      </section>
+  <!-- গ্যালারি -->
+  <section class="main-section" id="gallery">
+    <div class="section-box">
+      <div class="section-main-header">🖼️ গ্যালারি</div>
+      <p style="text-align:center; margin-bottom: 20px;">বিভিন্ন অনুষ্ঠানের ছবি দেখতে নিচের বাটনগুলোতে ক্লিক করুন:</p>
+      <div class="gallery-buttons">
+        <a href="school-gallery.html">বিদ্যালয়ের ছবি</a>
+        <a href="pre-primary-image-gallery.html">শিশু-শ্রেণি ও শিক্ষার্থীবৃন্দ</a>
+        <a href="ex-five-student-teachers.html">বিভিন্ন সালে ৫ম শ্রেণির বিদায়ী শিক্ষার্থীবৃন্দ</a>
+        <a href="meritorious-student-image.html">কৃতি শিক্ষার্থীদের ছবি</a>
+        <a href="different-occasion-image.html" target="_blank" rel="noopener">বিভিন্ন অনুষ্ঠানের ছবি</a>
+      </div>
+    </div>
+  </section>
 
   <!-- Back to Home Button -->
   <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
@@ -311,7 +305,7 @@
   const dropdown = document.getElementById('dropdown');
   const othersMenu = document.getElementById('othersMenu');
   const navLinksContainer = document.getElementById('navLinks');
-  const navLinks = navLinksContainer.querySelectorAll('a[href^="#"]');
+  const navLinks = navLinksContainer.querySelectorAll('a');
   const searchInput = document.getElementById('searchInput');
   const searchBtn = document.getElementById('searchBtn');
 
@@ -344,7 +338,7 @@
     }
   }
   othersMenu.addEventListener('click', toggleDropdown);
-  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') toggleDropdown(e); });
+  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') { e.preventDefault(); toggleDropdown(e); }});
 
   // Close on link click (mobile)
   navLinks.forEach(link=>{
@@ -365,7 +359,7 @@
   searchBtn.addEventListener('click', handleSearch);
   searchInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') handleSearch(); });
 
-  // Smooth scroll
+  // Smooth scroll only when target exists on current page
   document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
     anchor.addEventListener('click', function(e){
       const href = this.getAttribute('href');
@@ -389,4 +383,4 @@
   document.addEventListener('DOMContentLoaded', ()=>{ closeMenu(); onScroll(); });
 </script>
 </body>
-</html> 
+</html>
