@@ -22,12 +22,12 @@
 
 /* =============== NAVBAR (FIXED) =============== */
 .nav_bar{
-  display:flex; align-items:center; justify-content:space-between; /* <-- FIX */
+  display:flex; align-items:center; justify-content:space-between;
   background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
   padding:0 20px; position:sticky; top:0; z-index:1000;
   box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
   transition:all .3s ease; animation:fadeInUp .6s ease-out;
-  flex-wrap: wrap; /* allow wrapping when tight */
+  flex-wrap: wrap;
 }
 .nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
 
@@ -36,12 +36,12 @@
   justify-content:flex-start; flex: 1 1 auto; min-width: 320px;
 }
 .nav_bar a{
-  color:#113D43; 
-  font-size: clamp(14px, 1vw, 16px); /* <-- FIX: responsive, capped */
-  font-weight:500; 
-  padding:12px 16px; 
+  color:#113D43;
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight:500;
+  padding:12px 16px;
   text-decoration:none;
-  transition:all .3s cubic-bezier(.4,0,.2,1); 
+  transition:all .3s cubic-bezier(.4,0,.2,1);
   white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
 }
 .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
@@ -66,18 +66,18 @@
   .nav_bar a{display:inline-flex; align-items:center; height:48px; will-change:transform}
 }
 
-/* Search Box (FIX: no absolute; sits at right) */
+/* Search Box */
 .search-box{
   display:flex; align-items:center; background:#fff; border-radius:25px; overflow:hidden;
   box-shadow:0 3px 10px rgba(0,0,0,.1); transition:all .3s ease;
-  position: static;           /* <-- FIX */
-  margin-left: auto;          /* <-- FIX */
-  flex-shrink: 0;             /* <-- FIX */
+  position: static;
+  margin-left: auto;
+  flex-shrink: 0;
 }
 .search-box:focus-within{transform:scale(1.02); box-shadow:0 5px 20px rgba(0,0,0,.15)}
 .search-box input{
-  padding:8px 16px; border:none; font-size:15px; outline:none; background:transparent; 
-  width: 140px;    /* <-- FIX: sensible width on desktop */
+  padding:8px 16px; border:none; font-size:15px; outline:none; background:transparent;
+  width: 140px;
   font-family:inherit
 }
 .search-box input::placeholder{color:#999}
@@ -85,7 +85,7 @@
 .search-box button:hover{background:linear-gradient(135deg,#FF9800,#F57C00); transform:scale(1.05)}
 
 /* Hamburger */
-.menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1)}
+.menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1); border:none}
 .menu-toggle:hover{background:rgba(255,255,255,.2); transform:scale(1.1)}
 .menu-toggle.rotated{transform:rotate(180deg); transition:transform .3s ease}
 
@@ -135,7 +135,6 @@
   .nav_bar.active .nav-links > a:nth-of-type(7){transition-delay:.35s}
   .nav_bar.active .nav-links > a:nth-of-type(8){transition-delay:.4s}
 
-  /* Mobile search box shown as full-width row */
   .search-box{
     width:80%; margin:15px 0 10px; opacity:0; transform:translateY(-20px);
     transition:all .3s ease; position:static;
@@ -145,46 +144,44 @@
 }
 
 @media (prefers-reduced-motion: reduce){
-  .nav_bar a, .dropdown-content, .search-box, .menu-toggle, #backToTop {transition:none !important}
+  .nav_bar a, .dropdown-content, .search-box, .menu-toggle, #backToTop, .teacher-card, .btn {transition:none !important}
 }
+
   /* ===== SECTION WRAPPER ===== */
   .section{max-width:1200px; margin:32px auto; padding:0 16px;}
   .section-main-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 30px;
-  font-weight: 700;
-  color: #1a4b5f;
-  border-bottom: 3px solid #3498db;
-  padding-bottom: 12px;
-  margin-bottom: 8px;
-  background: linear-gradient(to right, #eaf6ff, #fff);
-  border-radius: 8px;
-  text-shadow: 1px 1px 2px rgba(0,0,0,.1);
-}
-
-/* মোবাইল ভিউতে শিক্ষকমণ্ডলী হেডিং ছোট */
-@media (max-width: 520px) {
-  .section-main-header {
-    font-size: 20px;
-    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #1a4b5f;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    background: linear-gradient(to right, #eaf6ff, #fff);
+    border-radius: 8px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,.1);
   }
-  .section-box p {
-    font-size: 15px;
-    margin: 12px 0 8px;
-    text-align: justify;
-  }
-}
 
-    .section-content{display:flex;flex-direction:column;gap:25px}
-    .section-box{background:#f9f9f9;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition: transform .3s ease, box-shadow .3s ease; border-left:4px solid #4CAF50;}
-    .section-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
-    
-    .section-box p{font-size:22px;color:#3a3a3a;text-align:center;line-height:1.8;margin:20px;}
+  @media (max-width: 520px) {
+    .section-main-header {
+      font-size: 20px;
+      padding-bottom: 8px;
+    }
+    .section-box p {
+      font-size: 15px;
+      margin: 12px 0 8px;
+      text-align: justify;
+    }
+  }
+
+  .section-content{display:flex;flex-direction:column;gap:25px}
+  .section-box{background:#f9f9f9;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition: transform .3s ease, box-shadow .3s ease; border-left:4px solid #4CAF50;}
+  .section-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
+  .section-box p{font-size:22px;color:#3a3a3a;text-align:center;line-height:1.8;margin:20px;}
 
   /* ===== TEACHERS GALLERY ===== */
-
   .teachers-wrap{
     background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.35));
     border:1px solid rgba(17,61,67,0.12);
@@ -218,7 +215,6 @@
   .t-name{font-size:18px; font-weight:700; color:#103c40; line-height:1.3}
   .t-role{font-size:14px; color:#2d6b70; margin-top:4px}
   .t-meta{font-size:13px; color:#376f71; margin-top:6px}
-  .t-actions{margin-top:10px; display:flex; gap:8px;}
   .btn{
     flex: 1;
     text-align: center;
@@ -253,12 +249,10 @@
     transition: width .4s, height .4s;
     z-index: 0;
   }
-
   .btn:active::after {
     width: 180%;
     height: 400%;
   }
-
   .btn:hover,
   .btn:focus {
     background: linear-gradient(90deg, #11998e 0%, #38ef7d 100%);
@@ -267,7 +261,6 @@
     color: #fff;
     text-decoration: none;
   }
-
   .btn:focus-visible {
     outline: 2px solid #43e97b;
     outline-offset: 2px;
@@ -295,81 +288,36 @@
   }
   .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
 
-  /* ===== Media ===== */
-  @media (max-width:1024px){
-    .search-box input{width:150px}
-    .nav_bar a{font-size:16px; padding:10px 12px}
-    .dropdown-content{min-width:180px}
-  }
-  @media (max-width:768px){
-    .nav_bar{flex-direction:column; align-items:center; padding:15px 20px 0; justify-content:center}
-    .menu-toggle{display:block; position:absolute; top:15px; right:20px}
-
-    .nav-links{
-      flex-direction:column; width:100%; max-height:0; overflow:hidden; transition:max-height .5s ease-out; align-items:center;
-    }
-    .nav_bar.active .nav-links{max-height:850px; padding-bottom:5px}
-
-    .nav_bar a{
-      display:block; width:80%; text-align:center; padding:8px; margin:3px auto; border-radius:10px;
-      background:rgba(255,255,255,.1); backdrop-filter:blur(5px);
-      transform:translateX(-100px); opacity:0; transition:all .4s cubic-bezier(.4,0,.2,1);
-    }
-    .nav_bar.active a{transform:translateX(0); opacity:1}
-
-    .dropdown{width:80%;}
-    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.1); margin:5px 0; border-radius:8px; transform:none; opacity:1; transition:none;}
-    .dropdown.active .dropdown-content{display:block}
-    .dropdown-content a{padding:10px 15px; text-align:center; font-size:15px}
-
-    .nav_bar.active .nav-links > a:nth-of-type(1){transition-delay:.05s}
-    .nav_bar.active .nav-links > a:nth-of-type(2){transition-delay:.1s}
-    .nav_bar.active .nav-links > a:nth-of-type(3){transition-delay:.15s}
-    .nav_bar.active .nav-links > a:nth-of-type(4){transition-delay:.2s}
-    .nav_bar.active .nav-links > a:nth-of-type(5){transition-delay:.25s}
-    .nav_bar.active .nav-links > a:nth-of-type(6){transition-delay:.3s}
-    .nav_bar.active .nav-links > a:nth-of-type(7){transition-delay:.35s}
-    .nav_bar.active .nav-links > a:nth-of-type(8){transition-delay:.4s}
-
-    .search-box{width:80%; margin:15px 0 10px; opacity:0; transform:translateY(-20px); transition:all .3s ease; position:static; right:auto; top:auto}
-    .nav_bar.active .search-box{opacity:1; transform:translateY(0); transition-delay:.5s}
-    .search-box input{flex:1; width:auto}
-  }
-
-  /* Animations (only the one navbar uses) */
+  /* Animations */
   @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
-
-  @media (prefers-reduced-motion: reduce){
-    .nav_bar a, .dropdown-content, .search-box, .menu-toggle, .teacher-card, .btn {transition:none !important}
-  }
 </style>
 </head>
 <body>
 
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
+      <a href="index.html#school-info">বিদ্যালয়ের তথ্য</a>
+      <a href="index.html#teachers">শিক্ষক</a>
+      <a href="index.html#students">শিক্ষার্থী</a>
+      <a href="index.html#results">ফলাফল</a>
+      <a href="index.html#notices">নোটিশ বোর্ড</a>
+      <a href="index.html#gallery">গ্যালারি</a>
+      <a href="index.html#admission">ভর্তি</a>
+      <a href="index.html#advice">পরামর্শ</a>
 
       <!-- Dropdown -->
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
+          <a href="index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
         </div>
       </div>
 
-      <a href="#contact">যোগাযোগ</a>
+      <a href="index.html#contact">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
@@ -377,137 +325,127 @@
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
   <!-- ===== TEACHERS (Image Gallery) ===== -->
   <section id="teachers" class="section">
     <div class="section-box">
-          <div class="section-main-header">👨‍🏫 শিক্ষকমণ্ডলী</div>
-          <p>আমাদের বিদ্যালয়ের অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষকমণ্ডলী</p>
-      
-    <div class="teachers-wrap">
-      <div class="teacher-grid">
-        <!-- Card 1 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="" alt="অবসরজনিত শূন্যপদ - প্রধান শিক্ষক" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">শূন্যপদ</div>
-            <div class="t-role">প্রধান শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-           <a class="btn" href="teachers-information/aser-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a>    
-            </div>
-          
-        </article>
+      <div class="section-main-header">👨‍🏫 শিক্ষকমণ্ডলী</div>
+      <p>আমাদের বিদ্যালয়ের অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষকমণ্ডলী</p>
 
-        <!-- Card 2 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান - প্রধান শিক্ষক (ভারপ্রাপ্ত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোঃ রাশেদুজ্জামান</div>
-            <div class="t-role">প্রধান শিক্ষক (ভারপ্রাপ্ত)</div>
-            <div class="t-meta">গণিত</div>
-             <a class="btn" href="teachers-information/rashed-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+      <div class="teachers-wrap">
+        <div class="teacher-grid">
+          <!-- Card 1 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="school_image/school-logo.png" alt="অবসরজনিত শূন্যপদ - প্রধান শিক্ষক" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">শূন্যপদ</div>
+              <div class="t-role">প্রধান শিক্ষক</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/aser-info.html" rel="noopener" aria-label="প্রধান শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-          
-        </article>
+          </article>
 
-        <!-- Card 3 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-lutfun.jpg" alt="মোছাঃ লুৎফুন নাহার - সহকারী শিক্ষক (গণিত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোছাঃ লুৎফুন নাহার</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-             <a class="btn" href="teachers-information/lutfun-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 2 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান - প্রধান শিক্ষক (ভারপ্রাপ্ত)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোঃ রাশেদুজ্জামান</div>
+              <div class="t-role">প্রধান শিক্ষক (ভারপ্রাপ্ত)</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/rashed-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-         
-        </article>
+          </article>
 
-        <!-- Card 4 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-tahmina.jpg" alt="মোছাঃ তাহমিনা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোছাঃ তাহমিনা খাতুন</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">বাংলা</div>
-             <a class="btn" href="teachers-information/tahmina-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 3 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-lutfun.jpg" alt="মোছাঃ লুৎফুন নাহার - সহকারী শিক্ষক (গণিত)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোছাঃ লুৎফুন নাহার</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/lutfun-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-         
-        </article>
+          </article>
 
-        <!-- Card 5 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-shahera.jpg" alt="মোছাঃ সাহেরা খাতুন - সহকারী শিক্ষক (বাংলা)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোছাঃ সাহেরা খাতুন</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">বাংলা</div>
-             <a class="btn" href="teachers-information/shahera-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 4 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-tahmina.jpg" alt="মোছাঃ তাহমিনা খাতুন - সহকারী শিক্ষক (বাংলা)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোছাঃ তাহমিনা খাতুন</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">বাংলা</div>
+              <a class="btn" href="teachers-information/tahmina-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-         
-        </article>
+          </article>
 
-        <!-- Card 6 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-sultana.jpg" alt="মোছাঃ সুলতানা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোছাঃ সুলতানা খাতুন</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/sultana-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 5 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-shahera.jpg" alt="মোছাঃ সাহেরা খাতুন - সহকারী শিক্ষক (বাংলা)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোছাঃ সাহেরা খাতুন</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">বাংলা</div>
+              <a class="btn" href="teachers-information/shahera-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-          
-        </article>
+          </article>
 
-        <!-- Card 7 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-mohosin.jpg" alt="মোঃ মহসিন হোসেন - সহকারী শিক্ষক (ইংরেজি)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোঃ মহসিন হোসেন</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">ইংরেজি</div>
-            <a class="btn" href="teachers-information/mohosin-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 6 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-sultana.jpg" alt="মোছাঃ সুলতানা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোছাঃ সুলতানা খাতুন</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/sultana-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-          
-        </article>
+          </article>
 
-        <!-- Card 8 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-alireza.jpg" alt="মোঃ আলী রেজা - সহকারী শিক্ষক (গণিত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোঃ আলী রেজা</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/alireza-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 7 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-mohosin.jpg" alt="মোঃ মহসিন হোসেন - সহকারী শিক্ষক (ইংরেজি)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোঃ মহসিন হোসেন</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">ইংরেজি</div>
+              <a class="btn" href="teachers-information/mohosin-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-          
-        </article>
+          </article>
 
-        <!-- Card 9 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-honufa.jpg" alt="মোছাঃ হনুফা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মোছাঃ হনুফা খাতুন</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/honufa-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 8 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-alireza.jpg" alt="মোঃ আলী রেজা - সহকারী শিক্ষক (গণিত)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোঃ আলী রেজা</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/alireza-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-          
-        </article>
+          </article>
 
-        <!-- Card 10 -->
-        <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-mahmudul.jpg" alt="মাহমুদুল হাসান - সহকারী শিক্ষক (গণিত)" loading="lazy">
-          <div class="t-body">
-            <div class="t-name">মাহমুদুল হাসান</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/mahmudul-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+          <!-- Card 9 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-honufa.jpg" alt="মোছাঃ হনুফা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মোছাঃ হনুফা খাতুন</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/honufa-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
             </div>
-          
-        </article>
+          </article>
 
+          <!-- Card 10 -->
+          <article class="teacher-card">
+            <img class="t-photo" src="teachers-staff/at-mahmudul.jpg" alt="মাহমুদুল হাসান - সহকারী শিক্ষক (গণিত)" loading="lazy">
+            <div class="t-body">
+              <div class="t-name">মাহমুদুল হাসান</div>
+              <div class="t-role">সহকারী শিক্ষক</div>
+              <div class="t-meta">গণিত</div>
+              <a class="btn" href="teachers-information/mahmudul-info.html" rel="noopener" aria-label="শিক্ষকের তথ্য">বিস্তারিত দেখুন</a>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -517,7 +455,7 @@
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="শিক্ষক প্রোফাইল প্রিভিউ">
-    <button class="close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
+    <button type="button" class="close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
     <div class="lightbox-card">
       <img id="lbImg" src="" alt="">
       <div class="lightbox-body">
@@ -534,7 +472,7 @@
   const dropdown = document.getElementById('dropdown');
   const othersMenu = document.getElementById('othersMenu');
   const navLinksContainer = document.getElementById('navLinks');
-  const navLinks = navLinksContainer.querySelectorAll('a[href^="#"]');
+  const navLinks = navLinksContainer.querySelectorAll('a');
   const searchInput = document.getElementById('searchInput');
   const searchBtn = document.getElementById('searchBtn');
 
@@ -552,7 +490,7 @@
     }
   }
   othersMenu.addEventListener('click', toggleDropdown);
-  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter'||e.key===' ') toggleDropdown(e); });
+  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter'||e.key===' ') { e.preventDefault(); toggleDropdown(e); }});
 
   navLinks.forEach(link=>{
     link.addEventListener('click', ()=>{ if (window.innerWidth <= 768){ setTimeout(()=>{ closeMenu(); },300); }});
@@ -570,7 +508,7 @@
   searchBtn.addEventListener('click', handleSearch);
   searchInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') handleSearch(); });
 
-  // Smooth scroll
+  // Smooth scroll only when target exists on current page
   document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
     anchor.addEventListener('click', function(e){
       const href = this.getAttribute('href');

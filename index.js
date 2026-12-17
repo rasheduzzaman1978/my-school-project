@@ -232,3 +232,6 @@ document.addEventListener("DOMContentLoaded", function () {
     noticeTrack.innerHTML = originalContent + originalContent;
 
 });
+
+// ফুটারে সাল অটোমেটিক কোড
+  document.getElementById("currentYear").textContent = new Date().getFullYear();

@@ -311,7 +311,7 @@ header{
   transition: all 0.3s ease;
   word-wrap: break-word;
   border: none; outline: none;
-  font-size: 15px;
+  font-size: 16px;
 }
 .notice-list a:hover { background: #78c841; transform: scale(1.02); }
 
@@ -493,7 +493,7 @@ header{
 .notice-track {
     display: flex;
     width: max-content;
-    animation: noticeScroll 45s linear infinite;
+    animation: noticeScroll 80s linear infinite;
     will-change: transform;
 }
 

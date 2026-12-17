@@ -69,7 +69,7 @@
     }
     .nav_bar a {
       color: #113D43;
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 500;
       padding: 12px 16px;
       text-decoration: none;
@@ -179,6 +179,7 @@
       padding: 8px;
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.1);
+      border: none;
       transition: all 0.3s ease;
     }
     .menu-toggle:hover { background: rgba(255,255,255,0.2); }
@@ -267,7 +268,6 @@
       .nav_bar.active .nav-links > a:nth-of-type(7) { transition-delay: .35s; }
       .nav_bar.active .nav-links > a:nth-of-type(8) { transition-delay: .4s; }
 
-      /* Show search-box only under menu when open */
       .search-box {
         width: 80%;
         margin: 15px 0 10px;
@@ -281,7 +281,6 @@
       .search-box input { flex: 1; width: auto; }
     }
 
-    /* Simple animation */
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (prefers-reduced-motion: reduce) {
@@ -383,7 +382,7 @@
 
     .print-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 2000; overflow: auto; }
     .print-content { background: #fff; margin: 3% auto; padding: 20px 24px; width: 85%; max-width: 900px; border-radius: 10px; position: relative; }
-    .close-modal { position: absolute; top: 15px; right: 15px; font-size: 28px; cursor: pointer; color: #333; }
+    .close-modal { position: absolute; top: 15px; right: 15px; font-size: 28px; cursor: pointer; color: #333; background: transparent; border: none; }
 
     .print-header { border-bottom: 2px solid #4CAF50; padding-bottom: 30px; }
     .header-container { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
@@ -455,7 +454,6 @@
       .no-print{ display:none !important }
     }
   </style>
-  <!-- Optimized print tweaks for single page -->
   <style id="print-tweaks-singlepage">
     @media print{
       html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9pt !important; line-height:1.2 !important; }
@@ -475,27 +473,27 @@
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
+      <a href="index.html#school-info">বিদ্যালয়ের তথ্য</a>
+      <a href="staff-gallery.html">শিক্ষক</a>
+      <a href="student-secton.html">শিক্ষার্থী</a>
+      <a href="school-result-schoolarship.html">ফলাফল</a>
+      <a href="index.html#notices">নোটিশ বোর্ড</a>
+      <a href="index.html#gallery">গ্যালারি</a>
+      <a href="index.html#admission">ভর্তি</a>
+      <a href="index.html#advice">পরামর্শ</a>
 
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
+          <a href="index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
         </div>
       </div>
 
-      <a href="#contact">যোগাযোগ</a>
+      <a href="index.html#contact">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
@@ -503,7 +501,7 @@
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
   <!-- Back to Home Button -->
@@ -539,7 +537,7 @@
         <div class="admission-form-container">
           <h2 style="text-align:center;margin-bottom:30px;color:#113D43;">ভর্তি ফর্ম</h2>
 
-          <form id="admissionForm">
+          <form id="admissionForm" novalidate>
             <!-- Student Information -->
             <div class="form-section">
               <h3>ছাত্র/ছাত্রীর তথ্য</h3>
@@ -576,7 +574,7 @@
                     <option value="">নির্বাচন করুন</option>
                     <option value="male">পুরুষ</option>
                     <option value="female">মহিলা</option>
-                    <option value="other">হিজড়া</option>
+                    <option value="other">হিজড়া</option>
                   </select>
                   <div class="error" id="genderError">লিঙ্গ নির্বাচন করুন</div>
                 </div>
@@ -716,9 +714,9 @@
 
         <!-- Action Buttons -->
         <div class="action-buttons no-print">
-          <button class="action-btn print-btn" id="printBtn">🖨️ প্রিন্ট</button>
-          <button class="action-btn download-btn" id="downloadBtn">📥 ডাউনলোড</button>
-          <button class="action-btn open-btn" id="openOtherBtn">📄 ভর্তি ফরম প্রিন্ট করুন</button>
+          <button type="button" class="action-btn print-btn" id="printBtn">🖨️ প্রিন্ট</button>
+          <button type="button" class="action-btn download-btn" id="downloadBtn">📥 ডাউনলোড</button>
+          <button type="button" class="action-btn open-btn" id="openOtherBtn">📄 ভর্তি ফরম প্রিন্ট করুন</button>
         </div>
       </div>
 
@@ -728,7 +726,7 @@
           <h4>যোগাযোগ</h4>
           <p>সকাল ৯টা থেকে বিকেল ৪টা (রবিবার থেকে বৃহস্পতিবার)</p>
           <p>প্রধান শিক্ষক</p>
-          <p><i class="fas fa-map-marker-alt" style="color:var(--primary); width:20px;"></i> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+          <p><i class="fas fa-map-marker-alt" style="color:var(--primary); width:20px;"></i> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
           <p>
             <i class="fas fa-phone" style="color:var(--primary); width:20px;"></i>
             <a href="tel:01716651946" style="color:inherit;">01716651946</a>
@@ -763,7 +761,7 @@
     <!-- Print Modal -->
     <div id="printModal" class="print-modal" aria-hidden="true" role="dialog" aria-labelledby="printTitle">
       <div class="print-content">
-        <button class="close-modal" id="closeModal" aria-label="বন্ধ করুন">&times;</button>
+        <button type="button" class="close-modal" id="closeModal" aria-label="বন্ধ করুন">&times;</button>
 
         <div class="print-section">
           <header class="print-header">
@@ -794,8 +792,8 @@
         </div>
 
         <div class="action-buttons" style="justify-content:center; margin-top: 20px;">
-          <button class="action-btn print-btn" id="modalPrintBtn">🖨️ প্রিন্ট</button>
-          <button class="action-btn download-btn" id="modalCloseBtn">❌ বন্ধ করুন</button>
+          <button type="button" class="action-btn print-btn" id="modalPrintBtn">🖨️ প্রিন্ট</button>
+          <button type="button" class="action-btn download-btn" id="modalCloseBtn">❌ বন্ধ করুন</button>
         </div>
       </div>
     </div>
@@ -808,7 +806,7 @@
     const dropdown = document.getElementById('dropdown');
     const othersMenu = document.getElementById('othersMenu');
     const navLinksContainer = document.getElementById('navLinks');
-    const navLinks = navLinksContainer.querySelectorAll('a[href^="#"]');
+    const navLinks = navLinksContainer.querySelectorAll('a');
     const searchInput = document.getElementById('searchInput');
     const searchBtn = document.getElementById('searchBtn');
 
@@ -840,7 +838,7 @@
       }
     }
     othersMenu.addEventListener('click', toggleDropdown);
-    othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') toggleDropdown(e); });
+    othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') { e.preventDefault(); toggleDropdown(e); } });
 
     // Close on link click (mobile)
     navLinks.forEach(link=>{ link.addEventListener('click', ()=>{ if (window.innerWidth <= 768){ setTimeout(closeMenu, 300); } }); });
@@ -871,9 +869,11 @@
     // Navbar scroll effect
     function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 50); }
     window.addEventListener('scroll', onScroll);
-    window.addEventListener('resize', onScroll);
+    window.addEventListener('resize', ()=>{
+      onScroll();
+      if (window.innerWidth > 768) closeMenu();
+    });
     window.addEventListener('orientationchange', onScroll);
-    window.addEventListener('resize', ()=>{ if (window.innerWidth > 768){ closeMenu(); } });
     document.addEventListener('DOMContentLoaded', ()=>{ closeMenu(); onScroll(); });
 
     // ===== Admission Form & Print =====
@@ -962,7 +962,7 @@
     }
 
     // Open print preview
-    document.getElementById('printBtn').addEventListener('click', ()=>{
+    printBtn.addEventListener('click', ()=>{
       const formData = {};
       Array.from(admissionForm.elements).forEach(el=>{
         if(el.name && el.type !== 'submit'){
@@ -977,16 +977,16 @@
     });
 
     // Modal controls
-    document.getElementById('closeModal').addEventListener('click', ()=>{ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); });
-    document.getElementById('modalCloseBtn').addEventListener('click', ()=>{ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); });
+    closeModal.addEventListener('click', ()=>{ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); });
+    modalCloseBtn.addEventListener('click', ()=>{ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); });
     window.addEventListener('click', (e)=>{ if(e.target === printModal){ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); } });
 
     // Print from modal
-    document.getElementById('modalPrintBtn').addEventListener('click', ()=>{ setPrintDateTime(); window.print(); });
+    modalPrintBtn.addEventListener('click', ()=>{ setPrintDateTime(); window.print(); });
 
     // Placeholders
-    document.getElementById('downloadBtn').addEventListener('click', ()=>{ alert('ডাউনলোড বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।'); });
-    document.getElementById('openOtherBtn').addEventListener('click', ()=>{ alert('অন্যান্য ফাইল খোলার বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।'); });
+    downloadBtn.addEventListener('click', ()=>{ alert('ডাউনলোড বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।'); });
+    openOtherBtn.addEventListener('click', ()=>{ alert('অন্যান্য ফাইল খোলার বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।'); });
   </script>
 </body>
 </html>

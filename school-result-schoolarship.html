@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon">
-  <title>বিদ্যালয়ের পরীক্ষার ফলাফল</title>
+  <title>বিদ্যালয়ের পরীক্ষার ফলাফল</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
-        /* ===== RESULT PUBLICATION CONTROL ===== */
-
+    /* ===== RESULT PUBLICATION CONTROL ===== */
     .publication-notice {
       display: none;
       max-width: 850px;
@@ -63,6 +61,7 @@
         font-size: 15px;
       }
     }
+
     * {
       margin: 0;
       padding: 0;
@@ -93,57 +92,23 @@
     }
 
     /* ===== NAVBAR ===== */
-    .nav_bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, var(--card1), var(--card2));
-      padding: 0 20px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      transition: all .3s ease;
-      animation: fadeInUp .6s ease-out;
-    }
-
-    .nav_bar::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(255,255,255,.1);
-      backdrop-filter: blur(5px);
-      z-index: -1;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      position: relative;
-      justify-content: center;
-    }
-
-    .nav_bar a {
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 500;
-      padding: 12px 16px;
-      text-decoration: none;
-      transition: all .3s ease;
-      white-space: nowrap;
-      border-radius: 8px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .nav_bar a:hover {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(76,175,80,.25);
-    }
+    .nav_bar{
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
+    padding:0 20px; position:sticky; top:0; z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
+    transition:all .3s ease; animation:fadeInUp .6s ease-out;
+  }
+  .nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
+    .nav-links{display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; justify-content:center}
+  .nav_bar a{
+    color:#113D43; font-size:16px; font-weight:500; padding:12px 16px; text-decoration:none;
+    transition:all .3s cubic-bezier(.4,0,.2,1); white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
+  }
+  .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
+  .nav_bar a:hover::before{left:100%}
+  .nav_bar a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none; box-shadow:0 4px 12px rgba(76,175,80,.25)}
+  .nav_bar a:active{transform:translateY(0)}
 
     /* Dropdown */
     .dropdown {
@@ -232,6 +197,7 @@
       padding: 8px;
       border-radius: 8px;
       background: rgba(255,255,255,.1);
+      border: none;
     }
 
     .nav_bar.scrolled {
@@ -654,16 +620,17 @@
 
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0"
-           aria-haspopup="true" aria-expanded="false">
+           aria-haspopup="true" aria-expanded="false"
+           aria-controls="othersPanel">
           অন্যান্য ▼
         </a>
 
-        <div class="dropdown-content" id="othersPanel">
-          <a href="index.html#sub1">সাব-মেনু ১</a>
-          <a href="index.html#sub2">সাব-মেনু ২</a>
-          <a href="index.html#sub3">সাব-মেনু ৩</a>
-          <a href="index.html#sub4">সাব-মেনু ৪</a>
-          <a href="index.html#sub5">সাব-মেনু ৫</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
+          <a href="index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
         </div>
       </div>
 
@@ -672,206 +639,121 @@
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput">
-      <button type="button" id="searchBtn">🔍</button>
+      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ">
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
 
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="মেনু টগল" aria-expanded="false">
+    <button type="button" class="menu-toggle" id="menuToggle"
+            aria-label="মেনু টগল" aria-expanded="false"
+            aria-controls="navLinks">
       ☰
     </button>
 
   </nav>
 
-      <!-- ===== RESULT NOT PUBLISHED NOTICE ===== -->
-
-    <div id="publicationNotice" class="publication-notice">
-
-      <div class="notice-icon">📢</div>
-
-      <h2>পরীক্ষার ফলাফল এখনো প্রকাশিত হয়নি</h2>
-
-      <p>
-        আমাদের বিদ্যালয়ের পরীক্ষার ফলাফল প্রকাশের কাজ চলছে।
-      </p>
-
-      <p>
-        ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।
-      </p>
-
-      <p><strong>ধন্যবাদান্তে</strong></p>
-      <p>প্রধান শিক্ষক</p>
-      <p>
-        গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়
-      </p>
-
-    </div>
+  <!-- ===== RESULT NOT PUBLISHED NOTICE ===== -->
+  <div id="publicationNotice" class="publication-notice">
+    <div class="notice-icon">📢</div>
+    <h2>পরীক্ষার ফলাফল এখনো প্রকাশিত হয়নি</h2>
+    <p>আমাদের বিদ্যালয়ের পরীক্ষার ফলাফল প্রকাশের কাজ চলছে।</p>
+    <p>ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।</p>
+    <p><strong>ধন্যবাদান্তে</strong></p>
+    <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
+    <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
+  </div>
 
   <!-- ===== RESULT SECTION ===== -->
   <section class="main-section" id="results">
-
     <div class="section-box">
-
-      <div class="section-main-header">
-        📊 পরীক্ষার ফলাফল
-      </div>
+      <div class="section-main-header">📊 পরীক্ষার ফলাফল</div>
 
       <div class="div-container">
-
         <div id="exam-results-wrapper">
-
           <div class="grid">
 
             <!-- Left: Results Menu -->
             <div class="card" id="results-menu">
-
-              <h3 class="card-title">
-                📊 বিভিন্ন সালের পরীক্ষার ফলাফল
-              </h3>
+              <h3 class="card-title">📊 বিভিন্ন সালের পরীক্ষার ফলাফল</h3>
 
               <button id="mainTrigger" class="btn"
                       aria-controls="mainPanel"
                       aria-expanded="false"
                       type="button">
-
                 <span>সাল ও শ্রেণি বাছাই করুন</span>
                 <span class="chev">▸</span>
-
               </button>
 
               <div id="mainPanel" class="panel" aria-hidden="true">
 
                 <!-- ===== ২০২৪ সালের ফলাফল ===== -->
                 <div class="year">
-
                   <button class="year-head" type="button"
                           aria-controls="y2024" aria-expanded="false">
-
                     <span>২০২৪ সালের ফলাফল</span>
                     <span class="chev">▸</span>
-
                   </button>
 
                   <div id="y2024" class="year-body" aria-hidden="true">
-
                     <div class="class-list">
-
-                      <!-- ২০২৪ সালের PDF ফাইল থাকলে নিচের লিংকগুলো চালু করুন -->
-
-                      <!--
-                      <a href="Marksheet 1 Print.pdf" target="_blank" rel="noopener">
-                        <span class="badge">১ম</span> শ্রেণি
-                      </a>
-
-                      <a href="Marksheet 2 Print.pdf" target="_blank" rel="noopener">
-                        <span class="badge">২য়</span> শ্রেণি
-                      </a>
-
-                      <a href="Marksheet 3 Print.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৩য়</span> শ্রেণি
-                      </a>
-
-                      <a href="Marksheet 4 Print.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৪র্থ</span> শ্রেণি
-                      </a>
-
-                      <a href="Marksheet 5 Print.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৫ম</span> শ্রেণি
-                      </a>
-                      -->
-
-                      <p>২০২৪ সালের ফলাফল আপলোড করা হয়নি।</p>
-
+                      <p>২০২৪ সালের ফলাফল আপলোড করা হয়নি।</p>
                     </div>
                   </div>
                 </div>
-
 
                 <!-- ===== ২০২৫ সালের ফলাফল ===== -->
                 <div class="year">
-
                   <button class="year-head" type="button"
                           aria-controls="y2025" aria-expanded="false">
-
                     <span>২০২৫ সালের ফলাফল</span>
                     <span class="chev">▸</span>
-
                   </button>
 
                   <div id="y2025" class="year-body" aria-hidden="true">
-
                     <div class="class-list">
-
-                      <a href="Class One Final 2025.pdf"
-                         target="_blank" rel="noopener">
+                      <a href="../results-pdf/Class One Final 2025.pdf" target="_blank" rel="noopener">
                         <span class="badge">১ম</span> শ্রেণি
                       </a>
-
-                      <a href="Class Two Final 2025.pdf"
-                         target="_blank" rel="noopener">
-                        <span class="badge">২য়</span> শ্রেণি
+                      <a href="../results-pdf/Class Two Final 2025.pdf" target="_blank" rel="noopener">
+                        <span class="badge">২য়</span> শ্রেণি
                       </a>
-
-                      <a href="Class Three Final 2025.pdf"
-                         target="_blank" rel="noopener">
-                        <span class="badge">৩য়</span> শ্রেণি
+                      <a href="../results-pdf/Class Three Final 2025.pdf" target="_blank" rel="noopener">
+                        <span class="badge">৩য়</span> শ্রেণি
                       </a>
-
-                      <a href="Class four Final 2025.pdf"
-                         target="_blank" rel="noopener">
+                      <a href="../results-pdf/Class four Final 2025.pdf" target="_blank" rel="noopener">
                         <span class="badge">৪র্থ</span> শ্রেণি
                       </a>
-
-                      <a href="Class Five Final 2025.pdf"
-                         target="_blank" rel="noopener">
+                      <a href="../results-pdf/Class Five Final 2025.pdf" target="_blank" rel="noopener">
                         <span class="badge">৫ম</span> শ্রেণি
                       </a>
-
                     </div>
                   </div>
                 </div>
 
-
                 <!-- ===== ২০২৬ সালের ফলাফল ===== -->
                 <div class="year">
-
                   <button class="year-head" type="button"
                           aria-controls="y2026" aria-expanded="false">
-
                     <span>২০২৬ সালের ফলাফল</span>
                     <span class="chev">▸</span>
-
                   </button>
 
                   <div id="y2026" class="year-body" aria-hidden="true">
-
                     <div class="class-list">
-
-                      <a href="results-pdf/Class 1 Result 2026.pdf"
-                         target="_blank" rel="noopener">
+                      <a href="results-pdf/Class 1 Result 2026.pdf" target="_blank" rel="noopener">
                         <span class="badge">১ম</span> শ্রেণি
                       </a>
-
-                      <a href="results-pdf/Class 2 Result 2026.pdf"
-                         target="_blank" rel="noopener">
-                        <span class="badge">২য়</span> শ্রেণি
+                      <a href="results-pdf/Class 2 Result 2026.pdf" target="_blank" rel="noopener">
+                        <span class="badge">২য়</span> শ্রেণি
                       </a>
-
-                      <a href="results-pdf/Class 3 Result 2026.pdf"
-                         target="_blank" rel="noopener">
-                        <span class="badge">৩য়</span> শ্রেণি
+                      <a href="results-pdf/Class 3 Result 2026.pdf" target="_blank" rel="noopener">
+                        <span class="badge">৩য়</span> শ্রেণি
                       </a>
-
-                      <a href="results-pdf/Class 4 Result 2026.pdf"
-                         target="_blank" rel="noopener">
+                      <a href="results-pdf/Class 4 Result 2026.pdf" target="_blank" rel="noopener">
                         <span class="badge">৪র্থ</span> শ্রেণি
                       </a>
-
-                      <a href="results-pdf/Class 5 Result 2026.pdf"
-                         target="_blank" rel="noopener">
+                      <a href="results-pdf/Class 5 Result 2026.pdf" target="_blank" rel="noopener">
                         <span class="badge">৫ম</span> শ্রেণি
                       </a>
-
                     </div>
                   </div>
                 </div>
@@ -879,46 +761,21 @@
               </div>
             </div>
 
-
             <!-- Right: Result Instructions -->
             <div class="card scholar-wrap" id="scholar-card">
-
-              <h3 class="card-title">
-                ফলাফল চেক করার নিয়মাবলি
-              </h3>
-
-              <p class="scholar-text">
-                এখানে ক্লিক করে ফলাফল চেক করার নিয়মাবলি দেখুন।
-              </p>
-
-              <a class="scholar-btn"
-                 href="result-check-pdf.html"
-                 target="_blank" rel="noopener">
-
-                ফলাফল চেক করার নিয়মাবলি দেখুন
-
+              <h3 class="card-title">ফলাফল চেক করার নিয়মাবলি</h3>
+              <p class="scholar-text">এখানে ক্লিক করে ফলাফল চেক করার নিয়মাবলি দেখুন।</p>
+              <a class="scholar-btn" href="result-check-pdf.html" target="_blank" rel="noopener">
+                ফলাফল চেক করার নিয়মাবলি দেখুন
               </a>
-
             </div>
 
           </div>
 
-
           <!-- Online Result Checker -->
           <div class="extra-action">
-
-            <p>
-              শ্রেণি, রোল, শাখা ও শিক্ষাবর্ষ দিয়ে
-              মার্কশীটসহ ফলাফল চেক করুন।
-            </p>
-
-            <a href="results/results-checker.html"
-               class="check-btn">
-
-              ফলাফল চেক করুন
-
-            </a>
-
+            <p>শ্রেণি, রোল, শাখা ও শিক্ষাবর্ষ দিয়ে মার্কশীটসহ ফলাফল চেক করুন।</p>
+            <a href="results/results-checker.html" class="check-btn">ফলাফল চেক করুন</a>
           </div>
 
         </div>
@@ -926,51 +783,29 @@
     </div>
   </section>
 
-
   <!-- Back to Home -->
-  <a href="index.html" class="back-home">
-    🏠 হোম
-  </a>
-
+  <a href="index.html" class="back-home">🏠 হোম</a>
 
   <!-- ===== JAVASCRIPT ===== -->
   <script>
-          /* =======RESULT PUBLICATION CONTROL======= */
+    const RESULT_PUBLISHED = false;
+    const resultSection = document.getElementById('results');
+    const publicationNotice = document.getElementById('publicationNotice');
 
-      // false = ফলাফল প্রকাশিত হয়নি
-      // true  = ফলাফল প্রকাশিত হয়েছে
-
-      const RESULT_PUBLISHED = false;
-
-      const resultSection = document.getElementById('results');
-      const publicationNotice = document.getElementById('publicationNotice');
-
-      if (RESULT_PUBLISHED) {
-
-        // ফলাফল পেজ দেখাবে
-        resultSection.classList.remove('hide-results');
-
-        // প্রকাশ না হওয়ার বার্তা লুকাবে
-        publicationNotice.style.display = 'none';
-
-      } else {
-
-        // সম্পূর্ণ ফলাফল পেজ লুকাবে
-        resultSection.classList.add('hide-results');
-
-        // প্রকাশ না হওয়ার বার্তা দেখাবে
-        publicationNotice.style.display = 'block';
-
-      }
+    if (RESULT_PUBLISHED) {
+      resultSection.classList.remove('hide-results');
+      publicationNotice.style.display = 'none';
+    } else {
+      resultSection.classList.add('hide-results');
+      publicationNotice.style.display = 'block';
+    }
 
     /* ===== Navbar ===== */
-
     const navbar = document.getElementById('navbar');
     const menuToggle = document.getElementById('menuToggle');
     const dropdown = document.getElementById('dropdown');
     const othersMenu = document.getElementById('othersMenu');
     const navLinksContainer = document.getElementById('navLinks');
-
     const searchInput = document.getElementById('searchInput');
     const searchBtn = document.getElementById('searchBtn');
 
@@ -984,15 +819,12 @@
       navbar.classList.remove('active');
       menuToggle.textContent = '☰';
       menuToggle.setAttribute('aria-expanded', 'false');
-
       dropdown.classList.remove('active');
       othersMenu.setAttribute('aria-expanded', 'false');
     }
 
     function toggleMenu() {
-      navbar.classList.contains('active')
-        ? closeMenu()
-        : openMenu();
+      navbar.classList.contains('active') ? closeMenu() : openMenu();
     }
 
     menuToggle.addEventListener('click', function(e) {
@@ -1000,108 +832,64 @@
       toggleMenu();
     });
 
-
-    /* Dropdown */
-
     function toggleDropdown(e) {
-
       if (window.innerWidth <= 768) {
-
         e.preventDefault();
         e.stopPropagation();
-
         const willBeActive = !dropdown.classList.contains('active');
-
         dropdown.classList.toggle('active');
-
-        othersMenu.setAttribute(
-          'aria-expanded',
-          willBeActive ? 'true' : 'false'
-        );
+        othersMenu.setAttribute('aria-expanded', willBeActive ? 'true' : 'false');
       }
     }
 
     othersMenu.addEventListener('click', toggleDropdown);
-
     othersMenu.addEventListener('keydown', function(e) {
-
       if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
         toggleDropdown(e);
       }
-
     });
 
-
-    /* Mobile menu close */
-
     navLinksContainer.querySelectorAll('a[href]').forEach(link => {
-
       link.addEventListener('click', function() {
-
         if (window.innerWidth <= 768) {
           setTimeout(closeMenu, 300);
         }
-
       });
-
     });
 
     document.addEventListener('click', function(e) {
-
-      if (
-        window.innerWidth <= 768 &&
-        !navbar.contains(e.target) &&
-        navbar.classList.contains('active')
-      ) {
+      if (window.innerWidth <= 768 && !navbar.contains(e.target) && navbar.classList.contains('active')) {
         closeMenu();
       }
-
     });
 
-
-    /* Search */
-
     function handleSearch() {
-
       const query = searchInput.value.trim();
-
       if (query) {
-        alert(
-          `অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`
-        );
+        alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`);
       } else {
         alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।');
       }
-
     }
 
     searchBtn.addEventListener('click', handleSearch);
-
     searchInput.addEventListener('keypress', function(e) {
-
       if (e.key === 'Enter') {
         handleSearch();
       }
-
     });
-
-
-    /* Navbar Scroll Effect */
 
     function onScroll() {
       navbar.classList.toggle('scrolled', window.scrollY > 50);
     }
 
     window.addEventListener('scroll', onScroll);
-
     window.addEventListener('resize', function() {
-
       onScroll();
-
       if (window.innerWidth > 768) {
         closeMenu();
       }
-
     });
 
     document.addEventListener('DOMContentLoaded', function() {
@@ -1109,85 +897,39 @@
       onScroll();
     });
 
-
     /* ===== RESULTS MENU ===== */
-
     const resultsMenu = document.getElementById('results-menu');
 
     function rotChevron(el, on) {
-
       const icon = el.querySelector('.chev');
-
       if (icon) {
         icon.classList.toggle('rot', !!on);
       }
-
     }
 
-
     resultsMenu.addEventListener('click', function(e) {
-
-      /* Main Results Button */
-
       const mainBtn = e.target.closest('#mainTrigger');
-
-      /* Year Button */
-
       const yearHead = e.target.closest('.year-head');
 
-
       if (mainBtn) {
-
         const panel = document.getElementById('mainPanel');
-
         const open = !panel.classList.contains('show');
-
         panel.classList.toggle('show', open);
-
-        mainBtn.setAttribute(
-          'aria-expanded',
-          String(open)
-        );
-
-        panel.setAttribute(
-          'aria-hidden',
-          String(!open)
-        );
-
+        mainBtn.setAttribute('aria-expanded', String(open));
+        panel.setAttribute('aria-hidden', String(!open));
         rotChevron(mainBtn, open);
-
         return;
       }
 
-
-      /* Year-wise Results */
-
       if (yearHead) {
-
-        const body = document.getElementById(
-          yearHead.getAttribute('aria-controls')
-        );
-
+        const body = document.getElementById(yearHead.getAttribute('aria-controls'));
         const open = !body.classList.contains('show');
-
         body.classList.toggle('show', open);
-
-        yearHead.setAttribute(
-          'aria-expanded',
-          String(open)
-        );
-
-        body.setAttribute(
-          'aria-hidden',
-          String(!open)
-        );
-
+        yearHead.setAttribute('aria-expanded', String(open));
+        body.setAttribute('aria-hidden', String(!open));
         rotChevron(yearHead, open);
-
       }
-
     });
-
   </script>
 
 </body>
