@@ -12,39 +12,28 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ===== RESULT PUBLICATION CONTROL ===== */
-    .publication-notice {
-      display: none;
-      max-width: 850px;
-      margin: 50px auto;
-      padding: 45px 20px;
+    /* ===== ২০২৬ সালের ফলাফল প্রকাশের অপেক্ষার বার্তা ===== */
+    .result-unpublished {
+      grid-column: 1 / -1;
+      width: 100%;
+      padding: 25px 15px;
       text-align: center;
-      background: linear-gradient(135deg, #DDF6D2, #C8E6C9);
-      border: 1px solid rgba(0,0,0,.08);
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.10);
+      background: linear-gradient(135deg, #FFF8E1, #E8F5E9);
+      border: 1px solid #C8E6C9;
+      border-radius: 12px;
       color: #113D43;
-    }
-
-    .publication-notice h2 {
-      color: #00695c;
-      margin-bottom: 15px;
-      font-size: 25px;
-    }
-
-    .publication-notice p {
-      font-size: 17px;
-      margin: 8px 0;
       line-height: 1.8;
     }
 
-    .publication-notice .notice-icon {
-      font-size: 45px;
-      margin-bottom: 15px;
+    .result-unpublished h3 {
+      color: #E65100;
+      margin-bottom: 10px;
+      font-size: 19px;
     }
 
-    .hide-results {
-      display: none !important;
+    .result-unpublished p {
+      margin: 5px 0;
+      font-size: 15px;
     }
 
     @media (max-width: 600px) {
@@ -651,17 +640,6 @@
 
   </nav>
 
-  <!-- ===== RESULT NOT PUBLISHED NOTICE ===== -->
-  <div id="publicationNotice" class="publication-notice">
-    <div class="notice-icon">📢</div>
-    <h2>পরীক্ষার ফলাফল এখনো প্রকাশিত হয়নি</h2>
-    <p>আমাদের বিদ্যালয়ের পরীক্ষার ফলাফল প্রকাশের কাজ চলছে।</p>
-    <p>ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।</p>
-    <p><strong>ধন্যবাদান্তে</strong></p>
-    <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
-    <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
-  </div>
-
   <!-- ===== RESULT SECTION ===== -->
   <section class="main-section" id="results">
     <div class="section-box">
@@ -788,16 +766,25 @@
 
   <!-- ===== JAVASCRIPT ===== -->
   <script>
-    const RESULT_PUBLISHED = false;
-    const resultSection = document.getElementById('results');
-    const publicationNotice = document.getElementById('publicationNotice');
+    /* ===== ২০২৬ সালের ফলাফল প্রকাশ নিয়ন্ত্রণ ===== */
+    // ফলাফল প্রকাশিত হলে false পরিবর্তন করে true করুন।
+    const RESULT_2026_PUBLISHED = false;
 
-    if (RESULT_PUBLISHED) {
-      resultSection.classList.remove('hide-results');
-      publicationNotice.style.display = 'none';
-    } else {
-      resultSection.classList.add('hide-results');
-      publicationNotice.style.display = 'block';
+    const year2026Body = document.getElementById('y2026');
+    const year2026ClassList = year2026Body.querySelector('.class-list');
+
+    if (!RESULT_2026_PUBLISHED) {
+      year2026ClassList.innerHTML = `
+        <div class="result-unpublished">
+          <div style="font-size: 35px; margin-bottom: 10px;">📢</div>
+          <h3>২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
+          <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
+          <p>ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</p>
+          <p>ধন্যবাদান্তে</p>
+          <p><strong>মোঃ রাশেদুজ্জামান</strong></p>
+          <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
+          <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
+      `;
     }
 
     /* ===== Navbar ===== */

@@ -136,6 +136,32 @@ button{
  color:var(--muted);
 }
 
+/* ===== ২০২৬ সালের ফলাফল প্রকাশের অপেক্ষার বার্তা ===== */
+.year-publication-notice{
+ display:block;
+ margin:12px 0 16px;
+ padding:20px 16px;
+ text-align:center;
+ background:linear-gradient(135deg,#fff8e1,#e8f5e9);
+ border:1px solid #c8e6c9;
+ border-radius:12px;
+ color:#113d43;
+ line-height:1.8;
+}
+.year-publication-notice h3{
+ margin:0 0 8px;
+ color:#e65100;
+ font-size:19px;
+}
+.year-publication-notice p{
+ margin:4px 0;
+ font-size:14px;
+}
+.year-publication-notice .notice-icon{
+ font-size:34px;
+ margin-bottom:6px;
+}
+
 .grid{
  display:grid;
  grid-template-columns:1.2fr .7fr .7fr 1.5fr .9fr auto;
@@ -684,6 +710,16 @@ th{
  <div class="card controls">
   <div class="title">ফলাফল চেক করুন</div>
   <div class="status"><span class="badge warn" id="statusBadge">ডেটা লোড হচ্ছে...</span><span class="small" id="statusInfo"></span></div>
+  <div id="year2026Notice" class="year-publication-notice hide" role="status" aria-live="polite">
+   <div class="notice-icon">📢</div>
+   <h3>২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
+   <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
+   <p>ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</p>
+   <p>ধন্যবাদান্তে</p>
+   <p><strong>মোঃ রাশেদুজ্জামান</strong></p>
+   <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
+   <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
+  </div>
   <div class="grid">
    <div><label for="roll">রোল</label><input id="roll" type="text" placeholder="রোল লিখুন"></div>
    <div><label for="class">শ্রেণি</label><select id="class"><option value="">সব</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
@@ -741,9 +777,9 @@ th{
 
 "use strict";
 
-// ফলাফল প্রকাশের সুইচ:
-// আপাতত false রাখুন। ফলাফল প্রকাশের দিন true করুন।
-const RESULT_PUBLISHED = false;
+// শুধু ২০২৬ সালের ফলাফল প্রকাশ নিয়ন্ত্রণ করুন।
+// ফলাফল প্রকাশের দিন false পরিবর্তন করে true করুন।
+const RESULT_2026_PUBLISHED = false;
 
 const $=id=>document.getElementById(id);
 
@@ -863,13 +899,30 @@ async function loadData(){
  );
 }
 
-if (RESULT_PUBLISHED) {
-  loadData();
-} else {
-  $("controlsCard").classList.add("hide");
-  $("publicationNotice").classList.remove("hide");
-  setStatus("warn", "ফলাফল এখনো প্রকাশিত হয়নি", "ফলাফল প্রকাশের জন্য অপেক্ষা করুন-ধন্যবাদ।");
+// সব শিক্ষাবর্ষের ডেটা লোড হবে; শুধু ২০২৬ সালের অনুসন্ধান নিয়ন্ত্রণ করা হবে।
+loadData();
+
+// শিক্ষাবর্ষ নির্বাচন করলে ২০২৬ সালের প্রকাশনা-বার্তা দেখানো/লুকানো।
+function updateYear2026Notice(){
+ const selectedYear = normalize($("year").value);
+ const notice = $("year2026Notice");
+
+ if(selectedYear === "২০২৬" && !RESULT_2026_PUBLISHED){
+  notice.classList.remove("hide");
+  setStatus(
+   "warn",
+   "২০২৬ সালের ফলাফল প্রকাশিত হয়নি",
+   "ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।"
+  );
+ }else{
+  notice.classList.add("hide");
+ }
 }
+
+$("year").addEventListener("change",()=>{
+ clearRenderedResult();
+ updateYear2026Notice();
+});
 
 /* আগের ফলাফল পরিষ্কার */
 function clearRenderedResult(){
@@ -934,6 +987,17 @@ function onSearch(){
  if(!year){
   alert("অনুগ্রহ করে শিক্ষাবর্ষ নির্বাচন করুন।");
   $("year").focus();
+  return;
+ }
+
+ // ২০২৬ সালের ফলাফল প্রকাশিত না হলে অনুসন্ধান বন্ধ থাকবে।
+ if(year === "২০২৬" && !RESULT_2026_PUBLISHED){
+  $("year2026Notice").classList.remove("hide");
+  setStatus(
+   "warn",
+   "২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।",
+   "ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।"
+  );
   return;
  }
 
@@ -1259,6 +1323,7 @@ $("clearBtn").addEventListener("click",()=>{
  $("class").value="";
  $("section").value="";
  $("year").value="";
+ $("year2026Notice").classList.add("hide");
 
  [...examSelect.options].forEach(o=>o.selected=false);
 
