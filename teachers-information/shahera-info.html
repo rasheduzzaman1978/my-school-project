@@ -30,7 +30,7 @@
 
     .nav-links{display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; justify-content:center}
     .nav_bar a{
-      color:#113D43; font-size:20px; font-weight:500; padding:12px 16px; text-decoration:none;
+      color:#113D43; font-size:16px; font-weight:500; padding:12px 16px; text-decoration:none;
       transition:all .3s cubic-bezier(.4,0,.2,1); white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
     }
     .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
@@ -284,28 +284,27 @@
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
+      <a href="../index.html#school-info">বিদ্যালয়ের তথ্য</a>
+      <a href="../index.html#teachers">শিক্ষক</a>
+      <a href="../index.html#students">শিক্ষার্থী</a>
+      <a href="../index.html#results">ফলাফল</a>
+      <a href="../index.html#notices">নোটিশ বোর্ড</a>
+      <a href="../index.html#gallery">গ্যালারি</a>
+      <a href="../index.html#admission">ভর্তি</a>
+      <a href="../index.html#advice">পরামর্শ</a>
 
-      <!-- Dropdown -->
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="../index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
+          <a href="../index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
         </div>
       </div>
 
-      <a href="#contact">যোগাযোগ</a>
+      <a href="../index.html#contact">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
@@ -319,9 +318,9 @@
   <div class="container" id="page-content">
     <!-- হেডার: স্ক্রিনে লুকানো, প্রিন্ট/PDF-এ দৃশ্যমান -->
     <div class="header" aria-hidden="true">
-      <img src="school_image/school_logo.jpg" alt="বিদ্যালয়ের লোগো">
+      <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো">
       <div class="title">
-        <h1>গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয়</h1>
+        <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
         <p>ঠিকানা: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
       </div>
     </div>
@@ -344,7 +343,7 @@
           <button class="btn download" onclick="downloadPDF()"><i class="fas fa-download"></i> ডাউনলোড</button>
           <a class="btn call" href="tel:01723059841"><i class="fas fa-phone"></i> কল করুন</a>
           <a class="btn email" href="mailto:rashedzaman1978@gmail.com"><i class="fas fa-envelope"></i> ই-মেইল</a>
-          <a class="btn whatsapp" href="https://wa.me/8801723059841?text=গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয় সম্পর্কে জানতে চাই" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <a class="btn whatsapp" href="https://wa.me/8801723059841?text=গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয় সম্পর্কে জানতে চাই" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
         </div>
       </div>
     </section>
