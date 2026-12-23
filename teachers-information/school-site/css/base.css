@@ -1,0 +1,47 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Noto Sans Bengali", system-ui, sans-serif;
+  background: linear-gradient(135deg, #F0F2BD 0%, #B8CFCE 100%);
+  min-height: 100vh;
+  line-height: 1.65;
+  color: #113D43;
+  overflow-x: hidden;
+}
+
+.header_container { background: #003366; padding: 18px 20px; box-shadow: 0 4px 15px rgba(0,0,0,.12); }
+header { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; gap: 16px; }
+.left_text::before { content: "🌺📚 শিক্ষার জন্য এসো 📚🌺"; color: #fff; font-weight: 600; }
+.right_text { color: #fff; font-weight: 600; text-align: right; }
+.header-content { display: flex; align-items: center; gap: 18px; text-align: center; }
+.header-content img { width: 76px; height: 76px; border-radius: 50%; object-fit: cover; }
+.text-content h1 { color: #fff; font-size: clamp(20px, 2.2vw, 28px); }
+.text-content p { color: #e6f2ff; font-size: 14px; font-style: italic; }
+
+.nav_bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(135deg, #DDF6D2 0%, #C8E6C9 100%);
+  padding: 6px 20px; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,.1);
+}
+.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav_bar a { color: #113D43; font-size: 15px; font-weight: 600; padding: 10px 14px; text-decoration: none; border-radius: 8px; white-space: nowrap; }
+.nav_bar a:hover { background: #4CAF50; color: #fff; }
+
+.dropdown { position: relative; }
+.dropdown-content {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 210px;
+  background: #E8F5E9; border-radius: 8px; box-shadow: 0 8px 16px rgba(0,0,0,.18); z-index: 1001;
+}
+.dropdown:hover .dropdown-content, .dropdown.active .dropdown-content { display: block; }
+
+.search-box { display: flex; align-items: center; background: #fff; border-radius: 25px; overflow: hidden; margin-left: auto; }
+.search-box input { padding: 8px 14px; border: none; outline: none; width: 170px; font-family: inherit; }
+.search-box button { padding: 8px 12px; border: none; background: #FEA405; color: #fff; cursor: pointer; }
+
+.menu-toggle { display: none; font-size: 24px; background: transparent; border: none; color: #113D43; cursor: pointer; }
+
+.notice-marquee { width: 100%; overflow: hidden; background: #fff3cd; border-block: 1px solid #ffc107; padding: 10px 0; }
+.notice-track { display: flex; width: max-content; animation: noticeScroll 70s linear infinite; }
+.notice-marquee:hover .notice-track { animation-play-state: paused; }
+.notice-item { flex-shrink: 0; padding-right: 70px; color: #990000; font-weight: 500; }
+@keyframes noticeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon" />
+  <title>পরামর্শ | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+
+  <style>
+    .advice-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+    .advice-tip-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #16a34a;
+      border-radius: 10px;
+      padding: 15px;
+    }
+    .advice-tip-card h3 {
+      color: #113d43;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .advice-tip-card p {
+      color: #475569;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .advice-card-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 14px;
+    }
+    .advice-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .advice-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .advice-field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #113d43;
+    }
+    .advice-field input,
+    .advice-field select,
+    .advice-field textarea {
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+    .advice-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .advice-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #0f5132 0%, #2e7d32 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(25, 135, 84, 0.24);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .advice-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(25, 135, 84, 0.34);
+    }
+    .advice-preview {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f0f9ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      color: #0f172a;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* Stylish Bottom Action Buttons */
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .action-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .action-pill-btn.secondary {
+      background: #ffffff;
+      color: #113D43;
+      border: 1.5px solid #198754;
+      box-shadow: 0 4px 12px rgba(17, 61, 67, 0.08);
+    }
+    .action-pill-btn.secondary:hover {
+      background: #eaf6e7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(25, 135, 84, 0.16);
+    }
+    .action-pill-btn.primary {
+      background: linear-gradient(135deg, #0f5132 0%, #2e7d32 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 6px 16px rgba(25, 135, 84, 0.28);
+    }
+    .action-pill-btn.primary:hover {
+      background: linear-gradient(135deg, #146c43 0%, #388e3c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(25, 135, 84, 0.36);
+    }
+
+    @media print {
+      .nav_bar, .right-sidebar, .advice-actions, .bottom-actions,
+      #feedbackBtn, #backToTop, .feedback-form, .footer {
+        display: none !important;
+      }
+      .main-container {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
+      </div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">হোম</a>
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="gallery.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html" class="active" aria-current="page">পরামর্শ</a>
+
+      <div class="dropdown" id="dropdown">
+        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+        </div>
+      </div>
+      <a href="contact.html">যোগাযোগ</a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="পরামর্শ খুঁজুন..." id="searchInput" aria-label="পরামর্শ অনুসন্ধান" autocomplete="off" />
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </nav>
+
+  <div class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== Notice Marquee ===== -->
+  <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
+    <div class="notice-label">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>সর্বশেষ</span>
+    </div>
+    <div class="notice-viewport">
+      <div class="notice-track" id="noticeTrack">
+        <span class="notice-item">📢 আগামী ২৪ ডিসেম্বর ২০২৬, বৃহস্পতিবার, সকাল ১০:০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের ফলাফল প্রকাশ ও ২০২৭ শিক্ষাবর্ষের নতুন পাঠ্যবই বিতরণ করা হবে।</span>
+        <span class="notice-item">📢 ২০২৭ শিক্ষাবর্ষে ৪+, ৫+ এবং ১ম থেকে ৫ম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে।</span>
+        <span class="notice-item">📢 শিক্ষার্থীদের নিয়মিত উপস্থিতি, নির্ধারিত পোশাক ও নৈতিক শিক্ষায় অভিভাবকদের সহযোগিতা কাম্য।</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Main Layout ===== -->
+  <div class="main-container">
+    <main class="content-main">
+
+      <section class="main-section" id="advice">
+        <div class="section-box">
+          <div class="section-main-header">💡 পরামর্শ</div>
+
+          <div class="advice-tips-grid" id="adviceTipsGrid">
+            <article class="advice-tip-card">
+              <h3>📚 নিয়মিত পড়াশোনা</h3>
+              <p>প্রতিদিন নির্ধারিত সময়ে বাড়ির কাজ ও পাঠ্যবই অনুশীলনের অভ্যাস গড়ে তুলুন।</p>
+            </article>
+            <article class="advice-tip-card">
+              <h3>👕 শৃঙ্খলা ও পোশাক</h3>
+              <p>সকালের সমাবেশে অংশ নিতে নির্ধারিত পোশাক ও পরিচ্ছন্নতা বজায় রাখুন।</p>
+            </article>
+            <article class="advice-tip-card">
+              <h3>🤝 অভিভাবক-শিক্ষক সমন্বয়</h3>
+              <p>শিক্ষার্থীর অগ্রগতি ও সমস্যা নিয়ে শ্রেণি শিক্ষকের সাথে নিয়মিত কথা বলুন।</p>
+            </article>
+          </div>
+
+          <div class="advice-card-box">
+            <h3 style="color: #113d43; margin-bottom: 12px;">📝 পরামর্শ ফরম</h3>
+            <form id="advicePageForm" action="../submit_advice.php" method="POST">
+              <div class="advice-form-grid">
+                <div class="advice-field">
+                  <label for="adviceName">আপনার নাম *</label>
+                  <input type="text" id="adviceName" name="name" required placeholder="পূর্ণ নাম লিখুন" />
+                </div>
+                <div class="advice-field">
+                  <label for="adviceTel">মোবাইল *</label>
+                  <input type="tel" id="adviceTel" name="tel" required pattern="01[3-9][0-9]{8}" placeholder="01XXXXXXXXX" />
+                </div>
+                <div class="advice-field">
+                  <label for="adviceEmail">ই-মেইল</label>
+                  <input type="email" id="adviceEmail" name="email" placeholder="example@mail.com" />
+                </div>
+                <div class="advice-field">
+                  <label for="adviceTopic">বিষয়</label>
+                  <select id="adviceTopic" name="topic">
+                    <option value="পাঠদান ও একাডেমিক">পাঠদান ও একাডেমিক</option>
+                    <option value="ভর্তি ও নোটিশ">ভর্তি ও নোটিশ</option>
+                    <option value="অবকাঠামো ও পরিবেশ">অবকাঠামো ও পরিবেশ</option>
+                    <option value="অন্যান্য">অন্যান্য</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="advice-field">
+                <label for="adviceText">আপনার পরামর্শ *</label>
+                <textarea id="adviceText" name="advice" rows="4" required placeholder="বিদ্যালয়ের উন্নয়নে আপনার মূল্যবান পরামর্শ লিখুন..."></textarea>
+              </div>
+
+              <div class="advice-actions">
+                <button type="submit" class="advice-btn">জমা দিন</button>
+                <button type="button" class="btn" id="previewAdviceBtn">খসড়া দেখুন</button>
+                <button type="button" class="btn" id="copyAdviceBtn" disabled>কপি করুন</button>
+                <button type="button" class="btn" id="printAdviceBtn">প্রিন্ট করুন</button>
+                <button type="reset" class="btn" id="resetAdviceBtn">রিসেট</button>
+              </div>
+            </form>
+
+            <div class="advice-preview" id="advicePreview" hidden></div>
+          </div>
+
+          <div class="bottom-actions">
+            <a class="action-pill-btn secondary" href="index.html">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>মূল পাতায় ফিরে যান</span>
+            </a>
+            <a class="action-pill-btn primary" href="contact.html">
+              <i class="fa-solid fa-address-book" aria-hidden="true"></i>
+              <span>যোগাযোগ করুন</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== Right Sidebar ===== -->
+    <aside class="right-sidebar">
+      <div class="sidebar-box sidebar-schedule">
+        <div class="datetime-banner" id="datetimeBanner"></div>
+        <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
+        <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
+        <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
+        <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
+        <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
+      </div>
+
+      <div class="sidebar-box sidebar-contact">
+        <h3>📞 যোগাযোগের তথ্য</h3>
+        <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
+        <p><strong>মোবাইল:</strong> +8801716651946</p>
+        <div class="contact-actions">
+          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
+          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
+          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="sidebar-box sidebar-links">
+        <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
+        <ul>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+          <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
+          <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
+          <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
+        </ul>
+      </div>
+
+      <button id="feedbackBtn">💬 মতামত দিন</button>
+    </aside>
+  </div>
+
+  <!-- ===== Back to Top & Feedback Modal ===== -->
+  <button id="backToTop" aria-label="উপরে যান">↑</button>
+  <div class="feedback-form" id="feedbackForm">
+    <h3>আপনার মতামত দিন</h3>
+    <form>
+      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
+      <div class="feedback-actions">
+        <input type="submit" value="জমা দিন" />
+        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>&copy; <span id="currentYear"></span> Goyhatta MGPS, All rights reserved.</p>
+    <p class="tooltip">Developer: <em>Md. Rasheduzzaman</em>
+      <span class="tooltiptext">প্রধান শিক্ষক (ভারপ্রাপ্ত), গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</span>
+    </p>
+  </footer>
+
+  <script type="module" src="js/index.js"></script>
+  <script>
+    (function () {
+      const navbar = document.getElementById('navbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const dropdown = document.getElementById('dropdown');
+      const othersMenu = document.getElementById('othersMenu');
+
+      function setMenuState(open) {
+        if (!navbar || !menuToggle) return;
+        navbar.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.textContent = open ? '✕' : '☰';
+      }
+
+      menuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuState(!navbar.classList.contains('active'));
+      });
+
+      navLinks?.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (link && link.id !== 'othersMenu') {
+          setMenuState(false);
+        }
+      });
+
+      othersMenu?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const open = dropdown?.classList.toggle('active');
+        othersMenu.setAttribute('aria-expanded', String(Boolean(open)));
+      });
+
+      othersMenu?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          othersMenu.click();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navbar && !navbar.contains(e.target)) {
+          setMenuState(false);
+          dropdown?.classList.remove('active');
+          othersMenu?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setMenuState(false);
+          dropdown?.classList.remove('active');
+          othersMenu?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const searchStatus = document.getElementById('searchStatus');
+      const cards = document.querySelectorAll('#adviceTipsGrid .advice-tip-card');
+
+      function toBengaliDigits(num) {
+        return String(num).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+      }
+
+      function filterTips() {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        if (clearSearchBtn) clearSearchBtn.hidden = !q;
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = !q || card.textContent.toLowerCase().includes(q);
+          card.hidden = !match;
+          if (match) visible++;
+        });
+
+        if (searchStatus) {
+          searchStatus.hidden = !q;
+          searchStatus.textContent = q ? `"${searchInput.value.trim()}" এর জন্য ${toBengaliDigits(visible)}টি পরামর্শ মিলেছে।` : '';
+        }
+      }
+
+      searchInput?.addEventListener('input', filterTips);
+      clearSearchBtn?.addEventListener('click', () => {
+        searchInput.value = '';
+        filterTips();
+        searchInput.focus();
+      });
+
+      const form = document.getElementById('advicePageForm');
+      const previewBtn = document.getElementById('previewAdviceBtn');
+      const copyBtn = document.getElementById('copyAdviceBtn');
+      const printBtn = document.getElementById('printAdviceBtn');
+      const preview = document.getElementById('advicePreview');
+      let latestText = '';
+
+      function buildDraft() {
+        const name = document.getElementById('adviceName').value.trim() || 'উল্লেখ নেই';
+        const tel = document.getElementById('adviceTel').value.trim() || 'উল্লেখ নেই';
+        const email = document.getElementById('adviceEmail').value.trim() || 'উল্লেখ নেই';
+        const topic = document.getElementById('adviceTopic').value;
+        const advice = document.getElementById('adviceText').value.trim();
+        if (!advice) return '';
+
+        return [
+          'পরামর্শ খসড়া — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়',
+          `নাম: ${name}`,
+          `মোবাইল: ${tel}`,
+          `ই-মেইল: ${email}`,
+          `বিষয়: ${topic}`,
+          `পরামর্শ: ${advice}`
+        ].join('\n');
+      }
+
+      previewBtn?.addEventListener('click', () => {
+        const draft = buildDraft();
+        if (!draft) {
+          document.getElementById('adviceText').focus();
+          return;
+        }
+        latestText = draft;
+        preview.innerHTML = draft
+          .split('\n')
+          .map((line, idx) => idx === 0 ? `<strong>${line}</strong>` : line)
+          .join('<br />');
+        preview.hidden = false;
+        copyBtn.disabled = false;
+      });
+
+      form?.addEventListener('submit', (e) => {
+        const draft = buildDraft();
+        if (draft) {
+          latestText = draft;
+          preview.innerHTML = '<strong>পরামর্শটি জমা দেওয়ার জন্য প্রস্তুত করা হয়েছে।</strong><br />' +
+            draft.split('\n').slice(1).join('<br />');
+          preview.hidden = false;
+          copyBtn.disabled = false;
+        }
+        // স্ট্যাটিক সার্ভারে PHP না থাকলে 404 এড়াতে চাইলে নিচের লাইন আনকমেন্ট করতে পারেন:
+        // e.preventDefault();
+      });
+
+      form?.addEventListener('reset', () => {
+        latestText = '';
+        preview.hidden = true;
+        preview.innerHTML = '';
+        copyBtn.disabled = true;
+      });
+
+      copyBtn?.addEventListener('click', async () => {
+        if (!latestText) return;
+        try {
+          await navigator.clipboard.writeText(latestText);
+          copyBtn.textContent = 'কপি হয়েছে';
+          setTimeout(() => { copyBtn.textContent = 'কপি করুন'; }, 1800);
+        } catch {
+          copyBtn.textContent = 'কপি ব্যর্থ';
+        }
+      });
+
+      printBtn?.addEventListener('click', () => {
+        window.print();
+      });
+
+      const track = document.getElementById('noticeTrack');
+      if (track && !track.dataset.cloned) {
+        track.dataset.cloned = 'true';
+        track.innerHTML += track.innerHTML;
+      }
+    })();
+  </script>
+</body>
+</html>

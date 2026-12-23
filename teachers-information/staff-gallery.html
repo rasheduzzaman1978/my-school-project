@@ -3,355 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon">
-<title>staff-gallery-section</title>
+<link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon">
+<title>শিক্ষকমণ্ডলী গ্যালারি | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+  :root{
+    --bg-start:#eef5ea;
+    --bg-end:#d6e9e6;
+    --surface:#ffffffeb;
+    --surface-strong:#ffffff;
+    --ink:#0f3a3f;
+    --muted:#3c696d;
+    --accent:#1f8a5b;
+    --accent-dark:#156b46;
+    --accent-soft:#e4f6ec;
+    --sky:#0ea5e9;
+    --sky-dark:#0284c7;
+    --border:rgba(15,58,63,.12);
+    --shadow-sm:0 6px 18px rgba(15,58,63,.07);
+    --shadow-md:0 14px 32px rgba(15,58,63,.13);
+    --shadow-lg:0 24px 60px rgba(15,58,63,.28);
+    --radius-lg:20px;
+    --radius-md:14px;
+  }
+
   *{margin:0;padding:0;box-sizing:border-box}
 
   body{
     font-family:"Noto Sans Bengali","SutonnyMJ","Kalpurush",Arial,sans-serif;
-    background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
-    min-height:100vh; line-height:1.6; color:#113D43;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(31,138,91,.13), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(14,165,233,.12), transparent 38%),
+      linear-gradient(145deg,var(--bg-start) 0%,var(--bg-end) 100%);
+    min-height:100vh; line-height:1.6; color:var(--ink);
   }
 
-  /* ===== NAVBAR ===== */
+  /* ===== NAVBAR / HEADER ===== */
   .nav_bar{
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-    padding:0 20px; position:sticky; top:0; z-index:1000;
-    box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
-    transition:all .3s ease; animation:fadeInUp .6s ease-out;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:rgba(232,247,236,.92);
+    padding:8px 22px; position:sticky; top:0; z-index:1000;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 8px 24px rgba(15,58,63,.08);
+    backdrop-filter:blur(14px);
+    animation:fadeInUp .55s ease-out;
   }
-  .nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
 
-  .nav-links{display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; justify-content:center}
-  .nav_bar a{
-    color:#113D43; font-size:20px; font-weight:500; padding:12px 16px; text-decoration:none;
-    transition:all .3s cubic-bezier(.4,0,.2,1); white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
+  .nav-links{
+    display:flex; align-items:center; gap:4px; flex-wrap:wrap;
+    justify-content:flex-start; flex:1 1 auto; min-width:0;
   }
-  .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
-  .nav_bar a:hover::before{left:100%}
-  .nav_bar a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none; box-shadow:0 4px 12px rgba(76,175,80,.25)}
-  .nav_bar a:active{transform:translateY(0)}
+  .nav_bar a{
+    color:var(--ink); font-size:15.5px; font-weight:600; padding:8px 12px; text-decoration:none;
+    transition:all .22s ease; white-space:nowrap; border-radius:10px;
+  }
+  .nav_bar a:hover{
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    color:#fff; box-shadow:0 6px 16px rgba(31,138,91,.22);
+  }
+  .nav_bar a:focus-visible, .btn:focus-visible, .menu-toggle:focus-visible, .lightbox .close:focus-visible, .search-box button:focus-visible, .search-box input:focus-visible{
+    outline:3px solid rgba(31,138,91,.45); outline-offset:2px;
+  }
 
   /* Dropdown */
   .dropdown{position:relative; display:inline-block}
   .dropdown > a{cursor:pointer}
   .dropdown-content{
-    display:none; position:absolute; background:linear-gradient(135deg,#E8F5E9 0%,#C8E6C9 100%);
-    min-width:200px; box-shadow:0 8px 16px rgba(0,0,0,.2); border-radius:8px; z-index:1001; overflow:hidden; transform:translateY(10px);
-    opacity:0; transition:all .3s ease;
+    display:none; position:absolute; top:calc(100% + 6px); left:0;
+    background:var(--surface-strong); border:1px solid var(--border);
+    min-width:225px; box-shadow:var(--shadow-md); border-radius:12px; z-index:1001; overflow:hidden;
+    transform:translateY(8px); opacity:0; transition:all .22s ease;
   }
-  .dropdown-content a{display:block; padding:12px 16px; font-size:16px; color:#113D43; text-decoration:none; transition:all .3s ease}
-  .dropdown-content a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none}
+  .dropdown-content a{display:block; padding:11px 16px; font-size:15px; color:var(--ink); text-decoration:none; border-radius:0}
+  .dropdown-content a:hover{background:var(--accent-soft); color:var(--accent-dark)}
 
-  /* Desktop hover */
   @media (min-width:769px){
-    .dropdown:hover .dropdown-content{display:block; transform:translateY(0); opacity:1}
-    .nav_bar a{display:inline-flex; align-items:center; height:48px; will-change:transform}
+    .dropdown:hover .dropdown-content,
+    .dropdown.active .dropdown-content{display:block; transform:translateY(0); opacity:1}
+    .nav_bar a{display:inline-flex; align-items:center; height:40px}
   }
 
   /* Search Box */
   .search-box{
-    display:flex; align-items:center; background:#fff; border-radius:25px; overflow:hidden;
-    box-shadow:0 3px 10px rgba(0,0,0,.1); transition:all .3s ease;
-    position:absolute; right:20px; top:50%; transform:translateY(-50%);
+    display:flex; align-items:center; background:var(--surface-strong); border:1px solid var(--border);
+    border-radius:999px; overflow:hidden; box-shadow:var(--shadow-sm); transition:all .22s ease;
+    flex:0 0 auto;
   }
-  .search-box:focus-within{transform:translateY(-50%) scale(1.02); box-shadow:0 5px 20px rgba(0,0,0,.15)}
-  .search-box input{padding:8px 16px; border:none; font-size:16px; outline:none; background:transparent; width:200px; font-family:inherit}
-  .search-box input::placeholder{color:#999}
-  .search-box button{padding:8px 13px; border:none; background:linear-gradient(135deg,#FEA405,#FF9800); color:#fff; cursor:pointer; font-size:16px; transition:all .3s ease; display:flex; align-items:center; justify-content:center}
-  .search-box button:hover{background:linear-gradient(135deg,#FF9800,#F57C00); transform:scale(1.05)}
+  .search-box:focus-within{border-color:var(--accent); box-shadow:0 8px 22px rgba(31,138,91,.16)}
+  .search-box input{padding:7px 14px; border:none; font-size:14.5px; outline:none; background:transparent; width:175px; font-family:inherit; color:var(--ink)}
+  .search-box input::placeholder{color:#7a989b}
+  .search-box button{padding:7px 13px; border:none; background:linear-gradient(135deg,#f59e0b,#ea580c); color:#fff; cursor:pointer; font-size:14.5px; transition:filter .2s ease}
+  .search-box button:hover{filter:brightness(1.06)}
 
   /* Hamburger */
-  .menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1)}
-  .menu-toggle:hover{background:rgba(255,255,255,.2); transform:scale(1.1)}
-  .menu-toggle.rotated{transform:rotate(180deg); transition:transform .3s ease}
+  .menu-toggle{display:none; font-size:21px; color:var(--ink); cursor:pointer; padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.8); border:1px solid var(--border)}
 
   /* ===== SECTION WRAPPER ===== */
-  .section{max-width:1200px; margin:32px auto; padding:0 16px;}
-  .section h2{font-size:28px; font-weight:700; margin-bottom:14px; color:#0f3a3f;}
-  .section p.lead{margin-bottom:22px; color:#24555a;}
+  .section{max-width:1220px; margin:28px auto; padding:0 16px 72px;}
+
+  .section-hero{
+    background:linear-gradient(135deg, rgba(255,255,255,.9), rgba(242,250,245,.8));
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg);
+    padding:24px 26px;
+    box-shadow:var(--shadow-sm);
+    margin-bottom:20px;
+  }
+  .section-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px;}
+  .section h2{font-size:clamp(24px,3vw,32px); font-weight:700; color:var(--ink); letter-spacing:-.2px;}
+  .result-count{
+    font-size:14px; font-weight:700; color:var(--accent-dark);
+    background:var(--accent-soft); padding:6px 14px; border-radius:999px;
+    border:1px solid rgba(31,138,91,.22);
+  }
+  .section p.lead{color:var(--muted); font-size:16px;}
 
   /* ===== TEACHERS GALLERY ===== */
   .teachers-wrap{
-    background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.35));
-    border:1px solid rgba(17,61,67,0.12);
-    box-shadow:0 12px 30px rgba(17,61,67,0.08);
-    border-radius:18px;
-    padding:18px;
+    background:rgba(255,255,255,.58);
+    backdrop-filter:blur(10px);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow-md);
+    border-radius:var(--radius-lg);
+    padding:20px;
   }
   .teacher-grid{
-    display:grid; gap:16px;
+    display:grid; gap:18px;
     grid-template-columns:repeat(1,minmax(0,1fr));
   }
   @media (min-width:520px){ .teacher-grid{grid-template-columns:repeat(2,1fr);} }
-  @media (min-width:768px){ .teacher-grid{grid-template-columns:repeat(3,1fr);} }
-  @media (min-width:1024px){ .teacher-grid{grid-template-columns:repeat(4,1fr);} }
+  @media (min-width:820px){ .teacher-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (min-width:1100px){ .teacher-grid{grid-template-columns:repeat(4,1fr);} }
 
   .teacher-card{
-    background:#ffffffcf;
-    border:1px solid rgba(17,61,67,0.10);
-    border-radius:16px; overflow:hidden;
-    box-shadow:0 8px 20px rgba(17,61,67,0.08);
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius-md); overflow:hidden;
+    box-shadow:var(--shadow-sm);
     transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
     display:flex; flex-direction:column;
   }
   .teacher-card:hover{
-    transform:translateY(-4px);
-    box-shadow:0 14px 32px rgba(17,61,67,0.14);
-    border-color:rgba(17,61,67,0.18);
+    transform:translateY(-5px);
+    box-shadow:var(--shadow-md);
+    border-color:rgba(31,138,91,.32);
   }
-  .t-photo{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#e7f5ef;}
-  .t-body{padding:12px 14px 14px}
-  .t-name{font-size:18px; font-weight:700; color:#103c40; line-height:1.3}
-  .t-role{font-size:14px; color:#2d6b70; margin-top:4px}
-  .t-meta{font-size:13px; color:#376f71; margin-top:6px}
-  .t-actions{margin-top:10px; display:flex; gap:8px;}
-  .btn{flex:1; text-align:center; padding:8px 10px; border:none; cursor:pointer; border-radius:10px; font-size:14px; font-weight:600; background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; box-shadow:0 6px 14px rgba(76,175,80,.22); transition:transform .2s ease, box-shadow .2s ease;}
-  .btn:hover{transform:translateY(-1px); box-shadow:0 10px 20px rgba(76,175,80,.28)}
-  .btn.secondary{background:linear-gradient(135deg,#0ea5e9,#0284c7); box-shadow:0 6px 14px rgba(2,132,199,.22);}
+  .photo-frame{position:relative; overflow:hidden; background:#e7f3ee;}
+  .t-photo{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; transition:transform .35s ease;}
+  .teacher-card:hover .t-photo{transform:scale(1.03);}
+
+  .t-body{padding:14px 15px 16px; display:flex; flex-direction:column; flex:1;}
+  .t-name{font-size:18px; font-weight:700; color:var(--ink); line-height:1.35}
+  .t-role{font-size:13.5px; color:var(--accent-dark); font-weight:600; margin-top:4px}
+  .t-meta{
+    display:inline-flex; align-items:center; width:fit-content;
+    font-size:12.5px; font-weight:600; color:var(--muted);
+    background:#f1f6f5; border:1px solid rgba(15,58,63,.09);
+    padding:3px 10px; border-radius:999px; margin-top:8px;
+  }
+  .t-actions{margin-top:auto; padding-top:14px; display:flex; gap:8px;}
+  .btn{
+    flex:1; text-align:center; padding:9px 11px; border:none; cursor:pointer;
+    border-radius:10px; font-size:13.5px; font-weight:700; text-decoration:none;
+    font-family:inherit;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#fff;
+    box-shadow:0 6px 14px rgba(31,138,91,.22); transition:transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  }
+  .btn:hover{transform:translateY(-1px); filter:brightness(1.04); box-shadow:0 10px 20px rgba(31,138,91,.28)}
+  .btn.secondary{background:linear-gradient(135deg,var(--sky),var(--sky-dark)); box-shadow:0 6px 14px rgba(2,132,199,.22);}
+
+  .empty-state{
+    text-align:center; padding:32px 18px; color:var(--ink); font-weight:600;
+    background:var(--surface-strong); border:1px dashed var(--border); border-radius:14px; display:none;
+  }
+  .empty-state.visible{display:block;}
 
   /* ===== Lightbox (modal) ===== */
-  .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:4000; padding:18px;}
+  .lightbox{position:fixed; inset:0; background:rgba(9,27,30,.68); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; z-index:4000; padding:18px;}
   .lightbox.open{display:flex}
-  .lightbox-card{background:#fff; border-radius:16px; max-width:920px; width:min(92vw,900px); overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.35); display:grid; grid-template-columns:1fr; gap:0;}
-  @media (min-width:800px){ .lightbox-card{grid-template-columns:1.2fr .8fr;} }
-  .lightbox img{width:100%; height:100%; object-fit:cover; background:#eef7f2; aspect-ratio:1/1;}
-  .lightbox-body{padding:16px}
-  .lightbox h3{margin-bottom:6px; color:#0f3a3f}
-  .lightbox p{color:#2b5d61}
-  .lightbox .close{position:absolute; top:14px; right:14px; background:#fff; border:none; width:38px; height:38px; border-radius:50%; font-size:20px; cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.25);}
+  .lightbox-card{
+    position:relative; background:var(--surface-strong); border:1px solid var(--border);
+    border-radius:var(--radius-lg); max-width:920px; width:min(92vw,900px); max-height:90vh;
+    overflow:auto; box-shadow:var(--shadow-lg); display:grid; grid-template-columns:1fr; align-items:start;
+  }
+  @media (min-width:800px){ .lightbox-card{grid-template-columns:1.15fr .85fr;} }
+  .lightbox img{width:100%; height:auto; max-height:78vh; object-fit:cover; background:#eef7f2; display:block;}
+  .lightbox-body{padding:24px; display:flex; flex-direction:column; gap:10px; min-height:100%;}
+  .lightbox h3{color:var(--ink); font-size:23px; padding-right:34px;}
+  .lightbox p{color:var(--muted); font-size:15px;}
+  .lightbox .close{
+    position:absolute; top:12px; right:12px; background:var(--surface-strong); color:var(--ink);
+    border:1px solid var(--border); width:38px; height:38px; border-radius:50%; font-size:18px;
+    cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.18); z-index:2; transition:transform .2s ease;
+  }
+  .lightbox .close:hover{transform:scale(1.07);}
 
   /* ===== Back to Home (fixed) ===== */
   .back-home{
     position:fixed; right:18px; bottom:18px;
     display:inline-flex; align-items:center; gap:8px;
-    padding:10px 14px; border-radius:999px; text-decoration:none;
-    background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; font-weight:700;
-    box-shadow:0 6px 18px rgba(76,175,80,.28);
-    z-index:3500;
+    padding:11px 16px; border-radius:999px; text-decoration:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#fff; font-weight:700;
+    box-shadow:0 10px 24px rgba(31,138,91,.32); z-index:3500; transition:transform .2s ease, box-shadow .2s ease;
   }
-  .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
+  .back-home:focus,.back-home:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(31,138,91,.4);}
 
-  /* ===== Media ===== */
-  @media (max-width:1024px){
-    .search-box input{width:150px}
-    .nav_bar a{font-size:16px; padding:10px 12px}
-    .dropdown-content{min-width:180px}
+  /* ===== Responsive Header & Layout ===== */
+  @media (max-width:1180px){
+    .nav_bar{flex-wrap:wrap; justify-content:center; padding:10px 16px;}
+    .nav-links{justify-content:center; flex:1 1 100%;}
+    .search-box{margin-top:6px;}
+    .search-box input{width:200px;}
   }
   @media (max-width:768px){
-    .nav_bar{flex-direction:column; align-items:center; padding:15px 20px 0; justify-content:center}
-    .menu-toggle{display:block; position:absolute; top:15px; right:20px}
+    .nav_bar{flex-direction:column; align-items:stretch; padding:12px 16px; gap:0;}
+    .menu-toggle{display:inline-flex; align-items:center; justify-content:center; align-self:flex-end; margin-bottom:6px;}
 
     .nav-links{
-      flex-direction:column; width:100%; max-height:0; overflow:hidden; transition:max-height .5s ease-out; align-items:center;
+      flex-direction:column; width:100%; max-height:0; overflow:hidden;
+      transition:max-height .4s ease-out; align-items:center; gap:4px;
     }
-    .nav_bar.active .nav-links{max-height:850px; padding-bottom:5px}
+    .nav_bar.active .nav-links{max-height:900px; padding:6px 0 10px;}
 
     .nav_bar a{
-      display:block; width:80%; text-align:center; padding:8px; margin:3px auto; border-radius:10px;
-      background:rgba(255,255,255,.1); backdrop-filter:blur(5px);
-      transform:translateX(-100px); opacity:0; transition:all .4s cubic-bezier(.4,0,.2,1);
+      display:block; width:92%; text-align:center; padding:9px 12px; border-radius:10px;
+      background:rgba(255,255,255,.78);
     }
-    .nav_bar.active a{transform:translateX(0); opacity:1}
 
-    .dropdown{width:80%;}
-    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.1); margin:5px 0; border-radius:8px; transform:none; opacity:1; transition:none;}
+    .dropdown{width:92%;}
+    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.65); margin:4px 0; border-radius:10px; transform:none; opacity:1;}
     .dropdown.active .dropdown-content{display:block}
-    .dropdown-content a{padding:10px 15px; text-align:center; font-size:15px}
+    .dropdown-content a{padding:9px 14px; text-align:center; font-size:14.5px; width:100%;}
 
-    .nav_bar.active .nav-links > a:nth-of-type(1){transition-delay:.05s}
-    .nav_bar.active .nav-links > a:nth-of-type(2){transition-delay:.1s}
-    .nav_bar.active .nav-links > a:nth-of-type(3){transition-delay:.15s}
-    .nav_bar.active .nav-links > a:nth-of-type(4){transition-delay:.2s}
-    .nav_bar.active .nav-links > a:nth-of-type(5){transition-delay:.25s}
-    .nav_bar.active .nav-links > a:nth-of-type(6){transition-delay:.3s}
-    .nav_bar.active .nav-links > a:nth-of-type(7){transition-delay:.35s}
-    .nav_bar.active .nav-links > a:nth-of-type(8){transition-delay:.4s}
-
-    .search-box{width:80%; margin:15px 0 10px; opacity:0; transform:translateY(-20px); transition:all .3s ease; position:static; right:auto; top:auto}
-    .nav_bar.active .search-box{opacity:1; transform:translateY(0); transition-delay:.5s}
-    .search-box input{flex:1; width:auto}
+    .search-box{display:none; width:92%; margin:6px auto 4px;}
+    .nav_bar.active .search-box{display:flex;}
+    .search-box input{flex:1; width:auto;}
   }
 
-  /* Animations (only the one navbar uses) */
-  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)}}
 
   @media (prefers-reduced-motion: reduce){
-    .nav_bar a, .dropdown-content, .search-box, .menu-toggle, .teacher-card, .btn {transition:none !important}
+    .nav_bar, .nav_bar a, .dropdown-content, .search-box, .menu-toggle, .teacher-card, .t-photo, .btn, .back-home {transition:none !important; animation:none !important}
   }
 </style>
 </head>
 <body>
 
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+
     <div class="nav-links" id="navLinks">
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
+      <a href="index.html">হোম</a>
+      <a href="../school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="../teachers.html">শিক্ষক</a>
+      <a href="../students.html">শিক্ষার্থী</a>
+      <a href="../results.html">ফলাফল</a>
+      <a href="../notices.html">নোটিশ বোর্ড</a>
+      <a href="../galleries.html">গ্যালারি</a>
+      <a href="../admission.html">ভর্তি</a>
+      <a href="../advice.html">পরামর্শ</a>
 
       <!-- Dropdown -->
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
         </div>
       </div>
 
-      <a href="#contact">যোগাযোগ</a>
+      <a href="../contact.html">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ">
+      <input type="text" placeholder="শিক্ষক খুঁজুন..." id="searchInput" aria-label="শিক্ষক সার্চ" autocomplete="off">
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
   <!-- ===== TEACHERS (Image Gallery) ===== -->
   <section id="teachers" class="section">
-    <h2>শিক্ষকবৃন্দ</h2>
-    <p class="lead">আমাদের বিদ্যালয়ের অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষকমণ্ডলী।</p>
+    <div class="section-hero">
+      <div class="section-head">
+        <h2>শিক্ষকবৃন্দ ও অফিস সহায়ক</h2>
+        <span class="result-count" id="resultCount">মোট ১১ জন</span>
+      </div>
+      <p class="lead">আমাদের বিদ্যালয়ের অভিজ্ঞ ও নিবেদিতপ্রাণ শিক্ষকমণ্ডলী ও অফিস সহায়ক।</p>
+    </div>
 
     <div class="teachers-wrap">
-      <div class="teacher-grid">
+      <div class="teacher-grid" id="teacherGrid">
         <!-- Card 1 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/htaser.jpg" alt="মোঃ আছের উদ্দিন সরকার - প্রধান শিক্ষক" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="teachers-staff/htaser.jpg" alt="মোঃ আছের উদ্দিন সরকার - প্রধান শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোঃ আছের উদ্দিন সরকার</div>
             <div class="t-role">প্রধান শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-           <a class="btn" href="teachers-information/aser-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a>    
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="teachers-staff/htaser.jpg" data-name="মোঃ আছের উদ্দিন সরকার" data-role="প্রধান শিক্ষক" data-meta="বিষয়: গণিত" data-info="teachers-information/aser-info.html">প্রিভিউ</button>
+              <a class="btn" href="teachers-information/aser-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
         <!-- Card 2 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোঃ রাশেদুজ্জামান</div>
-            <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-             <a class="btn" href="teachers-information/rashed-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-role">সহকারী শিক্ষক (ভারপ্রাপ্ত প্রধান শিক্ষক)</div>
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/rashed.jpg" data-name="মোঃ রাশেদুজ্জামান" data-role="সহকারী শিক্ষক (ভারপ্রাপ্ত প্রধান শিক্ষক)" data-meta="বিষয়: গণিত" data-info="../teachers-information/rashed-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/rashed-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
         <!-- Card 3 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-lutfun.jpg" alt="মোছাঃ লুৎফুন নাহার - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-lutfun.jpg" alt="মোছাঃ লুৎফুন নাহার - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোছাঃ লুৎফুন নাহার</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-             <a class="btn" href="teachers-information/lutfun-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-lutfun.jpg" data-name="মোছাঃ লুৎফুন নাহার" data-role="সহকারী শিক্ষক" data-meta="বিষয়: গণিত" data-info="../teachers-information/lutfun-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/lutfun-info.html">বিস্তারিত</a>
             </div>
-         
+          </div>
         </article>
 
         <!-- Card 4 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-tahmina.jpg" alt="মোছাঃ তাহমিনা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-tahmina.jpg" alt="মোছাঃ তাহমিনা খাতুন - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোছাঃ তাহমিনা খাতুন</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">বাংলা</div>
-             <a class="btn" href="teachers-information/tahmina-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: বাংলা</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-tahmina.jpg" data-name="মোছাঃ তাহমিনা খাতুন" data-role="সহকারী শিক্ষক" data-meta="বিষয়: বাংলা" data-info="../teachers-information/tahmina-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/tahmina-info.html">বিস্তারিত</a>
             </div>
-         
+          </div>
         </article>
 
         <!-- Card 5 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-shahera.jpg" alt="মোছাঃ সাহেরা খাতুন - সহকারী শিক্ষক (বাংলা)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-shahera.jpg" alt="মোছাঃ সাহেরা খাতুন - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোছাঃ সাহেরা খাতুন</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">বাংলা</div>
-             <a class="btn" href="teachers-information/shahera-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: বাংলা</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-shahera.jpg" data-name="মোছাঃ সাহেরা খাতুন" data-role="সহকারী শিক্ষক" data-meta="বিষয়: বাংলা" data-info="../teachers-information/shahera-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/shahera-info.html">বিস্তারিত</a>
             </div>
-         
+          </div>
         </article>
 
         <!-- Card 6 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-sultana.jpg" alt="মোছাঃ সুলতানা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-sultana.jpg" alt="মোছাঃ সুলতানা খাতুন - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোছাঃ সুলতানা খাতুন</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/sultana-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-sultana.jpg" data-name="মোছাঃ সুলতানা খাতুন" data-role="সহকারী শিক্ষক" data-meta="বিষয়: গণিত" data-info="../teachers-information/sultana-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/sultana-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
         <!-- Card 7 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-mohosin.jpg" alt="মোঃ মহসিন হোসেন - সহকারী শিক্ষক (ইংরেজি)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-mohosin.jpg" alt="মোঃ মহসিন হোসেন - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোঃ মহসিন হোসেন</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">ইংরেজি</div>
-            <a class="btn" href="teachers-information/mohosin-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: ইংরেজি</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-mohosin.jpg" data-name="মোঃ মহসিন হোসেন" data-role="সহকারী শিক্ষক" data-meta="বিষয়: ইংরেজি" data-info="../teachers-information/mohosin-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/mohosin-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
         <!-- Card 8 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-alireza.jpg" alt="মোঃ আলী রেজা - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-alireza.jpg" alt="মোঃ আলী রেজা - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোঃ আলী রেজা</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/alireza-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-alireza.jpg" data-name="মোঃ আলী রেজা" data-role="সহকারী শিক্ষক" data-meta="বিষয়: গণিত" data-info="../teachers-information/alireza-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/alireza-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
         <!-- Card 9 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-honufa.jpg" alt="মোছাঃ হনুফা খাতুন - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-honufa.jpg" alt="মোছাঃ হনুফা খাতুন - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মোছাঃ হনুফা খাতুন</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/honufa-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-honufa.jpg" data-name="মোছাঃ হনুফা খাতুন" data-role="সহকারী শিক্ষক" data-meta="বিষয়: গণিত" data-info="../teachers-information/honufa-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/honufa-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
         <!-- Card 10 -->
         <article class="teacher-card">
-          <img class="t-photo" src="teachers-staff/at-mahmudul.jpg" alt="মাহমুদুল হাসান - সহকারী শিক্ষক (গণিত)" loading="lazy">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/at-mahmudul.jpg" alt="মাহমুদুল হাসান - সহকারী শিক্ষক" loading="lazy">
+          </div>
           <div class="t-body">
             <div class="t-name">মাহমুদুল হাসান</div>
             <div class="t-role">সহকারী শিক্ষক</div>
-            <div class="t-meta">গণিত</div>
-            <a class="btn" href="teachers-information/mahmudul-info.html" rel="noopener" aria-label="শিক্ষার্থীদের তথ্য (নতুন ট্যাব)">বিস্তারিত দেখুন</a> 
+            <div class="t-meta">বিষয়: গণিত</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/at-mahmudul.jpg" data-name="মাহমুদুল হাসান" data-role="সহকারী শিক্ষক" data-meta="বিষয়: গণিত" data-info="../teachers-information/mahmudul-info.html">প্রিভিউ</button>
+              <a class="btn" href="../teachers-information/mahmudul-info.html">বিস্তারিত</a>
             </div>
-          
+          </div>
         </article>
 
+        <!-- Card 11 -->
+        <article class="teacher-card">
+          <div class="photo-frame">
+            <img class="t-photo" src="../teachers-staff/ramprosad.jpg" alt="শ্রী রামপ্রসাদ বাদ্যকার - দপ্তরী ও নৈশপ্রহরী" loading="lazy">
+          </div>
+          <div class="t-body">
+            <div class="t-name">শ্রী রামপ্রসাদ বাদ্যকার</div>
+            <div class="t-role">দপ্তরী ও নৈশপ্রহরী</div>
+            <div class="t-actions">
+              <button type="button" class="btn secondary" data-view="../teachers-staff/ramprosad.jpg" data-name="শ্রী রামপ্রসাদ বাদ্যকার" data-role="দপ্তরী ও নৈশপ্রহরী" data-info="../teachers-information/mahmudul-info.html">প্রিভিউ</button>
+              <a class="btn" href="teachers-information/mahmudul-info.html">বিস্তারিত</a>
+            </div>
+          </div>
+        </article>
       </div>
+
+      <div class="empty-state" id="emptyState">অনুসন্ধানের সাথে মিলে এমন কোনো শিক্ষক পাওয়া যায়নি।</div>
     </div>
   </section>
 
@@ -360,108 +484,161 @@
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" aria-modal="true" role="dialog" aria-label="শিক্ষক প্রোফাইল প্রিভিউ">
-    <button class="close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
     <div class="lightbox-card">
+      <button type="button" class="close" id="lbClose" aria-label="বন্ধ করুন">✕</button>
       <img id="lbImg" src="" alt="">
       <div class="lightbox-body">
-        <h3 id="lbName">Teacher Name</h3>
-        <p id="lbRole" style="margin-bottom:6px;"></p>
+        <h3 id="lbName">শিক্ষকের নাম</h3>
+        <p id="lbRole"></p>
         <p id="lbMeta"></p>
+        <a class="btn" id="lbLink" href="#" style="margin-top:auto;">সম্পূর্ণ তথ্য দেখুন</a>
       </div>
     </div>
   </div>
 
 <script>
-  const navbar = document.getElementById('navbar');
-  const menuToggle = document.getElementById('menuToggle');
-  const dropdown = document.getElementById('dropdown');
-  const othersMenu = document.getElementById('othersMenu');
-  const navLinksContainer = document.getElementById('navLinks');
-  const navLinks = navLinksContainer.querySelectorAll('a[href^="#"]');
-  const searchInput = document.getElementById('searchInput');
-  const searchBtn = document.getElementById('searchBtn');
+  (function () {
+    const FALLBACK_IMG = 'school_image/school-logo.png';
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdown = document.getElementById('dropdown');
+    const othersMenu = document.getElementById('othersMenu');
+    const searchInput = document.getElementById('searchInput');
+    const searchBtn = document.getElementById('searchBtn');
+    const cards = Array.from(document.querySelectorAll('.teacher-card'));
+    const resultCount = document.getElementById('resultCount');
+    const emptyState = document.getElementById('emptyState');
 
-  function openMenu(){ navbar.classList.add('active'); menuToggle.textContent='✖'; menuToggle.classList.add('rotated'); menuToggle.setAttribute('aria-expanded','true'); }
-  function closeMenu(){ navbar.classList.remove('active'); menuToggle.textContent='☰'; menuToggle.classList.remove('rotated'); menuToggle.setAttribute('aria-expanded','false'); dropdown.classList.remove('active'); othersMenu.setAttribute('aria-expanded','false'); }
-  function toggleMenu(){ navbar.classList.contains('active') ? closeMenu() : openMenu(); }
-  menuToggle.addEventListener('click', (e)=>{ e.stopPropagation(); toggleMenu(); });
-
-  function toggleDropdown(e){
-    if (window.innerWidth <= 768){
-      e.preventDefault(); e.stopPropagation();
-      const willBeActive=!dropdown.classList.contains('active');
-      dropdown.classList.toggle('active');
-      othersMenu.setAttribute('aria-expanded', willBeActive ? 'true':'false');
+    function toBengaliDigits(num) {
+      return String(num).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
     }
-  }
-  othersMenu.addEventListener('click', toggleDropdown);
-  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter'||e.key===' ') toggleDropdown(e); });
 
-  navLinks.forEach(link=>{
-    link.addEventListener('click', ()=>{ if (window.innerWidth <= 768){ setTimeout(()=>{ closeMenu(); },300); }});
-  });
+    function closeMenu() {
+      navbar.classList.remove('active');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+      dropdown.classList.remove('active');
+      othersMenu.setAttribute('aria-expanded', 'false');
+    }
 
-  document.addEventListener('click', (e)=>{
-    if (window.innerWidth <= 768 && !navbar.contains(e.target) && navbar.classList.contains('active')) closeMenu();
-  });
+    function toggleMenu() {
+      const isOpen = navbar.classList.toggle('active');
+      menuToggle.textContent = isOpen ? '✖' : '☰';
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
 
-  function handleSearch(){
-    const query = searchInput.value.trim();
-    if (query){ alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`); }
-    else { alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।'); }
-  }
-  searchBtn.addEventListener('click', handleSearch);
-  searchInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') handleSearch(); });
-
-  // Smooth scroll
-  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-    anchor.addEventListener('click', function(e){
-      const href = this.getAttribute('href');
-      if (!href || href === '#') return;
-      const targetId = href.substring(1);
-      const target = document.getElementById(targetId);
-      if (target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleMenu();
     });
-  });
 
-  /* ===== Lightbox logic ===== */
-  const lb = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lbImg');
-  const lbName = document.getElementById('lbName');
-  const lbRole = document.getElementById('lbRole');
-  const lbMeta = document.getElementById('lbMeta');
-  const lbClose = document.getElementById('lbClose');
+    function toggleDropdown(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const willBeActive = !dropdown.classList.contains('active');
+      dropdown.classList.toggle('active', willBeActive);
+      othersMenu.setAttribute('aria-expanded', String(willBeActive));
+    }
 
-  document.querySelectorAll('.teacher-card .btn[data-view]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const src = btn.getAttribute('data-view');
-      const name = btn.getAttribute('data-name') || 'শিক্ষক';
-      const role = btn.getAttribute('data-role') || '';
-      const meta = btn.getAttribute('data-meta') || '';
-
-      lbImg.src = src;
-      lbImg.alt = name + ' - ' + role;
-      lbName.textContent = name;
-      lbRole.textContent = role;
-      lbMeta.textContent = meta;
-
-      lb.classList.add('open');
-      document.body.style.overflow='hidden';
+    othersMenu.addEventListener('click', toggleDropdown);
+    othersMenu.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') toggleDropdown(e);
     });
-  });
 
-  function closeLightbox(){
-    lb.classList.remove('open');
-    document.body.style.overflow='';
-    setTimeout(()=>{ lbImg.src=''; },150);
-  }
-  lbClose.addEventListener('click', closeLightbox);
-  lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLightbox(); });
-  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && lb.classList.contains('open')) closeLightbox(); });
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target)) closeMenu();
+    });
 
-  // Ensure menu state on resize
-  window.addEventListener('resize', ()=>{ if (window.innerWidth > 768){ closeMenu(); }});
-  document.addEventListener('DOMContentLoaded', closeMenu);
+    function filterTeachers() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      let visible = 0;
+      cards.forEach((card) => {
+        const match = !q || card.textContent.toLowerCase().includes(q);
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      resultCount.textContent = q
+        ? `মিলেছে ${toBengaliDigits(visible)} জন`
+        : `মোট ${toBengaliDigits(visible)} জন`;
+      emptyState.classList.toggle('visible', visible === 0);
+    }
+
+    searchInput.addEventListener('input', filterTeachers);
+    searchBtn.addEventListener('click', () => {
+      filterTeachers();
+      document.getElementById('teachers').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Card image fallback (loop-safe)
+    document.querySelectorAll('.t-photo').forEach((img) => {
+      img.addEventListener('error', () => {
+        if (img.dataset.fallbackApplied) return;
+        img.dataset.fallbackApplied = 'true';
+        img.src = FALLBACK_IMG;
+      });
+    });
+
+    // Lightbox logic
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbName = document.getElementById('lbName');
+    const lbRole = document.getElementById('lbRole');
+    const lbMeta = document.getElementById('lbMeta');
+    const lbLink = document.getElementById('lbLink');
+    const lbClose = document.getElementById('lbClose');
+
+    document.querySelectorAll('.teacher-card').forEach((card) => {
+      const btn = card.querySelector('.btn[data-view]');
+      const detailLink = card.querySelector('a.btn[href]');
+      if (!btn) return;
+
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-view') || FALLBACK_IMG;
+        const name = btn.getAttribute('data-name') || 'শিক্ষক';
+        const role = btn.getAttribute('data-role') || '';
+        const meta = btn.getAttribute('data-meta') || '';
+        const info = (detailLink && detailLink.getAttribute('href')) || btn.getAttribute('data-info') || '#';
+
+        lbImg.onerror = () => {
+          lbImg.onerror = null;
+          lbImg.src = FALLBACK_IMG;
+        };
+        lbImg.src = src;
+        lbImg.alt = `${name} - ${role}`;
+        lbName.textContent = name;
+        lbRole.textContent = role;
+        lbMeta.textContent = meta;
+        lbMeta.style.display = meta ? '' : 'none';
+        lbLink.href = info;
+
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      });
+    });
+
+    function closeLightbox() {
+      lb.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        lbImg.onerror = null;
+        lbImg.src = '';
+      }, 150);
+    }
+
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (lb.classList.contains('open')) closeLightbox();
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) closeMenu();
+    });
+  })();
 </script>
 </body>
 </html>

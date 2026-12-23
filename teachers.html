@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon" />
+  <title>শিক্ষকমণ্ডলী | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+
+  <style>
+    .teachers-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding: 14px 18px;
+      background: #f4fbf4;
+      border-left: 4px solid #4CAF50;
+      border-radius: 10px;
+    }
+    .teachers-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      font-size: 14.5px;
+      color: #113D43;
+    }
+    .teachers-stats p {
+      margin: 0;
+    }
+    .teachers-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-chip {
+      border: 1px solid #4CAF50;
+      background: #fff;
+      color: #113D43;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .filter-chip.active,
+    .filter-chip:hover {
+      background: #4CAF50;
+      color: #fff;
+    }
+    .teachers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+    .teacher-card {
+      background: #f8faf9;
+      border-radius: 12px;
+      padding: 20px 16px;
+      text-align: center;
+      border-top: 4px solid #4CAF50;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .teacher-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #DDF6D2;
+      background: #e9eef2;
+    }
+    .teacher-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #113D43;
+    }
+    .teacher-role {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c7fb8;
+    }
+    .teacher-meta {
+      font-size: 13px;
+      color: #4a5568;
+    }
+    .teacher-link {
+      margin-top: auto;
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #EAF6E7;
+      color: #113D43;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .teacher-link:hover {
+      background: #4CAF50;
+      color: #fff;
+    }
+
+    /* Stylish Bottom Action Buttons */
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .action-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .action-pill-btn.secondary {
+      background: #ffffff;
+      color: #113D43;
+      border: 1.5px solid #198754;
+      box-shadow: 0 4px 12px rgba(17, 61, 67, 0.08);
+    }
+    .action-pill-btn.secondary:hover {
+      background: #eaf6e7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(25, 135, 84, 0.16);
+    }
+    .action-pill-btn.primary {
+      background: linear-gradient(135deg, #0f5132 0%, #2e7d32 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 6px 16px rgba(25, 135, 84, 0.28);
+    }
+    .action-pill-btn.primary:hover {
+      background: linear-gradient(135deg, #146c43 0%, #388e3c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(25, 135, 84, 0.36);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
+      </div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">হোম</a>
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html" class="active" aria-current="page">শিক্ষক</a>
+      <a href="students.html">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="gallery.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
+
+      <div class="dropdown" id="dropdown">
+        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+        </div>
+      </div>
+      <a href="contact.html">যোগাযোগ</a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="শিক্ষক খুঁজুন..." id="searchInput" aria-label="শিক্ষক অনুসন্ধান" autocomplete="off" />
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </nav>
+
+  <div class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== Notice Marquee ===== -->
+  <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
+    <div class="notice-label">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>সর্বশেষ</span>
+    </div>
+    <div class="notice-viewport">
+      <div class="notice-track" id="noticeTrack">
+        <span class="notice-item">📢 আগামী ২৪ ডিসেম্বর ২০২৬, বৃহস্পতিবার, সকাল ১০:০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের ফলাফল প্রকাশ ও ২০২৭ শিক্ষাবর্ষের নতুন পাঠ্যবই বিতরণ করা হবে।</span>
+        <span class="notice-item">📢 ২০২৭ শিক্ষাবর্ষে ৪+, ৫+ এবং ১ম থেকে ৫ম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে।</span>
+        <span class="notice-item">📢 শিক্ষার্থীদের নিয়মিত উপস্থিতি, নির্ধারিত পোশাক ও নৈতিক শিক্ষায় অভিভাবকদের সহযোগিতা কাম্য।</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Main Layout ===== -->
+  <div class="main-container">
+    <main class="content-main">
+
+      <section class="main-section" id="teachers">
+        <div class="section-main-header">👨‍🏫 শিক্ষকমণ্ডলী</div>
+
+        <div class="teachers-summary">
+          <div class="teachers-stats">
+            <p><strong>পদসংখ্যাঃ</strong> ১০ জন</p>
+            <p><strong>শূন্যপদঃ</strong> ১ জন (প্রধান শিক্ষক)</p>
+            <p id="teachersSummaryText"><strong>দেখানো হচ্ছেঃ</strong> ৯ জন (সবাই)</p>
+          </div>
+          <div class="teachers-filter" role="group" aria-label="পদবি অনুযায়ী ফিল্টার">
+            <button type="button" class="filter-chip active" data-role="all">সবাই</button>
+            <button type="button" class="filter-chip" data-role="head">প্রধান শিক্ষক</button>
+            <button type="button" class="filter-chip" data-role="assistant">সহকারী শিক্ষক</button>
+          </div>
+        </div>
+
+        <div class="teachers-grid" id="teachersGrid">
+          <article class="teacher-card" data-role="head">
+            <img class="teacher-avatar" src="../school_image/school-logo.png" alt="শূন্যপদ" />
+            <h3 class="teacher-name">শূন্যপদ</h3>
+            <p class="teacher-role">প্রধান শিক্ষক</p>
+            <p class="teacher-meta">গয়হাট্টা মডেল সপ্রাবি</p>
+            <a class="teacher-link" href="../headteachers-list.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান" />
+            <h3 class="teacher-name">মোঃ রাশেদুজ্জামান</h3>
+            <p class="teacher-role">প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
+            <p class="teacher-meta">গয়হাট্টা মডেল সপ্রাবি</p>
+            <a class="teacher-link" href="../teachers-information/rashed-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-lutfun.jpg" alt="মোছাঃ লুৎফুন নাহার" />
+            <h3 class="teacher-name">মোছাঃ লুৎফুন নাহার</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: বাংলা ও প্রাথমিক গণিত</p>
+            <a class="teacher-link" href="../teachers-information/lutfun-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-tahmina.jpg" alt="মোছাঃ তাহমিনা খাতুন" />
+            <h3 class="teacher-name">মোছাঃ তাহমিনা খাতুন</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: ইংরেজি ও বিজ্ঞান</p>
+            <a class="teacher-link" href="../teachers-information/tahmina-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-shahera.jpg" alt="মোছাঃ সাহেরা খাতুন" />
+            <h3 class="teacher-name">মোছাঃ সাহেরা খাতুন</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: বাংলাদেশ ও বিশ্বপরিচয়</p>
+            <a class="teacher-link" href="../teachers-information/shahera-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-sultana.jpg" alt="মোছাঃ সুলতানা খাতুন" />
+            <h3 class="teacher-name">মোছাঃ সুলতানা খাতুন</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">প্রাক-প্রাথমিক শাখা</p>
+            <a class="teacher-link" href="../teachers-information/sultana-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-honufa.jpg" alt="মোছাঃ হোনুফা খাতুন" />
+            <h3 class="teacher-name">মোছাঃ হোনুফা খাতুন</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: বাংলা</p>
+            <a class="teacher-link" href="../teachers-information/honufa-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-mohosin.jpg" alt="মোঃ মহসিন হোসেন" />
+            <h3 class="teacher-name">মোঃ মহসিন হোসেন</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: গণিত ও আইসিটি</p>
+            <a class="teacher-link" href="../teachers-information/mohosin-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-alireza.jpg" alt="মোঃ আলী রেজা" />
+            <h3 class="teacher-name">মোঃ আলী রেজা</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: ইংরেজি</p>
+            <a class="teacher-link" href="../teachers-information/alireza-info.html">বিস্তারিত দেখুন</a>
+          </article>
+
+          <article class="teacher-card" data-role="assistant">
+            <img class="teacher-avatar" src="../teachers-staff/at-mahmudul.jpg" alt="মোঃ মাহমুদুল হাসান" />
+            <h3 class="teacher-name">মোঃ মাহমুদুল হাসান</h3>
+            <p class="teacher-role">সহকারী শিক্ষক</p>
+            <p class="teacher-meta">বিষয়: ধর্ম ও নৈতিক শিক্ষা</p>
+            <a class="teacher-link" href="../teachers-information/mahmudul-info.html">বিস্তারিত দেখুন</a>
+          </article>
+        </div>
+
+        <div class="bottom-actions">
+          <a class="action-pill-btn secondary" href="index.html">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            <span>মূল পাতায় ফিরে যান</span>
+          </a>
+          <a class="action-pill-btn primary" href="../teachers-information/staff-gallery.html">
+            <i class="fa-solid fa-images" aria-hidden="true"></i>
+            <span>স্টাফ গ্যালারি দেখুন</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== Right Sidebar ===== -->
+    <aside class="right-sidebar">
+      <div class="sidebar-box sidebar-schedule">
+        <div class="datetime-banner" id="datetimeBanner"></div>
+        <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
+        <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
+        <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
+        <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
+        <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
+      </div>
+
+      <div class="sidebar-box sidebar-contact">
+        <h3>📞 যোগাযোগের তথ্য</h3>
+        <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
+        <p><strong>মোবাইল:</strong> +8801716651946</p>
+        <div class="contact-actions">
+          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
+          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
+          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="sidebar-box sidebar-links">
+        <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
+        <ul>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+          <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
+          <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
+          <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
+        </ul>
+      </div>
+
+      <button id="feedbackBtn">💬 মতামত দিন</button>
+    </aside>
+  </div>
+
+  <!-- ===== Back to Top & Feedback Modal ===== -->
+  <button id="backToTop" aria-label="উপরে যান">↑</button>
+  <div class="feedback-form" id="feedbackForm">
+    <h3>আপনার মতামত দিন</h3>
+    <form>
+      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
+      <div class="feedback-actions">
+        <input type="submit" value="জমা দিন" />
+        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>&copy; <span id="currentYear"></span> Goyhatta MGPS, All rights reserved.</p>
+    <p class="tooltip">Developer: <em>Md. Rasheduzzaman</em>
+      <span class="tooltiptext">প্রধান শিক্ষক (ভারপ্রাপ্ত), গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</span>
+    </p>
+  </footer>
+
+  <script type="module" src="js/index.js"></script>
+  <script>
+    (function () {
+      const navbar = document.getElementById('navbar');
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const dropdown = document.getElementById('dropdown');
+      const othersMenu = document.getElementById('othersMenu');
+
+      function setMenuState(open) {
+        if (!navbar || !menuToggle) return;
+        navbar.classList.toggle('active', open);
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.textContent = open ? '✕' : '☰';
+      }
+
+      menuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMenuState(!navbar.classList.contains('active'));
+      });
+
+      navLinks?.addEventListener('click', (e) => {
+        const link = e.target.closest('a');
+        if (link && link.id !== 'othersMenu') {
+          setMenuState(false);
+        }
+      });
+
+      othersMenu?.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const open = dropdown?.classList.toggle('active');
+        othersMenu.setAttribute('aria-expanded', String(Boolean(open)));
+      });
+
+      othersMenu?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          othersMenu.click();
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navbar && !navbar.contains(e.target)) {
+          setMenuState(false);
+          dropdown?.classList.remove('active');
+          othersMenu?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setMenuState(false);
+          dropdown?.classList.remove('active');
+          othersMenu?.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.teacher-card');
+      const input = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const searchStatus = document.getElementById('searchStatus');
+      const summaryText = document.getElementById('teachersSummaryText');
+      let activeRole = 'all';
+
+      const roleLabels = {
+        all: 'সবাই',
+        head: 'প্রধান শিক্ষক',
+        assistant: 'সহকারী শিক্ষক'
+      };
+
+      function toBengaliDigits(num) {
+        return String(num).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+      }
+
+      function filterTeachers() {
+        const q = (input?.value || '').trim().toLowerCase();
+        if (clearBtn) clearBtn.hidden = !q;
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const cardRole = card.dataset.role;
+          const roleMatch = activeRole === 'all' || cardRole === activeRole;
+          const textMatch = !q || card.textContent.toLowerCase().includes(q);
+          const show = roleMatch && textMatch;
+          card.hidden = !show;
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        if (summaryText) {
+          summaryText.innerHTML = `<strong>দেখানো হচ্ছেঃ</strong> ${toBengaliDigits(visible)} জন (${roleLabels[activeRole] || 'সবাই'})`;
+        }
+
+        if (searchStatus) {
+          searchStatus.hidden = !q && activeRole === 'all';
+          searchStatus.textContent = `${roleLabels[activeRole] || 'সবাই'}: ${toBengaliDigits(visible)} জন শিক্ষক দেখানো হচ্ছে।`;
+        }
+      }
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          chips.forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          activeRole = chip.dataset.role || 'all';
+          filterTeachers();
+        });
+      });
+
+      input?.addEventListener('input', filterTeachers);
+      clearBtn?.addEventListener('click', () => {
+        input.value = '';
+        filterTeachers();
+        input.focus();
+      });
+
+      const track = document.getElementById('noticeTrack');
+      if (track && !track.dataset.cloned) {
+        track.dataset.cloned = 'true';
+        track.innerHTML += track.innerHTML;
+      }
+
+      filterTeachers();
+    })();
+  </script>
+</body>
+</html>

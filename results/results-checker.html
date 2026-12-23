@@ -4,14 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon">
-<title>ফলাফল চেক করুন — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+<title>ফলাফল চেক করুন — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=5">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-
 <style>
 :root{
  --border:#94a3b8;
@@ -19,9 +17,7 @@
  --accent:#ef4444;
  --muted:#475569;
 }
-
 *{box-sizing:border-box}
-
 body{
  margin:0;
  padding:0;
@@ -31,7 +27,6 @@ body{
  min-height:100vh;
  line-height:1.55;
 }
-
 button{
  border:0;
  border-radius:9px;
@@ -40,79 +35,128 @@ button{
  font-weight:700;
  cursor:pointer;
 }
-
 .btn{background:#2563eb;color:#fff}
 .btn-secondary{background:#0ea5e9;color:#fff}
-
- /* ===== NAVBAR ===== */
-    .nav_bar{
-    display:flex; align-items:center; justify-content:center; 
-    background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-    padding:0 20px; position:sticky; top:0; z-index:1000;
-    box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
-    transition:all .3s ease; animation:fadeInUp .6s ease-out;
-  }
-  .nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
-  
-    .nav-links{display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; justify-content:center}
-    /* .nav-links > a:first-child {
-      margin-left: 250px;
-    } */
-    .nav_bar a{
-    color:#113D43; font-size:16px; font-weight:500; padding:12px 16px; text-decoration:none;
-    transition:all .3s cubic-bezier(.4,0,.2,1); white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
-  }
-  .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
-  .nav_bar a:hover::before{left:100%}
-  .nav_bar a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none; box-shadow:0 4px 12px rgba(76,175,80,.25)}
-  .nav_bar a:active{transform:translateY(0)}
-
-.search-box {
-  display: flex;
-  font-size: 12px;
-  align-items: center;
-  background: #fff;
-  border-radius: 20px;
-  overflow: hidden;
-  margin-left: auto;
+/* ===== NAVBAR ===== */
+.nav_bar{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
+ padding:0 20px;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 4px 15px rgba(0,0,0,.1);
 }
-
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+ position:relative;
+ justify-content:center;
+}
+.nav_bar a{
+ color:#113D43;
+ font-size:16px;
+ font-weight:500;
+ padding:12px 16px;
+ text-decoration:none;
+ white-space:nowrap;
+ border-radius:8px;
+ position:relative;
+ overflow:hidden;
+ -webkit-tap-highlight-color:transparent;
+ transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;
+}
+.nav_bar a::before{
+ content:'';
+ position:absolute;
+ top:0;
+ left:0;
+ width:100%;
+ height:100%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
+ transform:translateX(-100%);
+ transition:transform .5s ease;
+ pointer-events:none;
+}
+.nav_bar a:hover::before{
+ transform:translateX(100%);
+}
+.nav_bar a:hover{
+ background-color:#4CAF50;
+ color:#fff;
+ box-shadow:0 4px 12px rgba(76,175,80,.25);
+}
+.menu-toggle{
+ display:none;
+ align-items:center;
+ justify-content:center;
+ width:44px;
+ height:42px;
+ padding:0;
+ background:rgba(255,255,255,.8);
+ color:#113d43;
+ border:1px solid rgba(17,61,67,.2);
+ border-radius:10px;
+ font-size:22px;
+ line-height:1;
+}
+.menu-toggle-icon{
+ font-size:22px;
+ line-height:1;
+}
+.search-box{
+ display:flex;
+ font-size:12px;
+ align-items:center;
+ background:#fff;
+ border-radius:20px;
+ overflow:hidden;
+ margin-left:auto;
+}
+.search-box:focus-within{
+ box-shadow:0 0 0 2px #4CAF50;
+}
 .search-box input{
  width:150px;
  border:0;
  padding:8px;
  font-family:inherit;
+ outline:none;
+ background:transparent;
 }
-
 .search-box button{
  background:#ff9800;
  color:#fff;
- font-size: 13px;
+ font-size:13px;
  padding:7px 10px;
  border-radius:0;
 }
-
-.menu-toggle{display:none}
-
+.search-box .clear-search-btn{
+ background:transparent;
+ color:#64748b;
+ font-size:16px;
+ padding:4px 6px;
+}
 .container{
  width:min(1120px,94%);
  margin:30px auto;
 }
-
 .card{
  background:#fff;
  border-radius:14px;
  padding:18px;
  box-shadow:0 7px 22px #0002;
 }
-
 .title{
  text-align:center;
  font-size:22px;
  font-weight:800;
  margin-bottom:14px;
 }
-
 .status{
  display:flex;
  align-items:center;
@@ -120,23 +164,18 @@ button{
  margin-bottom:12px;
  font-size:13px;
 }
-
 .badge{
  padding:3px 9px;
  border-radius:20px;
  font-weight:700;
 }
-
 .ok{background:#dcfce7;color:#166534}
 .warn{background:#fef9c3;color:#854d0e}
 .err{background:#fee2e2;color:#991b1b}
-
 .small,.hint{
  font-size:12px;
  color:var(--muted);
 }
-
-/* ===== ২০২৬ সালের ফলাফল প্রকাশের অপেক্ষার বার্তা ===== */
 .year-publication-notice{
  display:block;
  margin:12px 0 16px;
@@ -161,13 +200,11 @@ button{
  font-size:34px;
  margin-bottom:6px;
 }
-
 .grid{
  display:grid;
  grid-template-columns:1.2fr .7fr .7fr 1.5fr .9fr auto;
  gap:10px;
 }
-
 .grid>div{
  display:flex;
  flex-direction:column;
@@ -177,13 +214,11 @@ button{
  box-shadow:0 2px 8px #00000012;
  min-width:0;
 }
-
 label{
  font-weight:600;
  margin-bottom:5px;
  font-size:13px;
 }
-
 input,select{
  width:100%;
  padding:8px;
@@ -193,38 +228,30 @@ input,select{
  font:inherit;
  font-size:13px;
 }
-
 select[multiple]{min-height:88px}
 .hint{margin-top:4px}
-
 .action-box{
  display:flex!important;
  flex-direction:column!important;
  justify-content:center;
  gap:7px;
 }
-
 .action-box button{width:100%}
-
 .troubleshoot{
  margin-top:12px;
  font-size:13px;
  color:var(--muted);
 }
-
 .troubleshoot details{
  border:1px dashed #cbd5e1;
  border-radius:9px;
  padding:9px 12px;
  background:#fff;
 }
-
 .troubleshoot summary{
  font-weight:700;
  cursor:pointer;
 }
-
-/* ফলাফল শিট */
 .sheet{
  width:192mm;
  max-width:100%;
@@ -236,13 +263,11 @@ select[multiple]{min-height:88px}
  box-shadow:0 5px 18px #00000012;
  box-sizing:border-box;
 }
-
 .sheet-inner{
  width:100%;
  max-width:180mm;
  margin:0 auto;
 }
-
 .sheet-header{
  display:grid;
  grid-template-columns:22mm 1fr;
@@ -250,14 +275,12 @@ select[multiple]{min-height:88px}
  gap:6mm;
  margin-bottom:5mm;
 }
-
 .logo{
  width:22mm;
  height:22mm;
  object-fit:contain;
  border-radius:4px;
 }
-
 .school h1{
  margin:0;
  font-size:22pt;
@@ -265,27 +288,22 @@ select[multiple]{min-height:88px}
  text-align:center;
  font-weight:800;
 }
-
 .school p{
  margin:.5mm 0 0;
  color:#334155;
  text-align:center;
  font-size:12pt;
 }
-
 #schoolAddr{
  font-size:15pt!important;
 }
-
 #schoolContact{
  font-size:10pt!important;
 }
-
 .sheet-title{
  text-align:center;
  margin:2mm 0 4mm;
 }
-
 .sheet-title .name{
  display:inline-block;
  border:2px solid #00695c;
@@ -295,66 +313,53 @@ select[multiple]{min-height:88px}
  font-weight:800;
  color:#00695c;
 }
-
 .sheet-title .exam{
  margin-top:2mm;
  color:var(--accent);
  font-size:16px;
  font-weight:800;
 }
-
 table{
  width:100%;
  border-collapse:collapse;
  table-layout:fixed;
 }
-
 th,td{
  border:1px solid var(--border);
  padding:2.5mm 3mm;
  font-size:11pt;
  line-height:1.28;
 }
-
 th{
  background:#f1f5f9;
  font-weight:700;
 }
-
 .meta-table{
  margin-top:1.5mm;
  margin-bottom:2mm;
 }
-
 .meta-table th{
  text-align:left;
  width:11%;
 }
-
 .meta-table td{
  text-align:center;
  font-weight:600;
 }
-
 .subject-table th,
 .subject-table td{
  text-align:center;
 }
-
 .subject-table td:first-child,
 .subject-table th:first-child{
  text-align:left;
  width:20%;
 }
-
 .subject-table tfoot td{font-weight:700}
-
 .subject-table tfoot tr.grand-total-row td:not(:first-child),
 .subject-table tfoot tr.merit-row td:not(:first-child){
  text-align:center;
 }
-
-/* স্বাক্ষর */
 .signatures{
  display:flex;
  justify-content:space-between;
@@ -364,19 +369,16 @@ th{
  font-size:12pt;
  color:#334155;
 }
-
 .signatures .line{
  width:32%;
  text-align:center;
 }
-
 .signatures .line:before{
  content:"";
  display:block;
  border-top:1px solid #94a3b8;
  margin:10mm 0 2mm;
 }
-
 .head-signature{
  display:flex;
  flex-direction:column;
@@ -384,16 +386,12 @@ th{
  line-height:1.5;
  font-size:12pt;
 }
-
 .head-signature strong{font-weight:800}
-
 .head-signature span{
  display:block;
  white-space:nowrap;
 }
-
 .print-footer{display:none}
-
 .back-home{
  position:fixed;
  right:16px;
@@ -406,78 +404,151 @@ th{
  font-weight:700;
  z-index:1200;
 }
-
 .hide{display:none!important}
-
-/* Responsive Design */
+.dropdown{
+ position:relative;
+}
+.dropdown-content{
+ display:none;
+ position:absolute;
+ top:100%;
+ left:0;
+ min-width:220px;
+ background:#ffffff;
+ box-shadow:0 5px 15px #0002;
+ border-radius:8px;
+ padding:6px;
+ z-index:2000;
+}
+.dropdown-content a{
+ display:block;
+ padding:10px 12px;
+ white-space:nowrap;
+}
+@media (hover:hover) and (min-width:1025px){
+ .dropdown:hover .dropdown-content,
+ .dropdown:focus-within .dropdown-content{
+  display:block;
+ }
+}
+#othersMenu{
+ cursor:pointer;
+}
 @media(max-width:900px){
  .grid{grid-template-columns:repeat(3,1fr)}
- .search-box{position:static;margin:8px auto}
- .nav_bar{flex-wrap:wrap}
- .nav-links{width:100%}
 }
-
 @media(max-width:600px){
  .container{
   width:96%;
   margin:14px auto;
  }
-
  .grid{grid-template-columns:1fr 1fr}
  .grid>div:nth-child(4){grid-column:span 2}
-
  .action-box{
   grid-column:span 2;
   flex-direction:row!important;
  }
-
  .action-box button{
   width:auto;
   flex:1;
  }
-
- .nav_bar{padding:8px}
- .nav-links{gap:2px}
-
- .nav_bar a{
-  font-size:10px;
-  padding:6px;
- }
-
  .sheet{padding:8mm 6mm}
-
  .sheet-header{
   grid-template-columns:1fr;
   text-align:center;
   gap:3mm;
  }
-
  .logo{margin:0 auto}
  .school h1{font-size:17pt}
  .sheet-title .name{font-size:20px}
-
  th,td{
   font-size:9pt;
   padding:2mm 1.5mm;
  }
-
  .meta-table th{width:20%}
-
  .signatures{
   margin-top:12mm;
   font-size:9pt;
   gap:5px;
  }
-
  .head-signature{font-size:9pt}
 }
-
-/* A4 Print Settings */
+@media (max-width:1024px){
+ .nav_bar{
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  padding:8px 12px;
+ }
+ .menu-toggle{
+  display:inline-flex;
+  order:1;
+  margin-left:auto;
+ }
+ .nav-links{
+  order:2;
+  display:none;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+  gap:2px;
+  width:100%;
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px solid rgba(17,61,67,.15);
+  max-height:calc(100vh - 140px);
+  overflow-y:auto;
+ }
+ .search-box{
+  order:3;
+  display:none;
+  width:100%;
+  margin:8px 0 6px;
+  border-radius:12px;
+ }
+ .nav_bar.menu-open .nav-links,
+ .nav_bar.menu-open .search-box{
+  display:flex;
+ }
+ .search-box input{
+  flex:1 1 auto;
+  width:auto;
+  min-width:0;
+  font-size:14px;
+  padding:10px 12px;
+ }
+ .search-box button{
+  padding:10px 14px;
+  font-size:14px;
+ }
+ .nav_bar a{
+  display:block;
+  font-size:15px;
+  padding:11px 14px;
+  white-space:normal;
+ }
+ .dropdown{
+  width:100%;
+ }
+ .dropdown-content{
+  position:static;
+  display:none;
+  min-width:0;
+  box-shadow:none;
+  background:transparent;
+  border-radius:0;
+  padding:0 0 0 14px;
+ }
+ .dropdown.open .dropdown-content{
+  display:block;
+ }
+ .dropdown-content a{
+  padding:10px 14px;
+ }
+}
 @page{
  size:A4 portrait;
  margin:5mm;
 }
-
 @media print{
  body{
   background:#fff!important;
@@ -485,19 +556,16 @@ th{
   margin:0!important;
   padding:0!important;
  }
-
  .nav_bar,
  .controls,
  .back-home{
   display:none!important;
  }
-
  .container{
   width:100%;
   margin:0!important;
   padding:0!important;
  }
-
  .sheet{
   width:100%;
   margin:0!important;
@@ -509,46 +577,36 @@ th{
   break-inside:avoid;
   page-break-inside:avoid;
  }
-
  .sheet-inner{
   width:100%;
   max-width:188mm;
   margin:0 auto;
  }
-
  .sheet-header{
   grid-template-columns:22mm 1fr;
   gap:5mm;
   margin-bottom:3mm;
  }
-
  .logo{
   width:22mm;
   height:22mm;
  }
-
  .school h1{
   font-size:20pt;
   margin-top:1mm;
  }
-
  .school p{margin:.5mm 0 0}
-
  #schoolAddr{font-size:14pt!important}
  #schoolContact{font-size:9.5pt!important}
-
  .sheet-title{margin:1mm 0 2mm}
-
  .sheet-title .name{
   font-size:21px;
   padding:1mm 5mm;
  }
-
  .sheet-title .exam{
   font-size:14px;
   margin-top:1mm;
  }
-
  th,td{
   font-size:11pt;
   padding:2.5mm 3mm;
@@ -556,12 +614,10 @@ th{
   -webkit-print-color-adjust:exact;
   print-color-adjust:exact;
  }
-
  .subject-table td:first-child,
  .subject-table th:first-child{
   width:20%;
  }
-
  .signatures{
   margin-top:35mm!important;
   font-size:11pt;
@@ -569,13 +625,10 @@ th{
   break-inside:avoid;
   page-break-inside:avoid;
  }
-
  .signatures .line:before{
   margin:6mm 0 2mm;
  }
-
  .head-signature{font-size:11pt}
-
  .print-footer{
   display:block;
   position:fixed;
@@ -587,146 +640,61 @@ th{
   color:#475569;
  }
 }
-
-
-/* Dropdown Menu */
-.dropdown {
-  position: relative;
-}
-
-.dropdown-content {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 220px;
-  background: #ffffff;
-  box-shadow: 0 5px 15px #0002;
-  border-radius: 8px;
-  padding: 6px;
-  z-index: 2000;
-}
-
-.dropdown-content a {
-  display: block;
-  padding: 10px 12px;
-  white-space: nowrap;
-}
-
-.dropdown:hover .dropdown-content,
-.dropdown:focus-within .dropdown-content {
-  display: block;
-}
-
-#othersMenu {
-  cursor: pointer;
-}
-
 </style>
 </head>
 <body>
-
-<!-- ===== Navigation Bar ===== -->
 <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="navLinks">
+    <span class="menu-toggle-icon" aria-hidden="true">☰</span>
+  </button>
   <div class="nav-links" id="navLinks">
-
     <a href="../index.html">হোম</a>
-
-    <a href="../index.html#school-info">বিদ্যালয়ের তথ্য</a>
-
-    <a href="../index.html#teachers">শিক্ষক</a>
-
-    <a href="../index.html#students">শিক্ষার্থী</a>
-
-    <a href="../index.html#results">ফলাফল</a>
-
-    <a href="../index.html#notices">নোটিশ বোর্ড</a>
-
-    <a href="../index.html#gallery">গ্যালারি</a>
-
-    <a href="../index.html#admission">ভর্তি</a>
-
-    <a href="../index.html#advice">পরামর্শ</a>
-
-    <!-- অন্যান্য Dropdown -->
+    <a href="../school-info.html">বিদ্যালয়ের তথ্য</a>
+    <a href="../teachers.html">শিক্ষক</a>
+    <a href="../students.html">শিক্ষার্থী</a>
+    <a href="../results.html">ফলাফল</a>
+    <a href="../notices.html">নোটিশ বোর্ড</a>
+    <a href="../galleries.html">গ্যালারি</a>
+    <a href="../admission.html">ভর্তি</a>
+    <a href="../advice.html">পরামর্শ</a>
     <div class="dropdown" id="dropdown">
-
-      <a id="othersMenu"
-         role="button"
-         tabindex="0"
-         aria-haspopup="true"
-         aria-expanded="false"
-         aria-controls="othersPanel">
-        অন্যান্য ▼
-      </a>
-
-      <div class="dropdown-content"
-           id="othersPanel"
-           role="menu"
-           aria-label="অন্যান্য">
-
-        <a href="../headteachers-list.html" role="menuitem">
-          প্রধান শিক্ষকদের তালিকা
-        </a>
-
-        <a href="../smc-chairman-list.html" role="menuitem">
-          সভাপতিদের তালিকা
-        </a>
-
-        <a href="../cachment-map.html" role="menuitem">
-          ক্যাচমেন্ট এলাকার ম্যাপ
-        </a>
-
-        <a href="../index.html#contact" role="menuitem">
-          যোগাযোগ
-        </a>
-
+      <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+      <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+        <a href="../headteachers-list.html" role="menuitem" class="active" aria-current="page">প্রধান শিক্ষকদের তালিকা</a>
+        <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+        <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
       </div>
     </div>
-
-    <a href="../index.html#contact">যোগাযোগ</a>
-
+    <a href="../contact.html">যোগাযোগ</a>
   </div>
-
-  <div class="search-box">
-
-    <input type="text"
-           placeholder="অনুসন্ধান করুন..."
-           id="searchInput"
-           aria-label="অনুসন্ধান">
-
-    <button type="button" id="navSearchBtn">
-      🔍
-    </button>
-
+  <div class="search-box" id="searchBox">
+    <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
+    <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
+    <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
   </div>
-
 </nav>
-
 <a href="../index.html" class="back-home">🏠 হোম</a>
-
 <div class="container">
  <div class="card controls">
   <div class="title">ফলাফল চেক করুন</div>
   <div class="status"><span class="badge warn" id="statusBadge">ডেটা লোড হচ্ছে...</span><span class="small" id="statusInfo"></span></div>
   <div id="year2026Notice" class="year-publication-notice hide" role="status" aria-live="polite">
    <div class="notice-icon">📢</div>
-   <h3>২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
-   <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
-   <p>ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</p>
+   <h3>২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
+   <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
+   <p>ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</p>
    <p>ধন্যবাদান্তে</p>
    <p><strong>মোঃ রাশেদুজ্জামান</strong></p>
    <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
-   <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
+   <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
   </div>
   <div class="grid">
    <div><label for="roll">রোল</label><input id="roll" type="text" placeholder="রোল লিখুন"></div>
-   <div><label for="class">শ্রেণি</label><select id="class"><option value="">সব</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
+   <div><label for="class">শ্রেণি</label><select id="class"><option value="">সব</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
    <div><label for="section">শাখা</label><select id="section"><option value="">সব</option><option>ক</option><option>খ</option></select></div>
    <div><label for="exam">পরীক্ষার নাম (একাধিক নির্বাচন করুন)</label>
     <select id="exam" multiple size="3">
-     <option value="১ম প্রান্তিক মূল্যায়ন">১ম প্রান্তিক মূল্যায়ন</option><option value="২য় প্রান্তিক মূল্যায়ন">২য় প্রান্তিক মূল্যায়ন</option><option value="চূড়ান্ত মূল্যায়ন">চূড়ান্ত মূল্যায়ন</option>
+     <option value="১ম প্রান্তিক মূল্যায়ন">১ম প্রান্তিক মূল্যায়ন</option><option value="২য় প্রান্তিক মূল্যায়ন">২য় প্রান্তিক মূল্যায়ন</option><option value="চূড়ান্ত মূল্যায়ন">চূড়ান্ত মূল্যায়ন</option>
     </select><div class="hint">একাধিক পরীক্ষা বাছাই করতে Ctrl চেপে নির্বাচন করুন।</div>
    </div>
    <div><label for="year">শিক্ষাবর্ষ</label><select id="year"><option value="">সাল নির্বাচন করুন</option><option>২০২৫</option><option>২০২৬</option><option>২০২৭</option></select></div>
@@ -739,14 +707,13 @@ th{
    </details>
   </div>
  </div>
-
  <div id="sheet" class="sheet hide">
   <div class="sheet-inner">
    <div class="sheet-header">
     <img id="schoolLogo" class="logo" src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো">
     <div class="school">
-     <h1 id="schoolName">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
-     <p id="schoolAddr">গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+     <h1 id="schoolName">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+     <p id="schoolAddr">গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
      <p id="schoolContact">স্থাপিত: ১৯২৯ খ্রিষ্টাব্দ | EMIS Code: 91115010701 | ইমেইল: ggps1929@gmail.com</p>
     </div>
    </div>
@@ -755,184 +722,227 @@ th{
     <tr><th>নাম</th><td id="m_name">—</td><th>শ্রেণি</th><td id="m_class">—</td><th>রোল</th><td id="m_roll">—</td><th>শাখা</th><td id="m_section">—</td></tr>
     <tr><th>পিতার নাম</th><td id="m_father">—</td><th>মাতার নাম</th><td id="m_mother">—</td><th>লিঙ্গ</th><td id="m_gender">—</td><th>উপস্থিতি</th><td id="m_att">—</td></tr>
    </tbody></table>
-   <table class="subject-table"><thead><tr id="subjectHeadRow"><th>বিষয়সমূহ</th></tr></thead><tbody id="subjectRows"></tbody><tfoot id="subjectFoot"></tfoot></table>
+   <table class="subject-table"><thead><tr id="subjectHeadRow"><th>বিষয়সমূহ</th></tr></thead><tbody id="subjectRows"></tbody><tfoot id="subjectFoot"></tfoot></table>
    <div class="signatures">
     <div class="line">অভিভাবকের স্বাক্ষর</div>
-
     <div class="line">শ্রেণি শিক্ষকের স্বাক্ষর</div>
-
     <div class="line head-signature">
         <strong>মোঃ রাশেদুজ্জামান</strong>
         <span>প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
-        <span>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
+        <span>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
     </div>
-</div>
+   </div>
   </div>
  </div>
 </div>
-<div class="print-footer">মুদ্রণের সময়: <span id="printTime"></span></div>
-
-
+<div class="print-footer">মুদ্রণের সময়: <span id="printTime"></span></div>
 <script>
-
 "use strict";
-
-// শুধু ২০২৬ সালের ফলাফল প্রকাশ নিয়ন্ত্রণ করুন।
-// ফলাফল প্রকাশের দিন false পরিবর্তন করে true করুন।
-const RESULT_2026_PUBLISHED = false;
-
+const RESULT_2026_PUBLISHED = true;
 const $=id=>document.getElementById(id);
-
-const SCHOOL_NAME="গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়";
-const SCHOOL_ADDR="গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।";
+const SCHOOL_NAME="গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়";
+const SCHOOL_ADDR="গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।";
 const SCHOOL_CONTACT="স্থাপিত: ১৯২৯ খ্রিষ্টাব্দ | EMIS Code: 91115010701 | ইমেইল: ggps1929@gmail.com";
 const LOGO_URL="../school_image/school-logo.png";
 const DATA_CANDIDATES=["results.json"];
-
 let records=[];
-
 const examSelect=$("exam");
-
-const EXAM_TO_CODE={
- "১ম প্রান্তিক মূল্যায়ন":"s1",
- "২য় প্রান্তিক মূল্যায়ন":"s2",
- "চূড়ান্ত মূল্যায়ন":"sf"
-};
-
 const bnToEnMap={
  "০":"0","১":"1","২":"2","৩":"3","৪":"4",
  "৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"
 };
-
 const enToBnMap={
  "0":"০","1":"১","2":"২","3":"৩","4":"৪",
  "5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"
 };
-
 function bnToEn(v){
  return String(v??"").replace(/[০-৯]/g,d=>bnToEnMap[d]);
 }
-
 function toBnDigits(v){
  return String(v??"").replace(/[0-9]/g,d=>enToBnMap[d]);
 }
-
 function normalize(v){
- return String(v??"").trim();
+ return String(v??"")
+  .normalize("NFC")
+  .replace(/[\u200B-\u200D\u2060\uFEFF]/g,"")
+  .replace(/\u00A0/g," ")
+  .replace(/\s+/g," ")
+  .trim();
 }
-
+function yearKey(v){
+ return bnToEn(normalize(v));
+}
+function rollKey(v){
+ return bnToEn(normalize(v)).replace(/^0+(?=\d)/,"");
+}
 function canonicalClass(v){
- const s=normalize(v);
-
- if(/(১ম|প্রথম)/.test(s))return "১ম";
- if(/(২য়|২য়|দ্বিতীয়|দ্বিতীয়)/.test(s))return "২য়";
- if(/(৩য়|৩য়|তৃতীয়|তৃতীয়)/.test(s))return "৩য়";
- if(/(৪র্থ|চতুর্থ)/.test(s))return "৪র্থ";
- if(/(৫ম|পঞ্চম)/.test(s))return "৫ম";
-
+ const s=bnToEn(normalize(v)).replace(/\s+/g,"");
+ const m=s.match(/^\D*?([1-5])(?!\d)/);
+ if(m){
+  return {"1":"১ম","2":"২য়","3":"৩য়","4":"৪র্থ","5":"৫ম"}[m[1]];
+ }
+ if(/প্রথম/.test(s))return "১ম";
+ if(/দ্বি/.test(s))return "২য়";
+ if(/তৃ/.test(s))return "৩য়";
+ if(/চতু/.test(s))return "৪র্থ";
+ if(/পঞ্চম/.test(s))return "৫ম";
  return s;
 }
-
 function safeNumber(v){
  if(v===null||v===undefined||v==="")return 0;
-
  const n=Number(
   bnToEn(String(v)).replace(/[,٬\s]/g,"")
  );
-
  return Number.isFinite(n)?n:0;
 }
-
 function calcMeritRank(totals,myTotal){
  const unique=[...new Set(totals)].sort((a,b)=>b-a);
  return unique.indexOf(myTotal)+1;
 }
-
+const EXAM_TO_CODE=Object.fromEntries(
+ Object.entries({
+  "১ম প্রান্তিক মূল্যায়ন":"s1",
+  "২য় প্রান্তিক মূল্যায়ন":"s2",
+  "চূড়ান্ত মূল্যায়ন":"sf"
+ }).map(([k,v])=>[normalize(k),v])
+);
 function getSelectedExams(){
- return [...examSelect.selectedOptions].map(o=>o.value);
+ return [...examSelect.selectedOptions].map(o=>normalize(o.value));
 }
-
 function getRecordExam(record){
  return normalize(record["পরীক্ষার নাম"]??record["পরীক্ষা"]??"");
 }
-
 function setStatus(type,msg,info=""){
  $("statusBadge").className="badge "+type;
  $("statusBadge").textContent=msg;
  $("statusInfo").textContent=info;
 }
-
 function updatePrintTime(){
  const d=new Date();
  $("printTime").textContent=d.toLocaleString("bn-BD");
 }
-
-/* JSON ডেটা লোড */
+const navbar=$("navbar");
+const menuToggle=$("menuToggle");
+const navLinks=$("navLinks");
+const dropdown=$("dropdown");
+const othersMenu=$("othersMenu");
+const MOBILE_MQ=window.matchMedia("(max-width:1024px)");
+function setMenuOpen(open){
+ navbar.classList.toggle("menu-open",open);
+ menuToggle.setAttribute("aria-expanded",String(open));
+ menuToggle.setAttribute("aria-label",open?"মেনু বন্ধ করুন":"মেনু খুলুন");
+ menuToggle.querySelector(".menu-toggle-icon").textContent=open?"✕":"☰";
+ if(!open)setDropdownOpen(false);
+}
+function setDropdownOpen(open){
+ dropdown.classList.toggle("open",open);
+ othersMenu.setAttribute("aria-expanded",String(open));
+}
+menuToggle.addEventListener("click",()=>{
+ setMenuOpen(!navbar.classList.contains("menu-open"));
+});
+othersMenu.addEventListener("click",e=>{
+ if(MOBILE_MQ.matches){
+  e.preventDefault();
+  setDropdownOpen(!dropdown.classList.contains("open"));
+ }
+});
+othersMenu.addEventListener("keydown",e=>{
+ if(e.key==="Enter"||e.key===" "){
+  e.preventDefault();
+  othersMenu.click();
+ }
+});
+navLinks.addEventListener("click",e=>{
+ const a=e.target.closest("a");
+ if(!a||a===othersMenu)return;
+ if(MOBILE_MQ.matches)setMenuOpen(false);
+});
+document.addEventListener("click",e=>{
+ if(
+  MOBILE_MQ.matches&&
+  navbar.classList.contains("menu-open")&&
+  !navbar.contains(e.target)
+ ){
+  setMenuOpen(false);
+ }
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")setMenuOpen(false);
+});
+MOBILE_MQ.addEventListener("change",()=>{
+ if(!MOBILE_MQ.matches)setMenuOpen(false);
+});
+const searchInput=$("searchInput");
+const clearSearchBtn=$("clearSearchBtn");
+function syncClearBtn(){
+ clearSearchBtn.hidden=!searchInput.value;
+}
+searchInput.addEventListener("input",syncClearBtn);
+clearSearchBtn.addEventListener("click",()=>{
+ searchInput.value="";
+ syncClearBtn();
+ searchInput.focus();
+});
+$("searchBtn").addEventListener("click",()=>{
+ const q=searchInput.value.trim();
+ alert(
+  q?
+  `অনুসন্ধান: ${q}\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`:
+  "অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।"
+ );
+});
+searchInput.addEventListener("keydown",e=>{
+ if(e.key==="Enter")$("searchBtn").click();
+});
 async function loadData(){
  for(const url of DATA_CANDIDATES){
   try{
    const res=await fetch(url);
-
    if(!res.ok)throw Error("HTTP "+res.status);
-
    const data=await res.json();
-
    records=Array.isArray(data)?data:(data.records||[]);
-
    setStatus(
     "ok",
-    "ডেটা লোড হয়েছে",
+    "ডেটা লোড হয়েছে",
     "রেকর্ড: "+toBnDigits(records.length)
    );
-
    return;
-
   }catch(err){
    console.warn("ডেটা লোড ব্যর্থ:",url,err);
   }
  }
-
  setStatus(
   "err",
-  "ডেটা লোড হয়নি",
+  "ডেটা লোড হয়নি",
   "results.json পাথ পরীক্ষা করুন অথবা JSON আপলোড করুন।"
  );
 }
-
-// সব শিক্ষাবর্ষের ডেটা লোড হবে; শুধু ২০২৬ সালের অনুসন্ধান নিয়ন্ত্রণ করা হবে।
 loadData();
-
-// শিক্ষাবর্ষ নির্বাচন করলে ২০২৬ সালের প্রকাশনা-বার্তা দেখানো/লুকানো।
 function updateYear2026Notice(){
- const selectedYear = normalize($("year").value);
+ const is2026 = yearKey($("year").value)==="2026";
  const notice = $("year2026Notice");
-
- if(selectedYear === "২০২৬" && !RESULT_2026_PUBLISHED){
+ if(is2026 && !RESULT_2026_PUBLISHED){
   notice.classList.remove("hide");
   setStatus(
    "warn",
-   "২০২৬ সালের ফলাফল প্রকাশিত হয়নি",
+   "২০২৬ সালের ফলাফল প্রকাশিত হয়নি",
    "ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।"
   );
  }else{
   notice.classList.add("hide");
  }
 }
-
 $("year").addEventListener("change",()=>{
  clearRenderedResult();
  updateYear2026Notice();
 });
-
-/* আগের ফলাফল পরিষ্কার */
 function clearRenderedResult(){
  $("subjectRows").replaceChildren();
  $("subjectFoot").replaceChildren();
- $("subjectHeadRow").innerHTML="<th>বিষয়সমূহ</th>";
+ $("subjectHeadRow").innerHTML="<th>বিষয়সমূহ</th>";
  $("sheet").classList.add("hide");
 }
-
-/* রেকর্ডের মোট নম্বর */
 function getRecordTotal(record){
  if(
   record["মোট"]!==undefined&&
@@ -941,107 +951,84 @@ function getRecordTotal(record){
  ){
   return safeNumber(record["মোট"]);
  }
-
  const excluded=new Set([
   "রোল","নাম","শ্রেণি","শাখা","লিঙ্গ",
   "উপস্থিত/অনুপস্থিত","পরীক্ষা","পরীক্ষার নাম",
   "শিক্ষাবর্ষ","পিতার নাম","মাতার নাম",
   "বর্তমান অবস্থান","সর্বমোট","মেধাক্রম"
  ]);
-
  return Object.entries(record).reduce((sum,[key,value])=>{
   if(excluded.has(key)||key.trim()==="মোট")return sum;
-
   if(
    typeof value==="number"||
    /^[০-৯0-9,.\s]+$/.test(String(value??""))
   ){
    return sum+safeNumber(value);
   }
-
   return sum;
  },0);
 }
-
-/* ফলাফল অনুসন্ধান */
 function onSearch(){
  clearRenderedResult();
-
- const roll=bnToEn(normalize($("roll").value));
+ const roll=rollKey($("roll").value);
  const klass=canonicalClass($("class").value);
  const section=normalize($("section").value);
  const exams=getSelectedExams();
  const year=normalize($("year").value);
-
  if(!records.length){
-  alert("ডেটা লোড হয়নি। results.json ঠিক আছে কি না দেখুন।");
+  alert("ডেটা লোড হয়নি। results.json ঠিক আছে কি না দেখুন।");
   return;
  }
-
  if(!roll){
   alert("অনুগ্রহ করে রোল প্রদান করুন।");
   $("roll").focus();
   return;
  }
-
  if(!year){
   alert("অনুগ্রহ করে শিক্ষাবর্ষ নির্বাচন করুন।");
   $("year").focus();
   return;
  }
-
- // ২০২৬ সালের ফলাফল প্রকাশিত না হলে অনুসন্ধান বন্ধ থাকবে।
- if(year === "২০২৬" && !RESULT_2026_PUBLISHED){
+ if(yearKey(year)==="2026" && !RESULT_2026_PUBLISHED){
   $("year2026Notice").classList.remove("hide");
   setStatus(
    "warn",
-   "২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।",
-   "ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।"
+   "২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।",
+   "ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।"
   );
   return;
  }
-
  if(!exams.length){
-  alert("কমপক্ষে একটি পরীক্ষার মূল্যায়ন নির্বাচন করুন।");
+  alert("কমপক্ষে একটি পরীক্ষার মূল্যায়ন নির্বাচন করুন।");
   examSelect.focus();
   return;
  }
-
  const group=records.filter(r=>
-  bnToEn(r["রোল"])===roll&&
+  rollKey(r["রোল"])===roll&&
   (!klass||canonicalClass(r["শ্রেণি"])===klass)&&
   (!section||normalize(r["শাখা"])===section)&&
-  bnToEn(r["শিক্ষাবর্ষ"])===bnToEn(year)&&
+  yearKey(r["শিক্ষাবর্ষ"])===yearKey(year)&&
   exams.includes(getRecordExam(r))
  );
-
  if(!group.length){
-  alert("নির্বাচিত শিক্ষাবর্ষ ও পরীক্ষার জন্য কোনো রেকর্ড পাওয়া যায়নি।");
+  alert("নির্বাচিত শিক্ষাবর্ষ ও পরীক্ষার জন্য কোনো রেকর্ড পাওয়া যায়নি।");
   return;
  }
-
- // একই পরীক্ষার একই শিক্ষার্থীর একাধিক রেকর্ড থাকলে প্রথমটি নেওয়া হবে।
  const selectedRecords=exams
   .map(ex=>group.find(r=>getRecordExam(r)===ex))
   .filter(Boolean);
-
  const merged={...group[0]};
-
  const fixed=[
   "রোল","নাম","শ্রেণি","শাখা","লিঙ্গ","শিক্ষাবর্ষ",
   "পিতার নাম","মাতার নাম","উপস্থিত/অনুপস্থিত"
  ];
-
  selectedRecords.forEach(record=>{
   const examName=getRecordExam(record);
-
   Object.entries(record).forEach(([key,value])=>{
    if(fixed.includes(key))return;
-
    merged[`${key} (${examName})`]=value;
   });
  });
-
  renderSheet(merged,{
   klass,
   section,
@@ -1050,24 +1037,17 @@ function onSearch(){
   group:selectedRecords
  });
 }
-
 $("formSearchBtn").addEventListener("click",onSearch);
-
 $("roll").addEventListener("keydown",e=>{
  if(e.key==="Enter")onSearch();
 });
-
-/* ফলাফল শিট তৈরি */
 function renderSheet(rec,selection){
  const {klass,section,exams,year,group}=selection;
-
  $("schoolName").textContent=SCHOOL_NAME;
  $("schoolAddr").textContent=SCHOOL_ADDR;
  $("schoolContact").textContent=SCHOOL_CONTACT;
  $("schoolLogo").src=LOGO_URL;
-
  $("examTitle").textContent=`${exams.join(" + ")} • ${year}`;
-
  $("m_name").textContent=rec["নাম"]||"—";
  $("m_class").textContent=klass||rec["শ্রেণি"]||"—";
  $("m_roll").textContent=toBnDigits(rec["রোল"]||"—");
@@ -1076,300 +1056,224 @@ function renderSheet(rec,selection){
  $("m_mother").textContent=rec["মাতার নাম"]||"—";
  $("m_gender").textContent=rec["লিঙ্গ"]||"—";
  $("m_att").textContent=rec["উপস্থিত/অনুপস্থিত"]||"—";
-
+ /* কলাম নাম থেকে পরীক্ষার কোড (s1 / s2 / sf) চেনা - সংশোধিত */
  function detectCode(key){
-  if(/চূড়ান্ত|চূড়ান্ত|সমাপনী|ফাইনাল|final/i.test(key))return "sf";
-  if(/১ম|প্রথম|1st|first/i.test(key))return "s1";
-  if(/২য়|২য়|দ্বিতীয়|দ্বিতীয়|2nd|second/i.test(key))return "s2";
-
+  const k=normalize(key);
+  const e=bnToEn(k);
+  // চূড়ান্ত: প্রান্তিকের "ান্ত" দিয়ে মিলানো যাবে না, তাই "চূড়" দিয়ে চেনা
+  if(/চূড়|চুড়|চূড়|সমাপনী|ফাইনাল|final/i.test(k))return "sf";
+  // ১ম প্রান্তিক
+  if(/১ম|প্রথম|1st|first/i.test(k))return "s1";
+  // ২য় প্রান্তিক
+  if(/২য়|২য়|দ্বিতীয়|দ্বিতীয়|2nd|second/i.test(k))return "s2";
+  // ফলব্যাক: য়-এর রূপভেদ থাকলেও সংখ্যা + প্রান্তিক দিয়ে চেনা যাবে
+  if(/প্রান্তিক/.test(k)){
+   if(/[১1]/.test(e))return "s1";
+   if(/[২2]/.test(e))return "s2";
+  }
   return null;
  }
-
  function stripExamSuffix(key){
-  return key.replace(/\s*\([^)]*\)\s*$/,"").trim();
+  return normalize(key).replace(/\s*\([^)]*\)\s*$/,"").trim();
  }
-
  const map={};
-
  Object.entries(rec).forEach(([key,value])=>{
   if([
    "রোল","নাম","শ্রেণি","শাখা","লিঙ্গ",
    "উপস্থিত/অনুপস্থিত","পরীক্ষা","পরীক্ষার নাম",
    "শিক্ষাবর্ষ","পিতার নাম","মাতার নাম"
   ].includes(key))return;
-
   if(value===null||value===undefined||value==="")return;
-
   const base=stripExamSuffix(key);
   const code=detectCode(key);
-
   if(!code)return;
-
   if(!map[base]){
    map[base]={s1:"",s2:"",sf:""};
   }
-
   map[base][code]=value;
  });
-
- /* পরীক্ষাভিত্তিক মোট নম্বর */
  function getTotal(code){
   const stored=map["মোট"]?.[code];
-
   if(stored!==""&&stored!==undefined&&stored!==null){
    return safeNumber(stored);
   }
-
   return Object.keys(map).reduce((sum,subject)=>{
    if([
     "মোট","বর্তমান অবস্থান","সর্বমোট","মেধাক্রম"
    ].includes(subject))return sum;
-
    return sum+safeNumber(map[subject]?.[code]);
   },0);
  }
-
- /* পরীক্ষাভিত্তিক অবস্থান */
  function positionForExam(examName,code,total){
   const saved=map["বর্তমান অবস্থান"]?.[code];
-
   if(saved!==""&&saved!==undefined&&saved!==null){
    return safeNumber(saved);
   }
-
   const peers=records.filter(r=>
    canonicalClass(r["শ্রেণি"])===klass&&
    normalize(r["শাখা"])===section&&
-   bnToEn(r["শিক্ষাবর্ষ"])===bnToEn(year)&&
+   yearKey(r["শিক্ষাবর্ষ"])===yearKey(year)&&
    getRecordExam(r)===examName
   ).map(getRecordTotal);
-
   return peers.length?calcMeritRank(peers,total):"";
  }
-
- const subjectOrder=(["১ম","২য়"].includes(klass))?
+ const subjectOrder=(["১ম","২য়"].includes(klass))?
   [
    "বাংলা","ইংরেজি","গণিত",
    "পরিবেশ পরিচিতি","ধর্ম","অন্যান্য"
   ]:
   [
    "বাংলা","ইংরেজি","গণিত","বিজ্ঞান",
-   "বাংলাদেশ ও বিশ্বপরিচয়","বাওবি",
+   "বাংলাদেশ ও বিশ্বপরিচয়","বাওবি",
    "পরিবেশ পরিচিতি","ধর্ম","অন্যান্য"
   ];
-
  const subjects=subjectOrder.filter(subject=>map[subject]);
-
  const head=$("subjectHeadRow");
-
- head.innerHTML="<th>বিষয়সমূহ</th>"+
+ head.innerHTML="<th>বিষয়সমূহ</th>"+
   exams.map(ex=>`<th>${ex}</th>`).join("");
-
  const tbody=$("subjectRows");
  tbody.replaceChildren();
-
  subjects.forEach(subject=>{
   const tr=document.createElement("tr");
-
   const first=document.createElement("td");
   first.textContent=subject;
   tr.appendChild(first);
-
   exams.forEach(ex=>{
    const td=document.createElement("td");
    const code=EXAM_TO_CODE[ex];
-
    td.textContent=toBnDigits(map[subject]?.[code]??"");
-
    tr.appendChild(td);
   });
-
   tbody.appendChild(tr);
  });
-
  const totals=exams.map(ex=>({
   exam:ex,
   code:EXAM_TO_CODE[ex],
   total:getTotal(EXAM_TO_CODE[ex])
  }));
-
  const foot=$("subjectFoot");
  foot.replaceChildren();
-
  const allThree=
   exams.length===3&&
   Object.keys(EXAM_TO_CODE).every(ex=>exams.includes(ex));
-
  if(allThree){
-
   const grand=totals.reduce((sum,item)=>sum+item.total,0);
-
-  // সব শ্রেণির ক্ষেত্রেই ক ও খ—দুই শাখার শিক্ষার্থীদের
-  // তিন পরীক্ষার সম্মিলিত নম্বরের ভিত্তিতে মেধাক্রম হবে।
   const combineSections = true;
   const perStudent = new Map();
-
   records.forEach(r=>{
    if(
     canonicalClass(r["শ্রেণি"])!==klass||
     (!combineSections && normalize(r["শাখা"])!==section)||
-    bnToEn(r["শিক্ষাবর্ষ"])!==bnToEn(year)||
+    yearKey(r["শিক্ষাবর্ষ"])!==yearKey(year)||
     !exams.includes(getRecordExam(r))
    )return;
-
-   const studentRoll=bnToEn(r["রোল"]);
+   const studentRoll=rollKey(r["রোল"]);
    const studentSection=normalize(r["শাখা"]);
-
    if(!studentRoll)return;
-
-   // ক ও খ শাখায় একই রোল থাকলেও যেন আলাদা শিক্ষার্থী হিসেবে গণনা হয়।
    const studentKey=combineSections
     ? `${studentSection}-${studentRoll}`
     : studentRoll;
-
    if(!perStudent.has(studentKey)){
     perStudent.set(studentKey,{});
    }
-
    const student=perStudent.get(studentKey);
    const examName=getRecordExam(r);
-
-   // একই শিক্ষার্থীর একই পরীক্ষার একাধিক রেকর্ড থাকলে প্রথমটি নেওয়া হবে।
    if(student[examName]===undefined){
     student[examName]=getRecordTotal(r);
    }
   });
-
-  // তিনটি পরীক্ষার নম্বর পাওয়া শিক্ষার্থীদের সম্মিলিত মোট নম্বর।
   const combinedTotals=[...perStudent.values()]
    .filter(student=>exams.every(ex=>student[ex]!==undefined))
    .map(student=>
     exams.reduce((sum,ex)=>sum+student[ex],0)
    );
-
   const merit=combinedTotals.length
    ? calcMeritRank(combinedTotals,grand)
    : "";
-
   const examTotalRow=document.createElement("tr");
-
   examTotalRow.innerHTML=
    "<td><strong>মোট</strong></td>"+
    totals.map(x=>
     `<td><strong>${toBnDigits(x.total)}</strong></td>`
    ).join("");
-
   const examPositionRow=document.createElement("tr");
-
   examPositionRow.innerHTML=
    "<td><strong>বর্তমান অবস্থান</strong></td>"+
    totals.map(x=>{
     const pos=positionForExam(x.exam,x.code,x.total);
-
     return `<td><strong>${pos===""?"—":toBnDigits(pos)}</strong></td>`;
    }).join("");
-
   const totalRow=document.createElement("tr");
   totalRow.className="grand-total-row";
-
   totalRow.innerHTML=
    `<td><strong>সর্বমোট</strong></td>`+
    `<td colspan="${exams.length}"><strong>${toBnDigits(grand)}</strong></td>`;
-
   const meritRow=document.createElement("tr");
   meritRow.className="merit-row";
-
   meritRow.innerHTML=
    `<td><strong>তিন পরীক্ষার সম্মিলিত মেধাক্রম</strong></td>`+
    `<td colspan="${exams.length}"><strong>${merit===""?"—":toBnDigits(merit)}</strong></td>`;
-
   foot.append(
    examTotalRow,
    examPositionRow,
    totalRow,
    meritRow
   );
-
  }else{
-
   const totalRow=document.createElement("tr");
-
   totalRow.innerHTML=
    "<td><strong>মোট</strong></td>"+
    totals.map(x=>
     `<td><strong>${toBnDigits(x.total)}</strong></td>`
    ).join("");
-
   const positionRow=document.createElement("tr");
-
   positionRow.innerHTML=
    "<td><strong>বর্তমান অবস্থান</strong></td>"+
    totals.map(x=>{
     const pos=positionForExam(x.exam,x.code,x.total);
-
     return `<td><strong>${pos===""?"—":toBnDigits(pos)}</strong></td>`;
    }).join("");
-
   foot.append(totalRow,positionRow);
  }
-
  $("sheet").classList.remove("hide");
  updatePrintTime();
 }
-
-/* ফর্ম রিসেট */
 $("clearBtn").addEventListener("click",()=>{
  $("roll").value="";
  $("class").value="";
  $("section").value="";
  $("year").value="";
  $("year2026Notice").classList.add("hide");
-
  [...examSelect.options].forEach(o=>o.selected=false);
-
  clearRenderedResult();
-
- setStatus("warn","রিসেট করা হয়েছে","");
+ setStatus("warn","রিসেট করা হয়েছে","");
 });
-
-/* PDF Download */
 $("downloadBtn").addEventListener("click",async()=>{
  const sheet=$("sheet");
-
  if(sheet.classList.contains("hide")){
   alert("ডাউনলোডের আগে ফলাফল সার্চ করুন।");
   return;
  }
-
  if(!window.html2pdf){
-  alert("PDF ডাউনলোডের লাইব্রেরি পাওয়া যায়নি।");
+  alert("PDF ডাউনলোডের লাইব্রেরি পাওয়া যায়নি।");
   return;
  }
-
  updatePrintTime();
-
  const options={
-  margin:[3,5,5,5],
-
+  margin:[1,5,2,5],
   filename:"result_sheet.pdf",
-
   image:{
    type:"jpeg",
    quality:0.98
   },
-
   html2canvas:{
    scale:2,
    useCORS:true,
-   scrollY:0, 
+   scrollY:0,
    backgroundColor:"#ffffff",
-
    onclone:function(clonedDoc){
     const clonedSheet=clonedDoc.getElementById("sheet");
-
     if(!clonedSheet)return;
-
-    /* PDF-এর জন্য শিটের ফাঁকা জায়গা কমানো */
     clonedSheet.style.width="190mm";
     clonedSheet.style.maxWidth="190mm";
     clonedSheet.style.margin="0 auto";
@@ -1378,142 +1282,88 @@ $("downloadBtn").addEventListener("click",async()=>{
     clonedSheet.style.boxShadow="none";
     clonedSheet.style.borderRadius="0";
     clonedSheet.style.zoom="0.90";
-
     const inner=clonedSheet.querySelector(".sheet-inner");
-
     if(inner){
      inner.style.width="100%";
      inner.style.maxWidth="188mm";
      inner.style.margin="0 auto";
     }
-
-    /* হেডার ছোট করা */
     const header=clonedSheet.querySelector(".sheet-header");
-
     if(header){
      header.style.marginBottom="2mm";
      header.style.gap="4mm";
     }
-
-    /* শিরোনামের ফাঁকা জায়গা কমানো */
     const title=clonedSheet.querySelector(".sheet-title");
-
     if(title){
      title.style.margin="1mm 0 2mm";
     }
-
-    /* টেবিলের ফন্ট ও প্যাডিং */
     clonedSheet.querySelectorAll("th,td").forEach(cell=>{
      cell.style.padding="1.3mm 1.8mm";
      cell.style.fontSize="10.5pt";
      cell.style.lineHeight="1.15";
     });
-
-    /* স্বাক্ষরের জায়গা কমানো */
     const signatures=clonedSheet.querySelector(".signatures");
-
     if(signatures){
      signatures.style.marginTop="5mm";
      signatures.style.breakInside="avoid";
      signatures.style.pageBreakInside="avoid";
     }
-
     clonedSheet.querySelectorAll(".signatures .line").forEach(line=>{
      line.style.fontSize="10pt";
     });
-
-    clonedSheet.querySelectorAll(".signatures .line:before").forEach(line=>{
-     line.style.margin="4mm 0 1mm";
-    });
-
     const footer=clonedSheet.querySelector(".print-footer");
-
     if(footer){
      footer.style.display="none";
     }
    }
   },
-
   jsPDF:{
    unit:"mm",
    format:"a4",
    orientation:"portrait"
   },
-
   pagebreak:{
    mode:["avoid-all","css","legacy"]
   }
  };
-
  try{
   await html2pdf()
    .set(options)
    .from(sheet)
    .save();
-
  }catch(error){
-  console.error("PDF তৈরি করতে সমস্যা হয়েছে:",error);
-  alert("PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।");
+  console.error("PDF তৈরি করতে সমস্যা হয়েছে:",error);
+  alert("PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।");
  }
 });
-
-/* JSON ফাইল আপলোড */
 $("loadJsonBtn").addEventListener("click",()=>{
  const file=$("jsonFile").files[0];
-
  if(!file){
   alert("প্রথমে JSON ফাইল নির্বাচন করুন।");
   return;
  }
-
  const reader=new FileReader();
-
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
-
    records=Array.isArray(data)?data:(data.records||[]);
-
    setStatus(
     "ok",
-    "JSON আপলোড হয়েছে",
+    "JSON আপলোড হয়েছে",
     "রেকর্ড: "+toBnDigits(records.length)
    );
-
   }catch(e){
    setStatus(
     "err",
-    "JSON পড়া যায়নি",
+    "JSON পড়া যায়নি",
     "ফাইলের JSON ফরম্যাট পরীক্ষা করুন।"
    );
-
-   alert("JSON ফাইলটি সঠিক নয়।");
+   alert("JSON ফাইলটি সঠিক নয়।");
   }
  };
-
  reader.readAsText(file,"UTF-8");
 });
-
-/* নেভিগেশন সার্চ */
-$("navSearchBtn").addEventListener("click",()=>{
- const q=$("searchInput").value.trim();
-
- alert(
-  q?
-  `অনুসন্ধান: ${q}\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`:
-  "অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।"
- );
-});
-
-$("searchInput").addEventListener("keydown",e=>{
- if(e.key==="Enter"){
-  $("navSearchBtn").click();
- }
-});
-
 window.addEventListener("beforeprint",updatePrintTime);
-
 </script>
-
 </body>
 </html>

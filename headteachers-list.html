@@ -4,375 +4,430 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon">
-<title>head-teachers-list</title>
+<title>প্রধান শিক্ষকদের তালিকা | গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয়</title>
 
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
+  :root{
+    --bg-start:#eef5ea;
+    --bg-end:#d6e9e6;
+    --surface:#ffffffeb;
+    --surface-strong:#ffffff;
+    --ink:#0f3a3f;
+    --muted:#3c696d;
+    --accent:#1f8a5b;
+    --accent-dark:#156b46;
+    --accent-soft:#e4f6ec;
+    --border:rgba(15,58,63,.12);
+    --shadow-sm:0 6px 18px rgba(15,58,63,.07);
+    --shadow-md:0 14px 32px rgba(15,58,63,.13);
+    --radius-lg:20px;
+    --radius-md:14px;
+  }
+
   *{margin:0;padding:0;box-sizing:border-box}
   body{
     font-family:"Noto Sans Bengali","SutonnyMJ","Kalpurush",Arial,sans-serif;
-    background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
-    min-height:100vh; line-height:1.6; color:#113D43;
-    /* বাংলা লেখার অক্ষর/শব্দ না ভাঙার জন্য */
-    word-break: keep-all; hyphens: none;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(31,138,91,.13), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(14,165,233,.12), transparent 38%),
+      linear-gradient(145deg,var(--bg-start) 0%,var(--bg-end) 100%);
+    min-height:100vh; line-height:1.6; color:var(--ink);
+    word-break:keep-all; hyphens:none;
   }
 
   /* ===== NAVBAR ===== */
   .nav_bar{
-    display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-    padding:0 20px; position:sticky; top:0; z-index:1000;
-    box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
-    transition:all .3s ease; animation:fadeInUp .6s ease-out;
+    display:flex; align-items:center; justify-content:space-between; gap:14px;
+    background:rgba(232,247,236,.92);
+    padding:8px 22px; position:sticky; top:0; z-index:1000;
+    border-bottom:1px solid var(--border);
+    box-shadow:0 8px 24px rgba(15,58,63,.08);
+    backdrop-filter:blur(14px);
+    transition:background .25s ease, box-shadow .25s ease;
+    animation:fadeInUp .55s ease-out;
   }
-  .nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
-  .nav-links{display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; justify-content:center}
+  .nav_bar.scrolled{background:rgba(221,246,210,.97); box-shadow:0 10px 28px rgba(15,58,63,.14)}
+
+  .nav-links{display:flex; align-items:center; gap:4px; flex-wrap:wrap; justify-content:flex-start; flex:1 1 auto; min-width:0}
   .nav_bar a{
-    color:#113D43; font-size:20px; font-weight:500; padding:12px 16px; text-decoration:none;
-    transition:all .3s cubic-bezier(.4,0,.2,1); white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
+    color:var(--ink); font-size:15.5px; font-weight:600; padding:8px 12px; text-decoration:none;
+    transition:all .22s ease; white-space:nowrap; border-radius:10px;
   }
-  .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
-  .nav_bar a:hover::before{left:100%}
-  .nav_bar a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none; box-shadow:0 4px 12px rgba(76,175,80,.25)}
-  .nav_bar a:active{transform:translateY(0)}
+  .nav_bar a:hover,
+  .nav_bar a.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    color:#fff; box-shadow:0 6px 16px rgba(31,138,91,.22);
+  }
+  .nav_bar a:focus-visible, .menu-toggle:focus-visible, .search-box button:focus-visible, .search-box input:focus-visible, .modal-btn:focus-visible, .back-home:focus-visible{
+    outline:3px solid rgba(31,138,91,.45); outline-offset:2px;
+  }
+
   /* Dropdown */
   .dropdown{position:relative; display:inline-block}
   .dropdown > a{cursor:pointer}
   .dropdown-content{
-    display:none; position:absolute; background:linear-gradient(135deg,#E8F5E9 0%,#C8E6C9 100%);
-    min-width:200px; box-shadow:0 8px 16px rgba(0,0,0,.2); border-radius:8px; z-index:1001; overflow:hidden; transform:translateY(10px);
-    opacity:0; transition:all .3s ease;
+    display:none; position:absolute; top:calc(100% + 6px); left:0;
+    background:var(--surface-strong); border:1px solid var(--border);
+    min-width:225px; box-shadow:var(--shadow-md); border-radius:12px; z-index:1001; overflow:hidden;
+    transform:translateY(8px); opacity:0; transition:all .22s ease;
   }
-  .dropdown-content a{display:block; padding:12px 16px; font-size:16px; color:#113D43; text-decoration:none; transition:all .3s ease}
-  .dropdown-content a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none}
-  /* Desktop hover */
+  .dropdown-content a{display:block; padding:11px 16px; font-size:15px; color:var(--ink); text-decoration:none; border-radius:0; box-shadow:none}
+  .dropdown-content a:hover,
+  .dropdown-content a.active{background:var(--accent-soft); color:var(--accent-dark)}
+
   @media (min-width:769px){
-    .dropdown:hover .dropdown-content{display:block; transform:translateY(0); opacity:1}
-    .nav_bar a{display:inline-flex; align-items:center; height:48px; will-change:transform}
+    .dropdown:hover .dropdown-content,
+    .dropdown.active .dropdown-content{display:block; transform:translateY(0); opacity:1}
+    .nav_bar a{display:inline-flex; align-items:center; height:40px}
   }
 
   /* Search Box */
   .search-box{
-    display:flex; align-items:center; background:#fff; border-radius:25px; overflow:hidden;
-    box-shadow:0 3px 10px rgba(0,0,0,.1); transition:all .3s ease;
-    position:absolute; right:20px; top:50%; transform:translateY(-50%);
+    display:flex; align-items:center; background:var(--surface-strong); border:1px solid var(--border);
+    border-radius:999px; overflow:hidden; box-shadow:var(--shadow-sm); transition:all .22s ease; flex:0 0 auto;
   }
-  .search-box:focus-within{transform:translateY(-50%) scale(1.02); box-shadow:0 5px 20px rgba(0,0,0,.15)}
-  .search-box input{padding:8px 16px; border:none; font-size:16px; outline:none; background:transparent; width:200px; font-family:inherit}
-  .search-box input::placeholder{color:#999}
-  .search-box button{padding:8px 13px; border:none; background:linear-gradient(135deg,#FEA405,#FF9800); color:#fff; cursor:pointer; font-size:16px; transition:all .3s ease; display:flex; align-items:center; justify-content:center}
-  .search-box button:hover{background:linear-gradient(135deg,#FF9800,#F57C00); transform:scale(1.05)}
+  .search-box:focus-within{border-color:var(--accent); box-shadow:0 8px 22px rgba(31,138,91,.16)}
+  .search-box input{padding:7px 12px 7px 14px; border:none; font-size:14.5px; outline:none; background:transparent; width:175px; font-family:inherit; color:var(--ink)}
+  .search-box input::placeholder{color:#7a989b}
+  .clear-search-btn{
+    border:none; background:transparent; color:var(--muted); font-size:16px; line-height:1;
+    padding:0 6px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .clear-search-btn:hover{color:var(--ink)}
+  .search-box button:last-child{padding:7px 13px; border:none; background:linear-gradient(135deg,#f59e0b,#ea580c); color:#fff; cursor:pointer; font-size:14.5px; transition:filter .2s ease}
+  .search-box button:last-child:hover{filter:brightness(1.06)}
 
   /* Hamburger */
-  .menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1)}
-  .menu-toggle:hover{background:rgba(255,255,255,.2); transform:scale(1.1)}
-  .menu-toggle.rotated{transform:rotate(180deg); transition:transform .3s ease}
-
-  /* Scroll effect */
-  .nav_bar.scrolled{background:rgba(221,246,210,.95); backdrop-filter:blur(15px)}
+  .menu-toggle{display:none; font-size:21px; color:var(--ink); cursor:pointer; padding:6px 10px; border-radius:10px; background:rgba(255,255,255,.8); border:1px solid var(--border)}
 
   /* ===== CONTENT ===== */
-  .main-section{background:#fff;border-radius:12px;padding:30px 40px;box-shadow:0 4px 20px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:30px;margin:30px 0}
-  .section-box{max-width:1200px;margin:0 auto;width:100%;background:#f9f9f9;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition: transform .3s ease, box-shadow .3s ease; border-left:4px solid #4CAF50;}
-  .section-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
+  .main-section{max-width:1200px; margin:32px auto; padding:0 16px 72px}
+  .section-box{
+    background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg);
+    padding:28px; box-shadow:var(--shadow-md); border-left:5px solid var(--accent);
+  }
   .section-main-header{
-    display:flex;align-items:center;justify-content:center;
-    font-size:24px;font-weight:600;color:#1e293b;margin:0 0 20px 0;
-    border-bottom:3px solid #3498db;padding-bottom:8px;text-align:center;
-    word-break: keep-all; /* শিরোনামও না ভাঙে */
+    display:flex; align-items:center; justify-content:center;
+    font-size:clamp(20px,2.6vw,26px); font-weight:700; color:var(--ink);
+    margin-bottom:22px; padding-bottom:12px; border-bottom:2px solid rgba(31,138,91,.22); text-align:center;
   }
 
-  /* ===== Gallery Section (ছবি মাঝখানে) ===== */
-  .gallery-container{
-    display:grid;
-    grid-template-columns: 1fr; /* একটিই ছবি; হলে-ও মাঝখানে */
-    place-items:center; /* অনুভূমিক+উল্লম্ব—মাঝখান */
-    gap:20px;
-    padding:20px;
+  /* ===== Gallery Section ===== */
+  .gallery-container{display:grid; grid-template-columns:1fr; place-items:center; padding:8px 0}
+  .gallery-trigger{
+    display:block; width:100%; max-width:min(900px,100%);
+    position:relative; overflow:hidden; border-radius:var(--radius-md);
+    border:1px solid var(--border); box-shadow:var(--shadow-sm);
+    background:#eef7f2; transition:transform .25s ease, box-shadow .25s ease;
   }
-  .gallery{
-    position:relative; overflow:hidden; border-radius:10px;
-    box-shadow:0 6px 15px rgba(0,0,0,.1);
-    transition: transform .3s ease;
-    display:flex; align-items:center; justify-content:center; /* ভেতরে ছবিও মাঝখানে */
-    max-width:min(900px, 95vw);
+  .gallery-trigger:hover{transform:translateY(-3px); box-shadow:var(--shadow-md)}
+  .gallery-trigger img{display:block; width:100%; height:auto; object-fit:contain}
+  .gallery-caption{
+    position:absolute; right:12px; bottom:12px;
+    background:rgba(15,58,63,.82); color:#fff; font-size:13px; font-weight:600;
+    padding:6px 12px; border-radius:999px; backdrop-filter:blur(6px);
   }
-  .gallery img{
-    display:block;
-    width:100%; height:auto;          /* অনুপাত ঠিক থাকবে */
-    object-fit:contain;                /* ছবি কাটা যাবে না */
-    border-radius:10px;
-  }
-  .gallery:hover{ transform: scale(1.02); }
 
   /* ===== Modal (Zoomable Center) ===== */
   .modal{
     display:none; position:fixed; inset:0;
-    background:rgba(0,0,0,.85);
+    background:rgba(9,27,30,.86); backdrop-filter:blur(6px);
     justify-content:center; align-items:center;
-    z-index:9999; padding:20px; overflow:auto; /* জুমে স্ক্রল করা যাবে */
+    z-index:9999; padding:20px; overflow:auto;
   }
+  .modal.open{display:flex}
   .modal-content{
     max-width:95vw; max-height:90vh; display:block; margin:auto;
-    border-radius:10px; object-fit:contain; cursor:zoom-in;
-    transition: transform .2s ease;
+    border-radius:12px; object-fit:contain; cursor:zoom-in;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
   }
-  /* Zoomed state */
-  .modal-content.zoomed{
-    max-width:none; max-height:none;  /* আসল সাইজ */
-    width:auto; height:auto; cursor:zoom-out;
-  }
-  .close{
-    position:fixed; top:14px; right:16px; font-size:32px; color:#fff; cursor:pointer;
-    background:rgba(0,0,0,.5); padding:10px; border-radius:50%;
-  }
-  .arrow{
-    position:fixed; top:50%; transform:translateY(-50%); font-size:40px; color:#fff; cursor:pointer; z-index:10000;
-    user-select:none;
-  }
-  .arrow-left{ left:20px; }
-  .arrow-right{ right:20px; }
+  .modal-content.zoomed{max-width:none; max-height:none; width:auto; height:auto; cursor:zoom-out}
 
-  /* ===== Back to Home (fixed) ===== */
+  .modal-btn{
+    position:fixed; border:none; color:#fff; cursor:pointer;
+    background:rgba(15,58,63,.78); border:1px solid rgba(255,255,255,.22);
+    display:inline-flex; align-items:center; justify-content:center;
+    transition:transform .2s ease, background .2s ease; z-index:10000; user-select:none;
+  }
+  .modal-btn:hover{background:var(--accent); transform:scale(1.06)}
+  .close{top:16px; right:18px; width:44px; height:44px; font-size:24px; border-radius:50%}
+  .arrow{top:50%; transform:translateY(-50%); width:48px; height:48px; font-size:24px; border-radius:50%}
+  .arrow:hover{transform:translateY(-50%) scale(1.06)}
+  .arrow-left{left:18px}
+  .arrow-right{right:18px}
+
+  /* ===== Back to Home ===== */
   .back-home{
     position:fixed; right:18px; bottom:18px;
     display:inline-flex; align-items:center; gap:8px;
-    padding:10px 14px; border-radius:999px; text-decoration:none;
-    background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; font-weight:700;
-    box-shadow:0 6px 18px rgba(76,175,80,.28);
-    z-index:3500;
+    padding:11px 16px; border-radius:999px; text-decoration:none;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark)); color:#fff; font-weight:700;
+    box-shadow:0 10px 24px rgba(31,138,91,.32); z-index:3500; transition:transform .2s ease, box-shadow .2s ease;
   }
-  .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
+  .back-home:hover{transform:translateY(-2px); box-shadow:0 14px 30px rgba(31,138,91,.4)}
 
   /* ===== RESPONSIVE ===== */
-  @media (max-width:1024px){
-    .search-box input{width:150px}
-    .nav_bar a{font-size:16px; padding:10px 12px}
-    .dropdown-content{min-width:180px}
+  @media (max-width:1180px){
+    .nav_bar{flex-wrap:wrap; justify-content:center; padding:10px 16px}
+    .nav-links{justify-content:center; flex:1 1 100%}
+    .search-box{margin-top:6px}
+    .search-box input{width:200px}
   }
   @media (max-width:768px){
-    .nav_bar{flex-direction:column; align-items:center; padding:15px 20px 0; justify-content:center}
-    .menu-toggle{display:block; position:absolute; top:15px; right:20px}
-    .nav-links{
-      flex-direction:column; width:100%; max-height:0; overflow:hidden; transition:max-height .5s ease-out; align-items:center;
-    }
-    .nav_bar.active .nav-links{max-height:850px; padding-bottom:5px}
-    .nav_bar a{
-      display:block; width:80%; text-align:center; padding:8px; margin:3px auto; border-radius:10px;
-      background:rgba(255,255,255,.1); backdrop-filter:blur(5px);
-      transform:translateX(-100px); opacity:0; transition:all .4s cubic-bezier(.4,0,.2,1);
-    }
-    .nav_bar.active a{transform:translateX(0); opacity:1}
-    .dropdown{width:80%;}
-    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.1); margin:5px 0; border-radius:8px; transform:none; opacity:1; transition:none;}
+    .nav_bar{flex-direction:column; align-items:stretch; padding:12px 16px; gap:0}
+    .menu-toggle{display:inline-flex; align-items:center; justify-content:center; align-self:flex-end; margin-bottom:6px}
+    .nav-links{flex-direction:column; width:100%; max-height:0; overflow:hidden; transition:max-height .4s ease-out; align-items:center; gap:4px}
+    .nav_bar.active .nav-links{max-height:900px; padding:6px 0 10px}
+    .nav_bar a{display:block; width:92%; text-align:center; padding:9px 12px; border-radius:10px; background:rgba(255,255,255,.78)}
+    .dropdown{width:92%}
+    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.65); margin:4px 0; border-radius:10px; transform:none; opacity:1}
     .dropdown.active .dropdown-content{display:block}
-    .dropdown-content a{padding:10px 15px; text-align:center; font-size:15px}
-    .nav_bar.active .nav-links > a:nth-of-type(1){transition-delay:.05s}
-    .nav_bar.active .nav-links > a:nth-of-type(2){transition-delay:.1s}
-    .nav_bar.active .nav-links > a:nth-of-type(3){transition-delay:.15s}
-    .nav_bar.active .nav-links > a:nth-of-type(4){transition-delay:.2s}
-    .nav_bar.active .nav-links > a:nth-of-type(5){transition-delay:.25s}
-    .nav_bar.active .nav-links > a:nth-of-type(6){transition-delay:.3s}
-    .nav_bar.active .nav-links > a:nth-of-type(7){transition-delay:.35s}
-    .nav_bar.active .nav-links > a:nth-of-type(8){transition-delay:.4s}
-    .search-box{width:80%; margin:15px 0 10px; opacity:0; transform:translateY(-20px); transition:all .3s ease; position:static; right:auto; top:auto}
-    .nav_bar.active .search-box{opacity:1; transform:translateY(0); transition-delay:.5s}
+    .dropdown-content a{padding:9px 14px; text-align:center; font-size:14.5px; width:100%}
+    .search-box{display:none; width:92%; margin:6px auto 4px}
+    .nav_bar.active .search-box{display:flex}
     .search-box input{flex:1; width:auto}
+    .section-box{padding:20px 16px}
+    .arrow{width:40px; height:40px; font-size:20px}
   }
 
-  /* Animations (fade only; header removed) */
-  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
-  @media (prefers-reduced-motion: reduce){
-    .nav_bar a, .dropdown-content, .search-box, .menu-toggle {transition:none !important}
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)}}
+  @media (prefers-reduced-motion:reduce){
+    .nav_bar, .nav_bar a, .dropdown-content, .search-box, .menu-toggle, .gallery-trigger, .modal-btn, .back-home{transition:none !important; animation:none !important}
   }
 </style>
 </head>
 <body>
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+
     <div class="nav-links" id="navLinks">
-      <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
-      <!-- Dropdown -->
+      <a href="index.html">হোম</a>
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="galleries.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
+
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="../headteachers-list.html" role="menuitem" class="active" aria-current="page">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
         </div>
       </div>
-      <a href="#contact">যোগাযোগ</a>
+      <a href="contact.html">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ">
+      <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
   <!-- Gallery Section -->
   <section class="main-section content-teachers" id="gallery">
     <div class="section-box">
-      <div class="section-main-header">গয়হাট্টা সরকার বিদ্যালয়ের প্রধান শিক্ষকদের তালিকা </div>
+      <h1 class="section-main-header">গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয়ের প্রধান শিক্ষকদের তালিকা</h1>
 
       <div class="gallery-container">
-        <div class="gallery">
-          <a href="#" onclick="openModal('school_image/head-teachers-list.jpg');return false;" aria-label="ছবি বড় করে দেখুন">
-            <img src="school_image/head-teachers-list.jpg" alt="প্রধান">
-          </a>
-        </div>
+        <a class="gallery-trigger" href="school_image/head-teachers-list.jpg" onclick="openModal('school_image/head-teachers-list.jpg');return false;" aria-label="প্রধান শিক্ষকদের তালিকা বড় করে দেখুন">
+          <img id="galleryImg" src="school_image/head-teachers-list.jpg" alt="গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয়ের প্রধান শিক্ষকদের তালিকা">
+          <span class="gallery-caption">🔍 বড় করে দেখতে ক্লিক করুন</span>
+        </a>
       </div>
-
     </div>
   </section>
 
   <!-- Modal -->
-  <div id="imageModal" class="modal" aria-hidden="true" aria-label="বড় ছবি প্রদর্শন">
-    <span class="close" onclick="closeModal()" aria-label="বন্ধ করুন">&times;</span>
-    <div class="arrow arrow-left" onclick="prevImage()" aria-label="পূর্বের ছবি">&#10094;</div>
-    <img id="modalImage" class="modal-content" src="" alt="Modal Image">
-    <div class="arrow arrow-right" onclick="nextImage()" aria-label="পরবর্তী ছবি">&#10095;</div>
+  <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="বড় ছবি প্রদর্শন">
+    <button type="button" class="modal-btn close" id="modalClose" aria-label="বন্ধ করুন">&times;</button>
+    <button type="button" class="modal-btn arrow arrow-left" id="modalPrev" aria-label="পূর্বের ছবি">&#10094;</button>
+    <img id="modalImage" class="modal-content" src="" alt="প্রধান শিক্ষকদের তালিকা">
+    <button type="button" class="modal-btn arrow arrow-right" id="modalNext" aria-label="পরবর্তী ছবি">&#10095;</button>
   </div>
 
   <!-- Back to Home Button -->
   <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
 
 <script>
-  // images list
-  let images = ['holiday_list_2025.jpg'];
-  let currentIndex = 0;
+  (function () {
+    const FALLBACK_IMG = 'school_image/school_logo.jpg';
+    const images = ['school_image/head-teachers-list.jpg'];
+    let currentIndex = 0;
+    let lastFocused = null;
 
-  function openModal(src) {
     const modal = document.getElementById('imageModal');
     const modalImage = document.getElementById('modalImage');
-    modal.style.display = "flex";
-    modal.setAttribute('aria-hidden','false');
-    modalImage.src = src;
-    modalImage.classList.remove('zoomed'); // reset zoom
-    currentIndex = images.indexOf(src);
-    if(currentIndex === -1) currentIndex = 0;
-  }
-  function closeModal() {
-    const modal = document.getElementById('imageModal');
-    modal.style.display = "none";
-    modal.setAttribute('aria-hidden','true');
-  }
-  function nextImage() {
-    currentIndex = (currentIndex + 1) % images.length;
-    const img = document.getElementById('modalImage');
-    img.src = images[currentIndex];
-    img.classList.remove('zoomed');
-  }
-  function prevImage() {
-    currentIndex = (currentIndex - 1 + images.length) % images.length;
-    const img = document.getElementById('modalImage');
-    img.src = images[currentIndex];
-    img.classList.remove('zoomed');
-  }
+    const modalClose = document.getElementById('modalClose');
+    const modalPrev = document.getElementById('modalPrev');
+    const modalNext = document.getElementById('modalNext');
+    const galleryImg = document.getElementById('galleryImg');
 
-  // Click outside to close
-  window.addEventListener('click', (e)=>{
-    const modal = document.getElementById('imageModal');
-    if (e.target === modal) closeModal();
-  });
-
-  // Zoom toggle on image click (and drag-scroll supported by container overflow)
-  document.getElementById('modalImage').addEventListener('click', function(){
-    this.classList.toggle('zoomed');
-  });
-
-  // Keyboard support
-  document.addEventListener('keydown', function(e){
-    const isOpen = document.getElementById('imageModal').style.display === "flex";
-    if(e.key === "Escape" && isOpen) closeModal();
-    if(isOpen){
-      if(e.key === "ArrowRight") nextImage();
-      if(e.key === "ArrowLeft") prevImage();
-    }
-  });
-
-  // ===== Navbar & Menu JS (unchanged) =====
-  const navbar = document.getElementById('navbar');
-  const menuToggle = document.getElementById('menuToggle');
-  const dropdown = document.getElementById('dropdown');
-  const othersMenu = document.getElementById('othersMenu');
-  const navLinksContainer = document.getElementById('navLinks');
-  const navLinks = navLinksContainer.querySelectorAll('a[href^="#"]');
-  const searchInput = document.getElementById('searchInput');
-  const searchBtn = document.getElementById('searchBtn');
-
-  function openMenu(){
-    navbar.classList.add('active');
-    menuToggle.textContent = '✖';
-    menuToggle.classList.add('rotated');
-    menuToggle.setAttribute('aria-expanded','true');
-  }
-  function closeMenu(){
-    navbar.classList.remove('active');
-    menuToggle.textContent = '☰';
-    menuToggle.classList.remove('rotated');
-    menuToggle.setAttribute('aria-expanded','false');
-    dropdown.classList.remove('active');
-    othersMenu.setAttribute('aria-expanded','false');
-  }
-  function toggleMenu(){ navbar.classList.contains('active') ? closeMenu() : openMenu(); }
-  menuToggle.addEventListener('click', (e)=>{ e.stopPropagation(); toggleMenu(); });
-
-  function toggleDropdown(e){
-    if (window.innerWidth <= 768){
-      e.preventDefault(); e.stopPropagation();
-      const willBeActive = !dropdown.classList.contains('active');
-      dropdown.classList.toggle('active');
-      othersMenu.setAttribute('aria-expanded', willBeActive ? 'true' : 'false');
-    }
-  }
-  othersMenu.addEventListener('click', toggleDropdown);
-  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') toggleDropdown(e); });
-
-  navLinks.forEach(link=>{
-    link.addEventListener('click', ()=>{ if (window.innerWidth <= 768){ setTimeout(closeMenu,300); }});
-  });
-
-  document.addEventListener('click', (e)=>{
-    if (window.innerWidth <= 768 && !navbar.contains(e.target) && navbar.classList.contains('active')) closeMenu();
-  });
-
-  function handleSearch(){
-    const query = searchInput.value.trim();
-    if (query){ alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`); }
-    else { alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।'); }
-  }
-  searchBtn.addEventListener('click', handleSearch);
-  searchInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') handleSearch(); });
-
-  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-    anchor.addEventListener('click', function(e){
-      const href = this.getAttribute('href'); if (!href || href === '#') return;
-      const target = document.getElementById(href.substring(1));
-      if (target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    galleryImg.addEventListener('error', () => {
+      if (galleryImg.dataset.fallback) return;
+      galleryImg.dataset.fallback = 'true';
+      galleryImg.src = FALLBACK_IMG;
     });
-  });
 
-  function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 50); }
-  window.addEventListener('scroll', onScroll);
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('orientationchange', onScroll);
-  window.addEventListener('resize', ()=>{ if (window.innerWidth > 768){ closeMenu(); }});
-  document.addEventListener('DOMContentLoaded', ()=>{ closeMenu(); onScroll(); });
+    function showImageAt(index) {
+      currentIndex = (index + images.length) % images.length;
+      const src = images[currentIndex];
+      modalImage.onerror = () => {
+        modalImage.onerror = null;
+        modalImage.src = FALLBACK_IMG;
+      };
+      modalImage.src = src;
+      modalImage.classList.remove('zoomed');
+    }
+
+    window.openModal = function (src) {
+      lastFocused = document.activeElement;
+      const idx = images.indexOf(src);
+      showImageAt(idx === -1 ? 0 : idx);
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      const hasMultiple = images.length > 1;
+      modalPrev.style.display = hasMultiple ? '' : 'none';
+      modalNext.style.display = hasMultiple ? '' : 'none';
+      modalClose.focus();
+    };
+
+    window.closeModal = function () {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+    };
+
+    window.nextImage = function () { showImageAt(currentIndex + 1); };
+    window.prevImage = function () { showImageAt(currentIndex - 1); };
+
+    modalClose.addEventListener('click', closeModal);
+    modalPrev.addEventListener('click', prevImage);
+    modalNext.addEventListener('click', nextImage);
+
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    modalImage.addEventListener('click', function () { this.classList.toggle('zoomed'); });
+
+    // Navbar & Menu JS
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const dropdown = document.getElementById('dropdown');
+    const othersMenu = document.getElementById('othersMenu');
+    const navLinksContainer = document.getElementById('navLinks');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchBtn = document.getElementById('searchBtn');
+
+    function closeMenu() {
+      navbar.classList.remove('active');
+      menuToggle.textContent = '☰';
+      menuToggle.setAttribute('aria-expanded', 'false');
+      dropdown.classList.remove('active');
+      othersMenu.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleMenu() {
+      const isOpen = navbar.classList.toggle('active');
+      menuToggle.textContent = isOpen ? '✖' : '☰';
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    }
+
+    menuToggle.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(); });
+
+    function toggleDropdown(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const willBeActive = !dropdown.classList.contains('active');
+      dropdown.classList.toggle('active', willBeActive);
+      othersMenu.setAttribute('aria-expanded', String(willBeActive));
+    }
+
+    othersMenu.addEventListener('click', toggleDropdown);
+    othersMenu.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') toggleDropdown(e);
+    });
+
+    navLinksContainer.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) setTimeout(closeMenu, 250);
+      });
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navbar.contains(e.target)) closeMenu();
+    });
+
+    function syncClearBtn() {
+      if (!clearSearchBtn || !searchInput) return;
+      clearSearchBtn.hidden = !searchInput.value.trim();
+    }
+
+    if (searchInput && clearSearchBtn) {
+      searchInput.addEventListener('input', syncClearBtn);
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        syncClearBtn();
+        searchInput.focus();
+      });
+    }
+
+    function handleSearch() {
+      const query = searchInput.value.trim();
+      if (query) {
+        alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`);
+      } else {
+        alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।');
+      }
+    }
+    searchBtn.addEventListener('click', handleSearch);
+    searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleSearch(); });
+
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.getElementById(href.substring(1));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const isOpen = modal.classList.contains('open');
+      if (e.key === 'Escape') {
+        if (isOpen) closeModal();
+        closeMenu();
+      }
+      if (isOpen && images.length > 1) {
+        if (e.key === 'ArrowRight') nextImage();
+        if (e.key === 'ArrowLeft') prevImage();
+      }
+    });
+
+    function onScroll() { navbar.classList.toggle('scrolled', window.scrollY > 50); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      onScroll();
+      if (window.innerWidth > 768) closeMenu();
+    });
+    syncClearBtn();
+    onScroll();
+  })();
 </script>
 </body>
 </html>

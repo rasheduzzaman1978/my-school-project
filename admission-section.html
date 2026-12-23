@@ -472,36 +472,35 @@
 <body>
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+
     <div class="nav-links" id="navLinks">
-      <a href="index.html#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="staff-gallery.html">শিক্ষক</a>
-      <a href="student-secton.html">শিক্ষার্থী</a>
-      <a href="school-result-schoolarship.html">ফলাফল</a>
-      <a href="index.html#notices">নোটিশ বোর্ড</a>
-      <a href="index.html#gallery">গ্যালারি</a>
-      <a href="index.html#admission">ভর্তি</a>
-      <a href="index.html#advice">পরামর্শ</a>
+      <a href="index.html">হোম</a>
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="galleries.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
 
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-          <a href="index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="../headteachers-list.html" role="menuitem" class="active" aria-current="page">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
         </div>
       </div>
-
-      <a href="index.html#contact">যোগাযোগ</a>
+      <a href="contact.html">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" />
+      <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
+      <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
-
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
   <!-- Back to Home Button -->

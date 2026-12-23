@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon" />
+  <title>নোটিশ বোর্ড | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+
+  <style>
+    .notice-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .notice-controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #113D43;
+      font-size: 14px;
+    }
+    .notice-controls select,
+    .notice-controls input[type="date"] {
+      padding: 6px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .advanced-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: #f0f9ff;
+      border-left: 4px solid #3498db;
+      border-radius: 8px;
+    }
+    .print-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+    .print-btn {
+      border: 1px solid #94a3b8;
+      background: #fff;
+      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .print-btn:hover {
+      background: #e2e8f0;
+    }
+    .notice-table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+    }
+    .notice-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+    .notice-table th,
+    .notice-table td {
+      border: 1px solid #cbd5e1;
+      padding: 10px 12px;
+      vertical-align: middle;
+      font-size: 14px;
+    }
+    .notice-table thead th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      text-align: center;
+    }
+    .notice-table tbody tr:hover {
+      background: #f8fafc;
+    }
+    .pdf-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      max-width: 180px;
+      margin: 0 auto;
+    }
+    .pdf-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 40px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      text-decoration: none;
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 700;
+      background: #fff;
+    }
+    .pdf-badge i {
+      color: #dc2626;
+      font-size: 14px;
+      margin-bottom: 1px;
+    }
+    .pdf-badge:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .notice-thumb {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+    .view-link {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .view-link:hover {
+      text-decoration: underline;
+    }
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .pagination-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .page-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+    }
+    .page-btn.active,
+    .page-btn:hover:not(:disabled) {
+      background: #16a34a;
+      color: #fff;
+      border-color: #16a34a;
+    }
+    .page-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Stylish Bottom Action Buttons */
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .action-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .action-pill-btn.secondary {
+      background: #ffffff;
+      color: #113D43;
+      border: 1.5px solid #198754;
+      box-shadow: 0 4px 12px rgba(17, 61, 67, 0.08);
+    }
+    .action-pill-btn.secondary:hover {
+      background: #eaf6e7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(25, 135, 84, 0.16);
+    }
+    .action-pill-btn.primary {
+      background: linear-gradient(135deg, #0f5132 0%, #2e7d32 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 6px 16px rgba(25, 135, 84, 0.28);
+    }
+    .action-pill-btn.primary:hover {
+      background: linear-gradient(135deg, #146c43 0%, #388e3c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(25, 135, 84, 0.36);
+    }
+
+    .notice-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1400;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .notice-modal-backdrop.open {
+      display: flex;
+    }
+    .notice-modal {
+      background: #fff;
+      width: min(95vw, 560px);
+      border-radius: 12px;
+      padding: 22px;
+      border-top: 5px solid #16a34a;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+    }
+    .notice-modal h3 {
+      color: #113D43;
+      margin-bottom: 8px;
+      font-size: 19px;
+    }
+    .notice-modal-date {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+    .notice-modal p {
+      color: #1e293b;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+    .notice-modal-files {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .notice-modal-close {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* Small-screen responsive table -> cards */
+    @media (max-width: 700px) {
+      .notice-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .advanced-panel {
+        flex-direction: column;
+      }
+      .notice-table-wrap {
+        overflow: visible;
+        background: transparent;
+        border: none;
+      }
+      .notice-table {
+        min-width: 0;
+      }
+      .notice-table thead {
+        display: none;
+      }
+      .notice-table tbody,
+      .notice-table tr,
+      .notice-table td {
+        display: block;
+        width: 100%;
+      }
+      .notice-table tbody tr {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-left: 4px solid #16a34a;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+      .notice-table td {
+        border: none;
+        border-bottom: 1px dashed #e2e8f0;
+        padding: 7px 4px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: right !important;
+        white-space: normal !important;
+      }
+      .notice-table td:last-child {
+        border-bottom: none;
+        padding-top: 10px;
+      }
+      .notice-table td::before {
+        content: attr(data-label);
+        font-weight: 700;
+        color: #113D43;
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .pdf-links {
+        margin: 0;
+        justify-content: flex-end;
+      }
+      .pagination-bar {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+    }
+
+    @media print {
+      .nav_bar, .right-sidebar, .notice-controls, .advanced-panel,
+      .print-row, .pagination-bar, .bottom-actions, #feedbackBtn, #backToTop, .feedback-form, .footer {
+        display: none !important;
+      }
+      .main-container {
+        display: block;
+      }
+      .notice-table-wrap {
+        border: none;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Header ===== -->
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
+      </div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
+
+  <!-- ===== Navigation Bar ===== -->
+  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">হোম</a>
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html" class="active" aria-current="page">নোটিশ বোর্ড</a>
+      <a href="galleries.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
+
+      <div class="dropdown" id="dropdown">
+        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+        </div>
+      </div>
+      <a href="contact.html">যোগাযোগ</a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="অনুসন্ধান..." id="searchInput" aria-label="নোটিশ অনুসন্ধান" autocomplete="off" />
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </nav>
+
+  <div class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></div>
+
+  <!-- ===== Notice Marquee ===== -->
+  <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
+    <div class="notice-label">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span>সর্বশেষ</span>
+    </div>
+    <div class="notice-viewport">
+      <div class="notice-track" id="noticeTrack">
+        <span class="notice-item">📢 আগামী ২৪ ডিসেম্বর ২০২৬, বৃহস্পতিবার, সকাল ১০:০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের ফলাফল প্রকাশ ও ২০২৭ শিক্ষাবর্ষের নতুন পাঠ্যবই বিতরণ করা হবে।</span>
+        <span class="notice-item">📢 ২০২৭ শিক্ষাবর্ষে ৪+, ৫+ এবং ১ম থেকে ৫ম শ্রেণিতে ভর্তি কার্যক্রম শুরু হয়েছে।</span>
+        <span class="notice-item">📢 শিক্ষার্থীদের নিয়মিত উপস্থিতি, নির্ধারিত পোশাক ও নৈতিক শিক্ষায় অভিভাবকদের সহযোগিতা কাম্য।</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Main Layout ===== -->
+  <div class="main-container">
+    <main class="content-main">
+
+      <section class="main-section" id="notices">
+        <div class="section-box">
+          <div class="section-main-header">📋 নোটিশ</div>
+
+          <div class="notice-controls">
+            <label>
+              <input type="checkbox" id="toggleAdvanced" />
+              এডভান্সড অপশনগুলো দেখান
+            </label>
+
+            <label>
+              পৃষ্ঠা আইটেম
+              <select id="pageSize" aria-label="পৃষ্ঠা আইটেম">
+                <option value="5">৫</option>
+                <option value="10" selected>১০</option>
+                <option value="20">২০</option>
+                <option value="all">সব</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="advanced-panel" id="advancedPanel" hidden>
+            <label>
+              বিভাগ:
+              <select id="categoryFilter">
+                <option value="all">সব বিভাগ</option>
+                <option value="admission">ভর্তি</option>
+                <option value="exam">পরীক্ষা ও ফলাফল</option>
+                <option value="general">সাধারণ</option>
+              </select>
+            </label>
+            <label>
+              ফাইল ধরন:
+              <select id="fileFilter">
+                <option value="all">সব</option>
+                <option value="has-pdf">PDF আছে</option>
+                <option value="has-image">ইমেজ আছে</option>
+              </select>
+            </label>
+            <label>
+              তারিখ থেকে:
+              <input type="date" id="dateFrom" />
+            </label>
+          </div>
+
+          <div class="print-row">
+            <button type="button" class="print-btn" id="printNoticesBtn" title="প্রিন্ট করুন" aria-label="প্রিন্ট করুন">
+              <i class="fa-solid fa-print"></i>
+            </button>
+          </div>
+
+          <div class="notice-table-wrap">
+            <table class="notice-table" id="noticesTable">
+              <thead>
+                <tr>
+                  <th style="width: 60px;">নং</th>
+                  <th>শিরোনাম</th>
+                  <th style="width: 190px;">ফাইল সমূহ</th>
+                  <th style="width: 90px;">ইমেজ</th>
+                  <th style="width: 130px;">প্রকাশের তারিখ</th>
+                  <th style="width: 95px;">কার্যকলাপ</th>
+                </tr>
+              </thead>
+              <tbody id="noticesTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <div id="tableSummary" style="font-size: 14px; color: #475569;"></div>
+            <div class="pagination-btns" id="paginationBtns"></div>
+          </div>
+
+          <div class="bottom-actions">
+            <a class="action-pill-btn secondary" href="index.html">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>মূল পাতায় ফিরে যান</span>
+            </a>
+            <a class="action-pill-btn primary" href="results.html">
+              <i class="fa-solid fa-square-poll-vertical" aria-hidden="true"></i>
+              <span>ফলাফল দেখুন</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ===== Right Sidebar ===== -->
+    <aside class="right-sidebar">
+      <div class="sidebar-box sidebar-schedule">
+        <div class="datetime-banner" id="datetimeBanner"></div>
+        <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
+        <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
+        <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
+        <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
+        <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
+      </div>
+
+      <div class="sidebar-box sidebar-contact">
+        <h3>📞 যোগাযোগের তথ্য</h3>
+        <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
+        <p><strong>মোবাইল:</strong> +8801716651946</p>
+        <div class="contact-actions">
+          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
+          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
+          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="sidebar-box sidebar-links">
+        <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
+        <ul>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+          <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
+          <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
+          <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
+        </ul>
+      </div>
+
+      <button id="feedbackBtn">💬 মতামত দিন</button>
+    </aside>
+  </div>
+
+  <!-- Notice Detail Modal -->
+  <div class="notice-modal-backdrop" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="noticeModalTitle">
+    <div class="notice-modal">
+      <h3 id="noticeModalTitle"></h3>
+      <div class="notice-modal-date" id="noticeModalDate"></div>
+      <p id="noticeModalBody"></p>
+      <div class="notice-modal-files" id="noticeModalFiles"></div>
+      <button type="button" class="notice-modal-close" id="closeNoticeModal">বন্ধ করুন</button>
+    </div>
+  </div>
+
+  <!-- ===== Back to Top & Feedback Modal ===== -->
+  <button id="backToTop" aria-label="উপরে যান">↑</button>
+  <div class="feedback-form" id="feedbackForm">
+    <h3>আপনার মতামত দিন</h3>
+    <form>
+      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
+      <div class="feedback-actions">
+        <input type="submit" value="জমা দিন" />
+        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <p>&copy; <span id="currentYear"></span> Goyhatta MGPS, All rights reserved.</p>
+    <p class="tooltip">Developer: <em>Md. Rasheduzzaman</em>
+      <span class="tooltiptext">প্রধান শিক্ষক (ভারপ্রাপ্ত), গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</span>
+    </p>
+  </footer>
+
+  <script type="module" src="js/index.js"></script>
+  <script>
+    (function () {
+      const navbar = document.getElementById("navbar");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      const dropdown = document.getElementById("dropdown");
+      const othersMenu = document.getElementById("othersMenu");
+
+      function setMenuState(open) {
+        if (!navbar || !menuToggle) return;
+        navbar.classList.toggle("active", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.textContent = open ? "✕" : "☰";
+      }
+
+      menuToggle?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMenuState(!navbar.classList.contains("active"));
+      });
+
+      navLinks?.addEventListener("click", (e) => {
+        const link = e.target.closest("a");
+        if (link && link.id !== "othersMenu") {
+          setMenuState(false);
+        }
+      });
+
+      othersMenu?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const open = dropdown?.classList.toggle("active");
+        othersMenu.setAttribute("aria-expanded", String(Boolean(open)));
+      });
+
+      othersMenu?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          othersMenu.click();
+        }
+      });
+
+      const NOTICES = [
+        {
+          id: 1,
+          title: "২০২৭ শিক্ষাবর্ষে ৪+, ৫+ এবং ১ম–৫ম শ্রেণিতে ভর্তি সংক্রান্ত বিজ্ঞপ্তি",
+          category: "admission",
+          isoDate: "2026-12-18",
+          displayDate: "১৮-১২-২০২৬",
+          files: [{ name: "ভর্তি ফরম", url: "../admission-form.pdf" }],
+          image: "../school_image/school-logo.png",
+          details: "২০২৭ শিক্ষাবর্ষে ৪+, ৫+ এবং ১ম থেকে ৫ম শ্রেণিতে ভর্তি কার্যক্রম চলছে। প্রয়োজনীয় কাগজপত্রসহ বিদ্যালয় অফিসে যোগাযোগ করুন।"
+        },
+        {
+          id: 2,
+          title: "তৃতীয় প্রান্তিক (বার্ষিক) মূল্যায়ন ২০২৬ এর ফলাফল প্রকাশ ও নতুন পাঠ্যবই বিতরণ",
+          category: "exam",
+          isoDate: "2026-12-22",
+          displayDate: "২২-১২-২০২৬",
+          files: [
+            { name: "ফলাফল বিজ্ঞপ্তি", url: "../results-pdf/" },
+            { name: "বই বিতরণ সূচি", url: "../results-pdf/" }
+          ],
+          image: "",
+          details: "আগামী ২৪ ডিসেম্বর ২০২৬, বৃহস্পতিবার, সকাল ১০:০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের ফলাফল প্রকাশ ও ২০২৭ শিক্ষাবর্ষের নতুন পাঠ্যবই বিতরণ করা হবে।"
+        },
+        {
+          id: 3,
+          title: "২০২৭ শিক্ষাবর্ষের শ্রেণি কার্যক্রম শুরু সংক্রান্ত নির্দেশনা",
+          category: "general",
+          isoDate: "2026-12-20",
+          displayDate: "২০-১২-২০২৬",
+          files: [{ name: "নির্দেশনা", url: "../holiday-list-2026.html" }],
+          image: "../school_image/img1.1.jpg",
+          details: "আগামী ৩ জানুয়ারি ২০২৭ থেকে নতুন শিক্ষাবর্ষের নিয়মিত পাঠদান শুরু হবে। নির্ধারিত পোশাক ও পাঠ্যবইসহ উপস্থিত থাকার জন্য অনুরোধ করা হলো।"
+        }
+      ];
+
+      const tbody = document.getElementById("noticesTableBody");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const searchStatus = document.getElementById("searchStatus");
+      const toggleAdvanced = document.getElementById("toggleAdvanced");
+      const advancedPanel = document.getElementById("advancedPanel");
+      const categoryFilter = document.getElementById("categoryFilter");
+      const fileFilter = document.getElementById("fileFilter");
+      const dateFrom = document.getElementById("dateFrom");
+      const pageSizeSelect = document.getElementById("pageSize");
+      const summaryEl = document.getElementById("tableSummary");
+      const paginationEl = document.getElementById("paginationBtns");
+
+      const modal = document.getElementById("noticeModal");
+      const modalTitle = document.getElementById("noticeModalTitle");
+      const modalDate = document.getElementById("noticeModalDate");
+      const modalBody = document.getElementById("noticeModalBody");
+      const modalFiles = document.getElementById("noticeModalFiles");
+      const closeModalBtn = document.getElementById("closeNoticeModal");
+
+      let currentPage = 1;
+
+      function getFiltered() {
+        const q = (searchInput?.value || "").trim().toLowerCase();
+        const cat = categoryFilter?.value || "all";
+        const fileMode = fileFilter?.value || "all";
+        const from = dateFrom?.value || "";
+
+        if (clearSearchBtn) clearSearchBtn.hidden = !q;
+
+        return NOTICES.filter((n) => {
+          const matchQ = !q || n.title.toLowerCase().includes(q) || n.displayDate.includes(q);
+          const matchCat = cat === "all" || n.category === cat;
+          const matchFile =
+            fileMode === "all" ||
+            (fileMode === "has-pdf" && n.files.length > 0) ||
+            (fileMode === "has-image" && Boolean(n.image));
+          const matchDate = !from || n.isoDate >= from;
+          return matchQ && matchCat && matchFile && matchDate;
+        });
+      }
+
+      function render() {
+        const rows = getFiltered();
+        const rawSize = pageSizeSelect?.value || "10";
+        const size = rawSize === "all" ? Math.max(rows.length, 1) : Number(rawSize);
+        const totalPages = Math.max(1, Math.ceil(rows.length / size));
+        if (currentPage > totalPages) currentPage = 1;
+
+        const start = (currentPage - 1) * size;
+        const pageRows = rows.slice(start, start + size);
+
+        if (!pageRows.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:18px;color:#64748b;">কোনো নোটিশ পাওয়া যায়নি।</td></tr>`;
+        } else {
+          tbody.innerHTML = pageRows.map((n, i) => `
+            <tr>
+              <td data-label="নং" style="text-align:center;font-weight:600;">${start + i + 1}</td>
+              <td data-label="শিরোনাম">${n.title}</td>
+              <td data-label="ফাইল সমূহ">
+                <div class="pdf-links">
+                  ${n.files.map((f) => `
+                    <a class="pdf-badge" href="${f.url}" target="_blank" rel="noopener" title="${f.name}">
+                      <i class="fa-solid fa-file-pdf"></i>
+                      <span>PDF</span>
+                    </a>
+                  `).join("")}
+                </div>
+              </td>
+              <td data-label="ইমেজ" style="text-align:center;">
+                ${n.image ? `<img class="notice-thumb" src="${n.image}" alt="${n.title}" />` : "—"}
+              </td>
+              <td data-label="প্রকাশের তারিখ" style="text-align:center;white-space:nowrap;">${n.displayDate}</td>
+              <td data-label="কার্যকলাপ" style="text-align:center;">
+                <button type="button" class="view-link" data-id="${n.id}">দেখুন</button>
+              </td>
+            </tr>
+          `).join("");
+        }
+
+        summaryEl.textContent = rows.length
+          ? `মোট ${rows.length}টি নোটিশের মধ্যে ${start + 1}–${Math.min(start + pageRows.length, rows.length)} দেখানো হচ্ছে`
+          : "মোট ০টি নোটিশ";
+
+        if (searchStatus) {
+          const q = (searchInput?.value || "").trim();
+          searchStatus.hidden = !q;
+          searchStatus.textContent = q ? `"${q}" এর জন্য ${rows.length}টি নোটিশ পাওয়া গেছে।` : "";
+        }
+
+        paginationEl.innerHTML = "";
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "page-btn";
+        prevBtn.textContent = "পূর্ববর্তী";
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.addEventListener("click", () => { currentPage--; render(); });
+        paginationEl.appendChild(prevBtn);
+
+        for (let p = 1; p <= totalPages; p++) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "page-btn" + (p === currentPage ? " active" : "");
+          btn.textContent = String(p);
+          btn.addEventListener("click", () => { currentPage = p; render(); });
+          paginationEl.appendChild(btn);
+        }
+
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "page-btn";
+        nextBtn.textContent = "পরবর্তী";
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.addEventListener("click", () => { currentPage++; render(); });
+        paginationEl.appendChild(nextBtn);
+      }
+
+      tbody.addEventListener("click", (e) => {
+        const btn = e.target.closest(".view-link");
+        if (!btn) return;
+        const notice = NOTICES.find((item) => item.id === Number(btn.dataset.id));
+        if (!notice) return;
+        modalTitle.textContent = notice.title;
+        modalDate.textContent = `প্রকাশের তারিখ: ${notice.displayDate}`;
+        modalBody.textContent = notice.details;
+        modalFiles.innerHTML = notice.files.map((f) => `
+          <a href="${f.url}" target="_blank" rel="noopener" class="btn" style="padding:6px 12px;font-size:13px;">
+            <i class="fa-solid fa-file-pdf"></i> ${f.name}
+          </a>
+        `).join("");
+        modal.classList.add("open");
+      });
+
+      function closeModal() {
+        modal.classList.remove("open");
+      }
+      closeModalBtn?.addEventListener("click", closeModal);
+      modal?.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("click", (e) => {
+        if (navbar && !navbar.contains(e.target)) {
+          setMenuState(false);
+          dropdown?.classList.remove("active");
+          othersMenu?.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setMenuState(false);
+          dropdown?.classList.remove("active");
+          othersMenu?.setAttribute("aria-expanded", "false");
+          if (modal.classList.contains("open")) closeModal();
+        }
+      });
+
+      [searchInput, categoryFilter, fileFilter, dateFrom, pageSizeSelect].forEach((el) => {
+        el?.addEventListener("input", () => { currentPage = 1; render(); });
+        el?.addEventListener("change", () => { currentPage = 1; render(); });
+      });
+
+      clearSearchBtn?.addEventListener("click", () => {
+        searchInput.value = "";
+        currentPage = 1;
+        render();
+        searchInput.focus();
+      });
+
+      toggleAdvanced?.addEventListener("change", () => {
+        advancedPanel.hidden = !toggleAdvanced.checked;
+      });
+
+      document.getElementById("printNoticesBtn")?.addEventListener("click", () => {
+        window.print();
+      });
+
+      const track = document.getElementById("noticeTrack");
+      if (track && !track.dataset.cloned) {
+        track.dataset.cloned = "true";
+        track.innerHTML += track.innerHTML;
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
