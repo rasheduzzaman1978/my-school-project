@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -37,7 +38,6 @@ button{
 }
 .btn{background:#2563eb;color:#fff}
 .btn-secondary{background:#0ea5e9;color:#fff}
-/* ===== NAVBAR ===== */
 .nav_bar{
  display:flex;
  align-items:center;
@@ -738,7 +738,8 @@ th{
 <div class="print-footer">মুদ্রণের সময়: <span id="printTime"></span></div>
 <script>
 "use strict";
-const RESULT_2026_PUBLISHED = true;
+// false থাকলে ২০২৬ সালের সার্চ বন্ধ থাকবে, true করলে চালু হবে
+const RESULT_2026_PUBLISHED = false;
 const $=id=>document.getElementById(id);
 const SCHOOL_NAME="গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়";
 const SCHOOL_ADDR="গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।";
@@ -820,6 +821,19 @@ function setStatus(type,msg,info=""){
 function updatePrintTime(){
  const d=new Date();
  $("printTime").textContent=d.toLocaleString("bn-BD");
+}
+function is2026Blocked(yearVal){
+ return yearKey(yearVal)==="2026" && !RESULT_2026_PUBLISHED;
+}
+function show2026Blocked(){
+ clearRenderedResult();
+ $("year2026Notice").classList.remove("hide");
+ setStatus(
+  "warn",
+  "২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।",
+  "ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।"
+ );
+ try{$("year2026Notice").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
 }
 const navbar=$("navbar");
 const menuToggle=$("menuToggle");
@@ -907,6 +921,7 @@ async function loadData(){
     "ডেটা লোড হয়েছে",
     "রেকর্ড: "+toBnDigits(records.length)
    );
+   updateYear2026Notice();
    return;
   }catch(err){
    console.warn("ডেটা লোড ব্যর্থ:",url,err);
@@ -924,6 +939,7 @@ function updateYear2026Notice(){
  const notice = $("year2026Notice");
  if(is2026 && !RESULT_2026_PUBLISHED){
   notice.classList.remove("hide");
+  clearRenderedResult();
   setStatus(
    "warn",
    "২০২৬ সালের ফলাফল প্রকাশিত হয়নি",
@@ -931,6 +947,9 @@ function updateYear2026Notice(){
   );
  }else{
   notice.classList.add("hide");
+  if(records.length){
+   setStatus("ok","ডেটা লোড হয়েছে","রেকর্ড: "+toBnDigits(records.length));
+  }
  }
 }
 $("year").addEventListener("change",()=>{
@@ -989,13 +1008,10 @@ function onSearch(){
   $("year").focus();
   return;
  }
- if(yearKey(year)==="2026" && !RESULT_2026_PUBLISHED){
-  $("year2026Notice").classList.remove("hide");
-  setStatus(
-   "warn",
-   "২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।",
-   "ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।"
-  );
+ // ২০২৬ ব্লক: ফলাফল না দেখিয়ে নোটিশ দেখাবে
+ if(is2026Blocked(year)){
+  show2026Blocked();
+  alert("২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!\n২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।");
   return;
  }
  if(!exams.length){
@@ -1043,6 +1059,10 @@ $("roll").addEventListener("keydown",e=>{
 });
 function renderSheet(rec,selection){
  const {klass,section,exams,year,group}=selection;
+ if(is2026Blocked(year)){
+  show2026Blocked();
+  return;
+ }
  $("schoolName").textContent=SCHOOL_NAME;
  $("schoolAddr").textContent=SCHOOL_ADDR;
  $("schoolContact").textContent=SCHOOL_CONTACT;
@@ -1056,17 +1076,12 @@ function renderSheet(rec,selection){
  $("m_mother").textContent=rec["মাতার নাম"]||"—";
  $("m_gender").textContent=rec["লিঙ্গ"]||"—";
  $("m_att").textContent=rec["উপস্থিত/অনুপস্থিত"]||"—";
- /* কলাম নাম থেকে পরীক্ষার কোড (s1 / s2 / sf) চেনা - সংশোধিত */
  function detectCode(key){
   const k=normalize(key);
   const e=bnToEn(k);
-  // চূড়ান্ত: প্রান্তিকের "ান্ত" দিয়ে মিলানো যাবে না, তাই "চূড়" দিয়ে চেনা
   if(/চূড়|চুড়|চূড়|সমাপনী|ফাইনাল|final/i.test(k))return "sf";
-  // ১ম প্রান্তিক
   if(/১ম|প্রথম|1st|first/i.test(k))return "s1";
-  // ২য় প্রান্তিক
   if(/২য়|২য়|দ্বিতীয়|দ্বিতীয়|2nd|second/i.test(k))return "s2";
-  // ফলব্যাক: য়-এর রূপভেদ থাকলেও সংখ্যা + প্রান্তিক দিয়ে চেনা যাবে
   if(/প্রান্তিক/.test(k)){
    if(/[১1]/.test(e))return "s1";
    if(/[২2]/.test(e))return "s2";
@@ -1250,6 +1265,10 @@ $("clearBtn").addEventListener("click",()=>{
 });
 $("downloadBtn").addEventListener("click",async()=>{
  const sheet=$("sheet");
+ if(is2026Blocked($("year").value)){
+  show2026Blocked();
+  return;
+ }
  if(sheet.classList.contains("hide")){
   alert("ডাউনলোডের আগে ফলাফল সার্চ করুন।");
   return;
@@ -1352,6 +1371,7 @@ $("loadJsonBtn").addEventListener("click",()=>{
     "JSON আপলোড হয়েছে",
     "রেকর্ড: "+toBnDigits(records.length)
    );
+   updateYear2026Notice();
   }catch(e){
    setStatus(
     "err",
