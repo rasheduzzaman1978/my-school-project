@@ -3,197 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>rashed-info</title>
+  <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon" />
+  <title>মোঃ রাশেদুজ্জামান — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="style.css?v=5" />
 
   <style>
+    :root{
+      --border:#94a3b8;
+      --primary:#00695c;
+      --muted:#475569;
+    }
+
     *{margin:0;padding:0;box-sizing:border-box}
 
     body{
-      font-family:"Noto Sans Bengali","SutonnyMJ","Kalpurush",Arial,sans-serif;
+      font-family:'Noto Sans Bengali',sans-serif;
       background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
-      min-height:100vh; line-height:1.6; color:#113D43;
+      min-height:100vh;
+      line-height:1.55;
+      color:#113D43;
+      word-break:keep-all;
+      hyphens:none;
     }
 
-    /* ===== NAVBAR (FIXED) ===== */
-    .nav_bar{
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-      padding:8px 20px; position:sticky; top:0; z-index:1000;
-      box-shadow:0 4px 15px rgba(0,0,0,.1);
-      transition:background .3s ease;
+    button{
+      border:0;
+      border-radius:9px;
+      padding:10px 14px;
+      font-family:inherit;
+      font-weight:700;
+      cursor:pointer;
     }
-    .nav_bar.scrolled{background:rgba(221,246,210,.96);}
+
+    /* ===== NAVBAR ===== */
+    .nav_bar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
+      padding:8px 20px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      box-shadow:0 4px 15px rgba(0,0,0,.1);
+      backdrop-filter:blur(10px);
+    }
+    .nav_bar.scrolled{background:rgba(221,246,210,.96)}
 
     .nav-links{
-      display:flex; align-items:center; gap:6px; flex-wrap:wrap;
-      justify-content:center; flex:1;
+      display:flex;
+      align-items:center;
+      gap:6px;
+      flex-wrap:wrap;
+      justify-content:flex-start;
+      flex:1 1 auto;
+      min-width:0;
     }
+
     .nav_bar a{
-      color:#113D43; font-size:18px; font-weight:500;
-      padding:10px 14px; text-decoration:none; white-space:nowrap;
-      border-radius:8px; transition:background .2s ease, color .2s ease;
-    }
-    .nav_bar a:hover{
-      background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff;
-    }
-
-    /* Dropdown */
-    .dropdown{position:relative; display:inline-flex; align-items:center;}
-    .dropdown > a{cursor:pointer;}
-    .dropdown-content{
-      display:none; position:absolute; top:100%; left:0;
-      background:linear-gradient(135deg,#E8F5E9 0%,#C8E6C9 100%);
-      min-width:220px; box-shadow:0 8px 18px rgba(0,0,0,.18);
-      border-radius:8px; z-index:1001; overflow:hidden; padding-top:4px;
-    }
-    .dropdown-content a{
-      display:block; padding:11px 16px; font-size:16px; color:#113D43; border-radius:0;
-    }
-    .dropdown-content a:hover{
-      background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff;
+      color:#113D43;
+      font-size:15px;
+      font-weight:600;
+      padding:9px 12px;
+      text-decoration:none;
+      transition:all .25s ease;
+      white-space:nowrap;
+      border-radius:8px;
+      position:relative;
+      overflow:hidden;
     }
 
-    @media (min-width:769px){
-      .dropdown:hover .dropdown-content,
-      .dropdown.open .dropdown-content{display:block;}
+    .nav_bar a:hover,
+    .nav_bar a.active{
+      background:linear-gradient(135deg,#4CAF50,#45a049);
+      color:#fff;
+      box-shadow:0 4px 12px rgba(76,175,80,.25);
     }
 
     /* Search Box */
     .search-box{
-      display:flex; align-items:center; background:#fff; border-radius:25px;
-      overflow:hidden; box-shadow:0 3px 10px rgba(0,0,0,.1); flex-shrink:0;
+      display:flex;
+      align-items:center;
+      background:#fff;
+      border:1px solid #cbd5e1;
+      border-radius:999px;
+      overflow:hidden;
+      flex:0 0 230px;
+      max-width:260px;
+      box-shadow:0 2px 6px rgba(0,0,0,.06);
     }
+
     .search-box input{
-      padding:8px 14px; border:none; font-size:15px; outline:none;
-      background:transparent; width:180px; font-family:inherit;
-    }
-    .search-box button{
-      padding:8px 13px; border:none;
-      background:linear-gradient(135deg,#FEA405,#FF9800);
-      color:#fff; cursor:pointer; font-size:15px;
+      flex:1 1 auto;
+      min-width:0;
+      width:100%;
+      border:0;
+      outline:none;
+      padding:8px 12px;
+      font-size:13px;
+      background:transparent;
+      font-family:inherit;
     }
 
-    /* Hamburger */
+    #clearSearchBtn{
+      background:transparent;
+      color:#64748b;
+      padding:6px 8px;
+      font-size:15px;
+      line-height:1;
+      border-radius:0;
+    }
+
+    #clearSearchBtn:hover{
+      color:#0f172a;
+      background:#f1f5f9;
+    }
+
+    .search-box button[type="button"]:last-child{
+      background:#ff9800;
+      color:#fff;
+      font-size:13px;
+      padding:8px 13px;
+      border-radius:0;
+      flex-shrink:0;
+    }
+
     .menu-toggle{
-      display:none; font-size:24px; color:#113D43; cursor:pointer;
-      padding:6px 10px; border-radius:8px; background:rgba(255,255,255,.5); border:none;
+      display:none;
+      background:#113D43;
+      color:#fff;
+      font-size:18px;
+      line-height:1;
+      padding:8px 12px;
+      border-radius:8px;
+      flex-shrink:0;
     }
 
-    @media (max-width:1100px){
-      .search-box input{width:130px;}
-      .nav_bar a{font-size:16px; padding:9px 11px;}
+    /* Dropdown Menu */
+    .dropdown{position:relative}
+
+    .dropdown-content{
+      display:none;
+      position:absolute;
+      top:calc(100% + 6px);
+      left:0;
+      min-width:225px;
+      background:#ffffff;
+      box-shadow:0 8px 20px rgba(0,0,0,.14);
+      border-radius:10px;
+      padding:6px;
+      z-index:2000;
     }
 
-    @media (max-width:768px){
-      .nav_bar{flex-wrap:wrap; padding:10px 16px;}
-      .menu-toggle{display:inline-flex; align-items:center; justify-content:center; margin-left:auto;}
-
-      .nav-links{
-        display:none; flex-direction:column; width:100%; flex:none;
-        gap:4px; padding:10px 0 6px;
-      }
-      .nav_bar.active .nav-links{display:flex;}
-
-      .nav_bar a{width:100%; text-align:center; padding:10px; background:rgba(255,255,255,.45);}
-
-      .dropdown{width:100%; flex-direction:column;}
-      .dropdown > a{width:100%; text-align:center;}
-      .dropdown-content{
-        position:static; display:none; width:100%; box-shadow:none;
-        background:rgba(255,255,255,.55); margin-top:4px; border-radius:8px;
-      }
-      .dropdown.active .dropdown-content,
-      .dropdown.open .dropdown-content{display:block;}
-
-      .search-box{display:none; width:100%; margin:8px 0 6px;}
-      .nav_bar.active .search-box{display:flex;}
-      .search-box input{flex:1; width:auto;}
+    .dropdown-content a{
+      display:block;
+      padding:10px 12px;
+      font-size:14px;
     }
 
+    .dropdown:hover .dropdown-content,
+    .dropdown.open .dropdown-content,
+    .dropdown.active .dropdown-content,
+    .dropdown:focus-within .dropdown-content{
+      display:block;
+    }
+
+    #othersMenu{cursor:pointer}
+
+    /* ===== CONTENT ===== */
     .container{
-      max-width:1000px; margin:20px auto; padding:20px; width:100%; overflow-x:hidden;
+      width:min(1040px,94%);
+      margin:24px auto;
+      padding:0;
+      overflow-x:hidden;
     }
 
     /* Header: স্ক্রিনে লুকানো, প্রিন্ট/PDF-এ দৃশ্যমান */
-    .header{display:none; align-items:center; justify-content:center; gap:15px; margin-bottom:20px;}
-    .header img{width:70px; height:70px; border-radius:50%;}
-    .header .title{text-align:center;}
-    .header h1{margin:0; font-size:22px; color:#2563eb;}
-    .header p{margin:0; font-size:14px; color:#555;}
+    .header{display:none;align-items:center;justify-content:center;gap:15px;margin-bottom:20px}
+    .header img{width:70px;height:70px;border-radius:50%;object-fit:contain}
+    .header .title{text-align:center}
+    .header h1{margin:0;font-size:22px;color:var(--primary)}
+    .header p{margin:0;font-size:14px;color:#475569}
 
-    .profile, .routine{
-      background:#fff; padding:20px; border-radius:10px;
-      box-shadow:0 4px 10px rgba(0,0,0,0.1); margin-bottom:20px; width:100%; overflow:hidden;
+    .profile,.routine{
+      background:#fff;
+      padding:22px;
+      border-radius:14px;
+      box-shadow:0 7px 22px #0002;
+      margin-bottom:20px;
+      width:100%;
+      overflow:hidden;
     }
-    .profile{display:flex; flex-wrap:wrap; gap:20px;}
-    .profile img{width:180px; height:180px; border-radius:10px; border:2px solid #ddd; object-fit:cover;}
-    .profile .info{flex:1; min-width:300px;}
-    .profile .info .item{margin:4px 0;}
-    .key{font-weight:bold; display:inline-block; width:200px;}
-    .actions{margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;}
-    .btn{padding:8px 12px; border-radius:6px; cursor:pointer; text-decoration:none; font-size:14px; border:none; color:#fff; display:inline-flex; align-items:center; gap:5px;}
-    .btn.print{background:#2563eb;}
-    .btn.download{background:#16a34a;}
-    .btn.call{background:#0ea5e9;}
-    .btn.email{background:#6b7280;}
-    .btn.whatsapp{background:#25D366;}
+    .profile{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+    .profile img{width:180px;height:180px;border-radius:12px;border:2px solid #cbd5e1;object-fit:cover;flex-shrink:0}
+    .profile .info{flex:1;min-width:280px}
+    .profile .info .item{margin:5px 0;font-size:15px}
+    .key{font-weight:700;display:inline-block;width:205px}
+    .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{padding:8px 13px;border-radius:8px;cursor:pointer;text-decoration:none;font-size:14px;font-weight:700;border:none;color:#fff;display:inline-flex;align-items:center;gap:6px}
+    .btn.print{background:#2563eb}
+    .btn.download{background:#16a34a}
+    .btn.call{background:#0ea5e9}
+    .btn.email{background:#6b7280}
+    .btn.whatsapp{background:#25D366}
 
-    .routine h2{text-align:center; color:#2563eb; margin-bottom:15px;}
-    .routine{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+    .routine h2{text-align:center;color:var(--primary);margin-bottom:15px;font-size:20px;font-weight:800}
+    .routine{overflow-x:auto;-webkit-overflow-scrolling:touch}
 
-    table{width:100%; border-collapse:collapse; font-size:14px; min-width:700px;}
-    th, td{border:1px solid #ddd; padding:8px; text-align:center;}
-    th{background:#2563eb; color:#fff;}
-    tr:nth-child(even){background:#f9fafc;}
+    table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
+    th,td{border:1px solid var(--border);padding:8px;text-align:center}
+    th{background:var(--primary);color:#fff}
+    tr:nth-child(even){background:#f8fafc}
 
-    @media (max-width:768px){
-      .container{padding:15px;}
-      .profile{flex-direction:column; align-items:center;}
-      .profile img{width:150px; height:150px;}
-      .key{width:180px;}
-      .actions{justify-content:center;}
-      table{font-size:13px;}
-      th, td{padding:6px;}
+    /* ===== RESPONSIVE ===== */
+    @media(max-width:1080px){
+      .nav_bar{flex-wrap:wrap;padding:8px 14px}
+      .nav-links{order:1;width:100%;justify-content:center}
+      .search-box{order:2;flex:1 1 100%;max-width:420px;margin:4px auto 0}
     }
 
-    @media (max-width:480px){
-      .profile .info .item{font-size:14px;}
-      .key{width:160px; font-size:14px;}
-      .btn{font-size:12px; padding:6px 10px;}
-      table{font-size:12px; min-width:600px;}
-      th, td{padding:4px;}
+    @media(max-width:768px){
+      .nav_bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+
+      .menu-toggle{
+        display:inline-flex !important;
+        align-items:center;
+        justify-content:center;
+        order:1;
+      }
+
+      .search-box{
+        order:2;
+        flex:1 1 auto;
+        max-width:none;
+        margin:0;
+      }
+
+      .search-box input{padding:7px 10px;font-size:13px}
+
+      .nav-links{
+        display:none;
+        order:3;
+        flex-direction:column;
+        align-items:stretch;
+        gap:4px;
+        width:100%;
+        background:#f1f8e9;
+        border:1px solid #c8e6c9;
+        border-radius:10px;
+        padding:8px;
+        margin-top:4px;
+      }
+
+      .nav-links.open{display:flex}
+
+      .nav_bar a{font-size:14px;padding:10px 12px;white-space:normal}
+
+      .dropdown-content{
+        position:static;
+        box-shadow:none;
+        background:#e8f5e9;
+        border-radius:8px;
+        margin-top:4px;
+        padding:4px 8px;
+      }
+
+      .profile{flex-direction:column;align-items:center}
+      .profile img{width:150px;height:150px}
+      .key{width:175px}
+      .actions{justify-content:center}
+    }
+
+    @media(max-width:480px){
+      .container{width:96%;margin:14px auto}
+      .profile,.routine{padding:14px}
+      .profile .info .item,.key{font-size:13.5px}
+      .key{width:150px}
+      .btn{font-size:12px;padding:7px 10px}
+      table{font-size:12px;min-width:580px}
+      th,td{padding:5px}
     }
 
     @media print{
-      @page{size:A4; margin:0.3in;}
-      body{background:#fff;}
-      .btn, .nav_bar, .back-home{display:none !important;}
-      .profile, .routine{page-break-inside:avoid;}
-      .header{display:flex !important;}
-      .routine{overflow-x:visible;}
-      table{min-width:100%; font-size:12px;}
+      @page{size:A4;margin:0.3in}
+      body{background:#fff !important}
+      .btn,.nav_bar,.menu-toggle,.search-box,.back-home{display:none !important}
+      .profile,.routine{page-break-inside:avoid;box-shadow:none}
+      .header{display:flex !important}
+      .routine{overflow-x:visible}
+      table{min-width:100%;font-size:12px}
     }
 
-    .pdf-mode .header{display:flex !important;}
-    .pdf-mode .btn, .pdf-mode .nav_bar, .pdf-mode .back-home{display:none !important;}
-    .pdf-mode body{font-size:0.95rem;}
-    .pdf-mode .container{padding:12px;}
-    .pdf-mode .profile, .pdf-mode .routine{box-shadow:none; padding:14px; margin-bottom:12px;}
-    .pdf-mode .profile img{width:140px; height:140px;}
-    .pdf-mode .header img{width:60px; height:60px;}
-    .pdf-mode table{font-size:13px;}
-    .pdf-mode th, .pdf-mode td{padding:6px;}
+    .pdf-mode .header{display:flex !important}
+    .pdf-mode .btn,.pdf-mode .nav_bar,.pdf-mode .menu-toggle,.pdf-mode .search-box,.pdf-mode .back-home{display:none !important}
+    .pdf-mode .container{padding:10px;width:100%}
+    .pdf-mode .profile,.pdf-mode .routine{box-shadow:none;padding:14px;margin-bottom:12px}
+    .pdf-mode .profile img{width:140px;height:140px}
+    .pdf-mode .header img{width:60px;height:60px}
+    .pdf-mode table{font-size:13px;min-width:100%}
+    .pdf-mode th,.pdf-mode td{padding:6px}
 
     .back-home{
-      position:fixed; right:18px; bottom:18px;
-      display:inline-flex; align-items:center; gap:8px;
-      padding:10px 14px; border-radius:999px; text-decoration:none;
-      background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; font-weight:700;
-      box-shadow:0 6px 18px rgba(76,175,80,.28); z-index:3500;
+      position:fixed;right:16px;bottom:16px;
+      display:inline-flex;align-items:center;gap:8px;
+      padding:9px 13px;border-radius:22px;text-decoration:none;
+      background:#4caf50;color:#fff;font-weight:700;
+      box-shadow:0 6px 18px rgba(76,175,80,.28);z-index:1200;
     }
   </style>
 </head>
@@ -202,14 +322,15 @@
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="../index.html#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="../index.html#teachers">শিক্ষক</a>
-      <a href="../index.html#students">শিক্ষার্থী</a>
-      <a href="../index.html#results">ফলাফল</a>
-      <a href="../index.html#notices">নোটিশ বোর্ড</a>
-      <a href="../index.html#gallery">গ্যালারি</a>
-      <a href="../index.html#admission">ভর্তি</a>
-      <a href="../index.html#advice">পরামর্শ</a>
+      <a href="../index.html">হোম</a>
+      <a href="../school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="../teachers.html">শিক্ষক</a>
+      <a href="../students.html">শিক্ষার্থী</a>
+      <a href="../results.html">ফলাফল</a>
+      <a href="../notices.html">নোটিশ বোর্ড</a>
+      <a href="../galleries.html">গ্যালারি</a>
+      <a href="../admission.html">ভর্তি</a>
+      <a href="../advice.html">পরামর্শ</a>
 
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
@@ -217,17 +338,16 @@
           <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
           <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
           <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-          <a href="../index.html#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="../index.html#sub5" role="menuitem">সাব-মেনু ৫</a>
         </div>
       </div>
 
-      <a href="../index.html#contact">যোগাযোগ</a>
+      <a href="../contact.html">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ">
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass"></i></button>
     </div>
 
     <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
@@ -238,7 +358,7 @@
       <img src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো">
       <div class="title">
         <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
-        <p>ঠিকানা: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+        <p>ঠিকানা: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
       </div>
     </div>
 
@@ -294,110 +414,129 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script>
-    const navbar = document.getElementById('navbar');
-    const menuToggle = document.getElementById('menuToggle');
-    const dropdown = document.getElementById('dropdown');
-    const othersMenu = document.getElementById('othersMenu');
-    const searchInput = document.getElementById('searchInput');
-    const searchBtn = document.getElementById('searchBtn');
+    "use strict";
 
-    function setMenuState(open){
-      navbar.classList.toggle('active', open);
-      menuToggle.textContent = open ? '✖' : '☰';
-      menuToggle.setAttribute('aria-expanded', String(open));
-      if (!open) setDropdownState(false);
-    }
+    const $ = id => document.getElementById(id);
 
-    function setDropdownState(open){
-      dropdown.classList.toggle('active', open);
-      dropdown.classList.toggle('open', open);
-      othersMenu.setAttribute('aria-expanded', String(open));
-    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const navbar = $("navbar");
+      const menuToggle = $("menuToggle");
+      const navLinks = $("navLinks");
+      const dropdown = $("dropdown");
+      const othersMenu = $("othersMenu");
+      const searchInput = $("searchInput");
+      const clearSearchBtn = $("clearSearchBtn");
+      const searchBtn = $("searchBtn");
 
-    menuToggle.addEventListener('click', (e)=>{
-      e.stopPropagation();
-      setMenuState(!navbar.classList.contains('active'));
-    });
-
-    othersMenu.addEventListener('click', (e)=>{
-      e.preventDefault();
-      e.stopPropagation();
-      setDropdownState(!dropdown.classList.contains('active'));
-    });
-
-    othersMenu.addEventListener('keydown', (e)=>{
-      if (e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        setDropdownState(!dropdown.classList.contains('active'));
+      function closeNavMenu() {
+        navLinks?.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
+        if (menuToggle) menuToggle.textContent = "☰";
+        dropdown?.classList.remove("open", "active");
+        othersMenu?.setAttribute("aria-expanded", "false");
       }
-    });
 
-    navbar.querySelectorAll('a').forEach(link=>{
-      if (link.id === 'othersMenu') return;
-      link.addEventListener('click', ()=>{
-        if (window.innerWidth <= 768) setMenuState(false);
+      menuToggle?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = navLinks.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
       });
-    });
 
-    document.addEventListener('click', (e)=>{
-      if (!navbar.contains(e.target)){
-        setDropdownState(false);
-        if (window.innerWidth <= 768) setMenuState(false);
+      othersMenu?.addEventListener("click", (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !dropdown.classList.contains("open");
+          dropdown.classList.toggle("open", willOpen);
+          dropdown.classList.toggle("active", willOpen);
+          othersMenu.setAttribute("aria-expanded", String(willOpen));
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!navbar?.contains(e.target)) closeNavMenu();
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) closeNavMenu();
+        navbar?.classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      window.addEventListener("scroll", () => {
+        navbar?.classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      function syncClearSearchBtn() {
+        if (!searchInput || !clearSearchBtn) return;
+        clearSearchBtn.hidden = searchInput.value.trim().length === 0;
       }
-    });
 
-    window.addEventListener('resize', ()=>{
-      if (window.innerWidth > 768){
-        navbar.classList.remove('active');
-        menuToggle.textContent = '☰';
-        menuToggle.setAttribute('aria-expanded', 'false');
+      function runNavSearch() {
+        const q = (searchInput?.value ?? "").trim();
+        if (!q) {
+          searchInput?.focus();
+          return;
+        }
+        window.location.href = `../admission.html?q=${encodeURIComponent(q)}`;
       }
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
-    });
 
-    window.addEventListener('scroll', ()=>{
-      navbar.classList.toggle('scrolled', window.scrollY > 50);
+      searchInput?.addEventListener("input", syncClearSearchBtn);
+      searchInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runNavSearch();
+        }
+      });
+      clearSearchBtn?.addEventListener("click", () => {
+        searchInput.value = "";
+        syncClearSearchBtn();
+        searchInput.focus();
+      });
+      searchBtn?.addEventListener("click", runNavSearch);
     });
-
-    function handleSearch(){
-      const q = searchInput.value.trim();
-      alert(q ? `অনুসন্ধান: "${q}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।` : 'অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।');
-    }
-    searchBtn.addEventListener('click', handleSearch);
-    searchInput.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') handleSearch(); });
 
     function downloadPDF() {
-      const element = document.getElementById("page-content");
-      document.body.classList.add('pdf-mode');
+      const element = $("page-content");
+      if (!element || !window.html2pdf) {
+        alert("PDF ডাউনলোডের লাইব্রেরি পাওয়া যায়নি।");
+        return;
+      }
+
+      document.body.classList.add("pdf-mode");
 
       const A4_HEIGHT_PX = 1122;
       const SAFE_PADDING = 40;
       const rect = element.getBoundingClientRect();
       const available = A4_HEIGHT_PX - SAFE_PADDING;
-      let scale = Math.min(1, available / rect.height);
-      scale = Math.max(scale, 0.72);
+      const scale = Math.max(0.72, Math.min(1, available / rect.height));
 
       if (scale < 1) {
         element.style.transform = `scale(${scale})`;
-        element.style.transformOrigin = 'top left';
+        element.style.transformOrigin = "top left";
       }
+
+      const cleanup = () => {
+        element.style.transform = "";
+        element.style.transformOrigin = "";
+        document.body.classList.remove("pdf-mode");
+      };
 
       setTimeout(() => {
-        html2pdf().set({
-          margin: 0.3,
-          filename: 'school-profile.pdf',
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true },
-          jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' },
-          pagebreak: { mode: ['avoid-all'] }
-        }).from(element).save().then(cleanup).catch(cleanup);
+        html2pdf()
+          .set({
+            margin: 0.3,
+            filename: "school-profile.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
+            pagebreak: { mode: ["avoid-all"] }
+          })
+          .from(element)
+          .save()
+          .then(cleanup)
+          .catch(cleanup);
       }, 50);
-
-      function cleanup() {
-        element.style.transform = '';
-        element.style.transformOrigin = '';
-        document.body.classList.remove('pdf-mode');
-      }
     }
   </script>
 </body>

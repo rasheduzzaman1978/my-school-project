@@ -3,376 +3,564 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon">
-<title>cachment-map</title>
+<link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon">
+<title>ক্যাচমেন্ট এলাকার ম্যাপ — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
-<!-- Fonts -->
+<!-- Fonts & Icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css?v=5">
 
 <style>
+  :root{
+    --border:#94a3b8;
+    --primary:#00695c;
+    --muted:#475569;
+  }
+
   *{margin:0;padding:0;box-sizing:border-box}
+
   body{
-    font-family:"Noto Sans Bengali","SutonnyMJ","Kalpurush",Arial,sans-serif;
+    font-family:'Noto Sans Bengali',sans-serif;
     background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
-    min-height:100vh; line-height:1.6; color:#113D43;
-    /* বাংলা লেখার অক্ষর/শব্দ না ভাঙার জন্য */
-    word-break: keep-all; hyphens: none;
+    min-height:100vh;
+    line-height:1.55;
+    color:#113D43;
+    word-break:keep-all;
+    hyphens:none;
+  }
+
+  button{
+    border:0;
+    border-radius:9px;
+    padding:10px 14px;
+    font-family:inherit;
+    font-weight:700;
+    cursor:pointer;
   }
 
   /* ===== NAVBAR ===== */
   .nav_bar{
-    display:flex; align-items:center; justify-content:center;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
     background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-    padding:0 20px; position:sticky; top:0; z-index:1000;
-    box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
-    transition:all .3s ease; animation:fadeInUp .6s ease-out;
+    padding:8px 20px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 15px rgba(0,0,0,.1);
+    backdrop-filter:blur(10px);
   }
-  .nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
-  .nav-links{display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative; justify-content:center}
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+    flex:1 1 auto;
+    min-width:0;
+  }
+
   .nav_bar a{
-    color:#113D43; font-size:20px; font-weight:500; padding:12px 16px; text-decoration:none;
-    transition:all .3s cubic-bezier(.4,0,.2,1); white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
+    color:#113D43;
+    font-size:15px;
+    font-weight:600;
+    padding:9px 12px;
+    text-decoration:none;
+    transition:all .25s ease;
+    white-space:nowrap;
+    border-radius:8px;
+    position:relative;
+    overflow:hidden;
   }
-  .nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
-  .nav_bar a:hover::before{left:100%}
-  .nav_bar a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none; box-shadow:0 4px 12px rgba(76,175,80,.25)}
-  .nav_bar a:active{transform:translateY(0)}
-  /* Dropdown */
-  .dropdown{position:relative; display:inline-block}
-  .dropdown > a{cursor:pointer}
-  .dropdown-content{
-    display:none; position:absolute; background:linear-gradient(135deg,#E8F5E9 0%,#C8E6C9 100%);
-    min-width:200px; box-shadow:0 8px 16px rgba(0,0,0,.2); border-radius:8px; z-index:1001; overflow:hidden; transform:translateY(10px);
-    opacity:0; transition:all .3s ease;
-  }
-  .dropdown-content a{display:block; padding:12px 16px; font-size:16px; color:#113D43; text-decoration:none; transition:all .3s ease}
-  .dropdown-content a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none}
-  /* Desktop hover */
-  @media (min-width:769px){
-    .dropdown:hover .dropdown-content{display:block; transform:translateY(0); opacity:1}
-    .nav_bar a{display:inline-flex; align-items:center; height:48px; will-change:transform}
+
+  .nav_bar a:hover,
+  .nav_bar a.active{
+    background:linear-gradient(135deg,#4CAF50,#45a049);
+    color:#fff;
+    box-shadow:0 4px 12px rgba(76,175,80,.25);
   }
 
   /* Search Box */
   .search-box{
-    display:flex; align-items:center; background:#fff; border-radius:25px; overflow:hidden;
-    box-shadow:0 3px 10px rgba(0,0,0,.1); transition:all .3s ease;
-    position:absolute; right:20px; top:50%; transform:translateY(-50%);
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border:1px solid #cbd5e1;
+    border-radius:999px;
+    overflow:hidden;
+    flex:0 0 230px;
+    max-width:260px;
+    box-shadow:0 2px 6px rgba(0,0,0,.06);
   }
-  .search-box:focus-within{transform:translateY(-50%) scale(1.02); box-shadow:0 5px 20px rgba(0,0,0,.15)}
-  .search-box input{padding:8px 16px; border:none; font-size:16px; outline:none; background:transparent; width:200px; font-family:inherit}
-  .search-box input::placeholder{color:#999}
-  .search-box button{padding:8px 13px; border:none; background:linear-gradient(135deg,#FEA405,#FF9800); color:#fff; cursor:pointer; font-size:16px; transition:all .3s ease; display:flex; align-items:center; justify-content:center}
-  .search-box button:hover{background:linear-gradient(135deg,#FF9800,#F57C00); transform:scale(1.05)}
 
-  /* Hamburger */
-  .menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1)}
-  .menu-toggle:hover{background:rgba(255,255,255,.2); transform:scale(1.1)}
-  .menu-toggle.rotated{transform:rotate(180deg); transition:transform .3s ease}
+  .search-box input{
+    flex:1 1 auto;
+    min-width:0;
+    width:100%;
+    border:0;
+    outline:none;
+    padding:8px 12px;
+    font-size:13px;
+    background:transparent;
+    font-family:inherit;
+  }
 
-  /* Scroll effect */
-  .nav_bar.scrolled{background:rgba(221,246,210,.95); backdrop-filter:blur(15px)}
+  #clearSearchBtn{
+    background:transparent;
+    color:#64748b;
+    padding:6px 8px;
+    font-size:15px;
+    line-height:1;
+    border-radius:0;
+  }
+
+  #clearSearchBtn:hover{
+    color:#0f172a;
+    background:#f1f5f9;
+  }
+
+  .search-box button[type="button"]:last-child{
+    background:#ff9800;
+    color:#fff;
+    font-size:13px;
+    padding:8px 13px;
+    border-radius:0;
+    flex-shrink:0;
+  }
+
+  .menu-toggle{
+    display:none;
+    background:#113D43;
+    color:#fff;
+    font-size:18px;
+    line-height:1;
+    padding:8px 12px;
+    border-radius:8px;
+    flex-shrink:0;
+  }
+
+  /* Dropdown Menu */
+  .dropdown{position:relative}
+
+  .dropdown-content{
+    display:none;
+    position:absolute;
+    top:calc(100% + 6px);
+    left:0;
+    min-width:225px;
+    background:#ffffff;
+    box-shadow:0 8px 20px rgba(0,0,0,.14);
+    border-radius:10px;
+    padding:6px;
+    z-index:2000;
+  }
+
+  .dropdown-content a{
+    display:block;
+    padding:10px 12px;
+    font-size:14px;
+  }
+
+  .dropdown:hover .dropdown-content,
+  .dropdown.open .dropdown-content,
+  .dropdown:focus-within .dropdown-content{
+    display:block;
+  }
+
+  #othersMenu{cursor:pointer}
 
   /* ===== CONTENT ===== */
-  .main-section{background:#fff;border-radius:12px;padding:30px 40px;box-shadow:0 4px 20px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:30px;margin:30px 0}
-  .section-box{max-width:1200px;margin:0 auto;width:100%;background:#f9f9f9;border-radius:10px;padding:25px;box-shadow:0 3px 10px rgba(0,0,0,.06);transition: transform .3s ease, box-shadow .3s ease; border-left:4px solid #4CAF50;}
-  .section-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
-  .section-main-header{
-    display:flex;align-items:center;justify-content:center;
-    font-size:24px;font-weight:600;color:#1e293b;margin:0 0 20px 0;
-    border-bottom:3px solid #3498db;padding-bottom:8px;text-align:center;
-    word-break: keep-all; /* শিরোনামও না ভাঙে */
+  .container{
+    width:min(1120px,94%);
+    margin:30px auto;
   }
 
-  /* ===== Gallery Section (ছবি মাঝখানে) ===== */
+  .main-section{
+    background:#fff;
+    border-radius:14px;
+    padding:22px;
+    box-shadow:0 7px 22px #0002;
+  }
+
+  .section-box{
+    width:100%;
+    background:#f9fafb;
+    border-radius:10px;
+    padding:22px;
+    border-left:4px solid #4CAF50;
+  }
+
+  .section-main-header{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    font-weight:800;
+    color:#1e293b;
+    margin:0 0 18px;
+    border-bottom:3px solid #3498db;
+    padding-bottom:10px;
+    text-align:center;
+  }
+
   .gallery-container{
     display:grid;
-    grid-template-columns: 1fr; /* একটিই ছবি; হলে-ও মাঝখানে */
-    place-items:center; /* অনুভূমিক+উল্লম্ব—মাঝখান */
-    gap:20px;
-    padding:20px;
+    grid-template-columns:1fr;
+    place-items:center;
+    padding:10px;
   }
+
   .gallery{
-    position:relative; overflow:hidden; border-radius:10px;
+    position:relative;
+    overflow:hidden;
+    border-radius:10px;
     box-shadow:0 6px 15px rgba(0,0,0,.1);
-    transition: transform .3s ease;
-    display:flex; align-items:center; justify-content:center; /* ভেতরে ছবিও মাঝখানে */
-    max-width:min(900px, 95vw);
+    transition:transform .25s ease;
+    max-width:min(900px,100%);
   }
+
   .gallery img{
     display:block;
-    width:100%; height:auto;          /* অনুপাত ঠিক থাকবে */
-    object-fit:contain;                /* ছবি কাটা যাবে না */
+    width:100%;
+    height:auto;
+    object-fit:contain;
     border-radius:10px;
   }
-  .gallery:hover{ transform: scale(1.02); }
 
-  /* ===== Modal (Zoomable Center) ===== */
+  .gallery:hover{transform:scale(1.015)}
+
+  /* ===== Modal ===== */
   .modal{
-    display:none; position:fixed; inset:0;
+    display:none;
+    position:fixed;
+    inset:0;
     background:rgba(0,0,0,.85);
-    justify-content:center; align-items:center;
-    z-index:9999; padding:20px; overflow:auto; /* জুমে স্ক্রল করা যাবে */
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    padding:20px;
+    overflow:auto;
   }
-  .modal-content{
-    max-width:95vw; max-height:90vh; display:block; margin:auto;
-    border-radius:10px; object-fit:contain; cursor:zoom-in;
-    transition: transform .2s ease;
-  }
-  /* Zoomed state */
-  .modal-content.zoomed{
-    max-width:none; max-height:none;  /* আসল সাইজ */
-    width:auto; height:auto; cursor:zoom-out;
-  }
-  .close{
-    position:fixed; top:14px; right:16px; font-size:32px; color:#fff; cursor:pointer;
-    background:rgba(0,0,0,.5); padding:10px; border-radius:50%;
-  }
-  .arrow{
-    position:fixed; top:50%; transform:translateY(-50%); font-size:40px; color:#fff; cursor:pointer; z-index:10000;
-    user-select:none;
-  }
-  .arrow-left{ left:20px; }
-  .arrow-right{ right:20px; }
 
-  /* ===== Back to Home (fixed) ===== */
-  .back-home{
-    position:fixed; right:18px; bottom:18px;
-    display:inline-flex; align-items:center; gap:8px;
-    padding:10px 14px; border-radius:999px; text-decoration:none;
-    background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; font-weight:700;
-    box-shadow:0 6px 18px rgba(76,175,80,.28);
-    z-index:3500;
+  .modal.open{display:flex}
+
+  .modal-content{
+    max-width:95vw;
+    max-height:90vh;
+    display:block;
+    margin:auto;
+    border-radius:10px;
+    object-fit:contain;
+    cursor:zoom-in;
+    transition:transform .2s ease;
   }
-  .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
+
+  .modal-content.zoomed{
+    max-width:none;
+    max-height:none;
+    width:auto;
+    height:auto;
+    cursor:zoom-out;
+  }
+
+  .close{
+    position:fixed;
+    top:14px;
+    right:16px;
+    font-size:32px;
+    color:#fff;
+    cursor:pointer;
+    background:rgba(0,0,0,.55);
+    padding:6px 14px;
+    border-radius:999px;
+    line-height:1.1;
+  }
+
+  .arrow{
+    position:fixed;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:36px;
+    color:#fff;
+    cursor:pointer;
+    z-index:10000;
+    user-select:none;
+    background:rgba(0,0,0,.35);
+    padding:6px 12px;
+    border-radius:8px;
+  }
+
+  .arrow-left{left:16px}
+  .arrow-right{right:16px}
+
+  /* ===== Back to Home ===== */
+  .back-home{
+    position:fixed;
+    right:16px;
+    bottom:16px;
+    text-decoration:none;
+    background:#4caf50;
+    color:#fff;
+    padding:9px 13px;
+    border-radius:22px;
+    font-weight:700;
+    z-index:1200;
+    box-shadow:0 6px 18px rgba(76,175,80,.28);
+  }
 
   /* ===== RESPONSIVE ===== */
-  @media (max-width:1024px){
-    .search-box input{width:150px}
-    .nav_bar a{font-size:16px; padding:10px 12px}
-    .dropdown-content{min-width:180px}
-  }
-  @media (max-width:768px){
-    .nav_bar{flex-direction:column; align-items:center; padding:15px 20px 0; justify-content:center}
-    .menu-toggle{display:block; position:absolute; top:15px; right:20px}
-    .nav-links{
-      flex-direction:column; width:100%; max-height:0; overflow:hidden; transition:max-height .5s ease-out; align-items:center;
-    }
-    .nav_bar.active .nav-links{max-height:850px; padding-bottom:5px}
-    .nav_bar a{
-      display:block; width:80%; text-align:center; padding:8px; margin:3px auto; border-radius:10px;
-      background:rgba(255,255,255,.1); backdrop-filter:blur(5px);
-      transform:translateX(-100px); opacity:0; transition:all .4s cubic-bezier(.4,0,.2,1);
-    }
-    .nav_bar.active a{transform:translateX(0); opacity:1}
-    .dropdown{width:80%;}
-    .dropdown-content{position:static; display:none; width:100%; box-shadow:none; background:rgba(255,255,255,.1); margin:5px 0; border-radius:8px; transform:none; opacity:1; transition:none;}
-    .dropdown.active .dropdown-content{display:block}
-    .dropdown-content a{padding:10px 15px; text-align:center; font-size:15px}
-    .nav_bar.active .nav-links > a:nth-of-type(1){transition-delay:.05s}
-    .nav_bar.active .nav-links > a:nth-of-type(2){transition-delay:.1s}
-    .nav_bar.active .nav-links > a:nth-of-type(3){transition-delay:.15s}
-    .nav_bar.active .nav-links > a:nth-of-type(4){transition-delay:.2s}
-    .nav_bar.active .nav-links > a:nth-of-type(5){transition-delay:.25s}
-    .nav_bar.active .nav-links > a:nth-of-type(6){transition-delay:.3s}
-    .nav_bar.active .nav-links > a:nth-of-type(7){transition-delay:.35s}
-    .nav_bar.active .nav-links > a:nth-of-type(8){transition-delay:.4s}
-    .search-box{width:80%; margin:15px 0 10px; opacity:0; transform:translateY(-20px); transition:all .3s ease; position:static; right:auto; top:auto}
-    .nav_bar.active .search-box{opacity:1; transform:translateY(0); transition-delay:.5s}
-    .search-box input{flex:1; width:auto}
+  @media(max-width:1080px){
+    .nav_bar{flex-wrap:wrap;padding:8px 14px}
+    .nav-links{order:1;width:100%;justify-content:center}
+    .search-box{order:2;flex:1 1 100%;max-width:420px;margin:4px auto 0}
   }
 
-  /* Animations (fade only; header removed) */
-  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
-  @media (prefers-reduced-motion: reduce){
-    .nav_bar a, .dropdown-content, .search-box, .menu-toggle {transition:none !important}
+  @media(max-width:768px){
+    .nav_bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+
+    .menu-toggle{
+      display:inline-flex !important;
+      align-items:center;
+      justify-content:center;
+      order:1;
+    }
+
+    .search-box{
+      order:2;
+      flex:1 1 auto;
+      max-width:none;
+      margin:0;
+    }
+
+    .search-box input{padding:7px 10px;font-size:13px}
+
+    .nav-links{
+      display:none;
+      order:3;
+      flex-direction:column;
+      align-items:stretch;
+      gap:4px;
+      width:100%;
+      background:#f1f8e9;
+      border:1px solid #c8e6c9;
+      border-radius:10px;
+      padding:8px;
+      margin-top:4px;
+    }
+
+    .nav-links.open{display:flex}
+
+    .nav_bar a{font-size:14px;padding:10px 12px;white-space:normal}
+
+    .dropdown-content{
+      position:static;
+      box-shadow:none;
+      background:#e8f5e9;
+      border-radius:8px;
+      margin-top:4px;
+      padding:4px 8px;
+    }
+  }
+
+  @media(max-width:600px){
+    .container{width:96%;margin:14px auto}
+    .main-section{padding:14px}
+    .section-box{padding:14px}
+    .section-main-header{font-size:18px}
+  }
+
+  @media print{
+    .nav_bar,.menu-toggle,.search-box,.back-home,.modal{display:none!important}
+    body{background:#fff!important}
   }
 </style>
 </head>
 <body>
-  <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-      <a href="#teachers">শিক্ষক</a>
-      <a href="#students">শিক্ষার্থী</a>
-      <a href="#results">ফলাফল</a>
-      <a href="#notices">নোটিশ বোর্ড</a>
-      <a href="#gallery">গ্যালারি</a>
-      <a href="#admission">ভর্তি</a>
-      <a href="#advice">পরামর্শ</a>
-      <!-- Dropdown -->
+      <a href="../index.html">হোম</a>
+      <a href="../school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="../teachers.html">শিক্ষক</a>
+      <a href="../students.html">শিক্ষার্থী</a>
+      <a href="../results.html">ফলাফল</a>
+      <a href="../notices.html">নোটিশ বোর্ড</a>
+      <a href="../galleries.html">গ্যালারি</a>
+      <a href="../admission.html">ভর্তি</a>
+      <a href="../advice.html">পরামর্শ</a>
+
       <div class="dropdown" id="dropdown">
-        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <a id="othersMenu" class="active" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="#sub1" role="menuitem">সাব-মেনু ১</a>
-          <a href="#sub2" role="menuitem">সাব-মেনু ২</a>
-          <a href="#sub3" role="menuitem">সাব-মেনু ৩</a>
-          <a href="#sub4" role="menuitem">সাব-মেনু ৪</a>
-          <a href="#sub5" role="menuitem">সাব-মেনু ৫</a>
+          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="../cachment-map.html" class="active" aria-current="page" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
         </div>
       </div>
-      <a href="#contact">যোগাযোগ</a>
+      <a href="../contact.html">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ">
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass"></i></button>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
-  <!-- Gallery Section -->
-  <section class="main-section content-teachers" id="gallery">
-    <div class="section-box">
-      <div class="section-main-header">গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয়ের ক্যাচমেন্ট এলাকার ম্যাপ</div>
-
-      <div class="gallery-container">
-        <div class="gallery">
-          <a href="#" onclick="openModal('school_image/cachment_map.jpg');return false;" aria-label="ছবি বড় করে দেখুন">
-            <img src="school_image/cachment_map.jpg" alt="ক্যাচমেন্ট এলাকার ম্যাপ">
-          </a>
+  <div class="container">
+    <section class="main-section" id="gallery">
+      <div class="section-box">
+        <div class="section-main-header">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের ক্যাচমেন্ট এলাকার ম্যাপ</div>
+        <div class="gallery-container">
+          <div class="gallery">
+            <a href="#" onclick="openModal('../school_image/cachment_map.jpg');return false;" aria-label="ছবি বড় করে দেখুন">
+              <img src="../school_image/cachment_map.jpg" alt="ক্যাচমেন্ট এলাকার ম্যাপ">
+            </a>
+          </div>
         </div>
       </div>
+    </section>
+  </div>
 
-    </div>
-  </section>
-
-  <!-- Modal -->
   <div id="imageModal" class="modal" aria-hidden="true" aria-label="বড় ছবি প্রদর্শন">
     <span class="close" onclick="closeModal()" aria-label="বন্ধ করুন">&times;</span>
     <div class="arrow arrow-left" onclick="prevImage()" aria-label="পূর্বের ছবি">&#10094;</div>
-    <img id="modalImage" class="modal-content" src="" alt="Modal Image">
+    <img id="modalImage" class="modal-content" src="" alt="ক্যাচমেন্ট এলাকার ম্যাপ">
     <div class="arrow arrow-right" onclick="nextImage()" aria-label="পরবর্তী ছবি">&#10095;</div>
   </div>
 
-  <!-- Back to Home Button -->
-  <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
+  <a href="../index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
 
 <script>
-  // images list
-  let images = ['holiday_list_2025.jpg'];
+  "use strict";
+
+  const $ = id => document.getElementById(id);
+  const images = ["../school_image/cachment_map.jpg"];
   let currentIndex = 0;
 
-  function openModal(src) {
-    const modal = document.getElementById('imageModal');
-    const modalImage = document.getElementById('modalImage');
-    modal.style.display = "flex";
-    modal.setAttribute('aria-hidden','false');
+  function openModal(src){
+    const modal = $("imageModal");
+    const modalImage = $("modalImage");
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden","false");
     modalImage.src = src;
-    modalImage.classList.remove('zoomed'); // reset zoom
-    currentIndex = images.indexOf(src);
-    if(currentIndex === -1) currentIndex = 0;
+    modalImage.classList.remove("zoomed");
+    currentIndex = Math.max(0, images.indexOf(src));
   }
-  function closeModal() {
-    const modal = document.getElementById('imageModal');
-    modal.style.display = "none";
-    modal.setAttribute('aria-hidden','true');
+
+  function closeModal(){
+    const modal = $("imageModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden","true");
   }
-  function nextImage() {
+
+  function nextImage(){
     currentIndex = (currentIndex + 1) % images.length;
-    const img = document.getElementById('modalImage');
+    const img = $("modalImage");
     img.src = images[currentIndex];
-    img.classList.remove('zoomed');
+    img.classList.remove("zoomed");
   }
-  function prevImage() {
+
+  function prevImage(){
     currentIndex = (currentIndex - 1 + images.length) % images.length;
-    const img = document.getElementById('modalImage');
+    const img = $("modalImage");
     img.src = images[currentIndex];
-    img.classList.remove('zoomed');
+    img.classList.remove("zoomed");
   }
 
-  // Click outside to close
-  window.addEventListener('click', (e)=>{
-    const modal = document.getElementById('imageModal');
-    if (e.target === modal) closeModal();
-  });
+  document.addEventListener("DOMContentLoaded",()=>{
+    const menuToggle = $("menuToggle");
+    const navLinks = $("navLinks");
+    const dropdown = $("dropdown");
+    const othersMenu = $("othersMenu");
+    const searchInput = $("searchInput");
+    const clearSearchBtn = $("clearSearchBtn");
+    const searchBtn = $("searchBtn");
+    const modal = $("imageModal");
+    const modalImage = $("modalImage");
 
-  // Zoom toggle on image click (and drag-scroll supported by container overflow)
-  document.getElementById('modalImage').addEventListener('click', function(){
-    this.classList.toggle('zoomed');
-  });
+    function closeNavMenu(){
+      if(!menuToggle || !navLinks)return;
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded","false");
+      menuToggle.textContent = "☰";
+      if(dropdown && othersMenu){
+        dropdown.classList.remove("open");
+        othersMenu.setAttribute("aria-expanded","false");
+      }
+    }
 
-  // Keyboard support
-  document.addEventListener('keydown', function(e){
-    const isOpen = document.getElementById('imageModal').style.display === "flex";
-    if(e.key === "Escape" && isOpen) closeModal();
-    if(isOpen){
+    menuToggle?.addEventListener("click",()=>{
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded",String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    othersMenu?.addEventListener("click",(e)=>{
+      if(window.innerWidth <= 768){
+        e.preventDefault();
+        const isOpen = dropdown.classList.toggle("open");
+        othersMenu.setAttribute("aria-expanded",String(isOpen));
+      }
+    });
+
+    document.addEventListener("click",(e)=>{
+      if(window.innerWidth <= 768 && navLinks?.classList.contains("open") && !e.target.closest("#navbar")){
+        closeNavMenu();
+      }
+      if(e.target === modal) closeModal();
+    });
+
+    function syncClearSearchBtn(){
+      if(!searchInput || !clearSearchBtn)return;
+      clearSearchBtn.hidden = searchInput.value.trim().length === 0;
+    }
+
+    searchInput?.addEventListener("input",syncClearSearchBtn);
+    searchInput?.addEventListener("keydown",(e)=>{
+      if(e.key === "Enter"){
+        e.preventDefault();
+        runNavSearch();
+      }
+    });
+
+    clearSearchBtn?.addEventListener("click",()=>{
+      searchInput.value = "";
+      syncClearSearchBtn();
+      searchInput.focus();
+    });
+
+    function runNavSearch(){
+      const q = (searchInput?.value ?? "").trim();
+      if(!q){searchInput?.focus();return;}
+      window.location.href = `../admission.html?q=${encodeURIComponent(q)}`;
+    }
+
+    searchBtn?.addEventListener("click",runNavSearch);
+
+    modalImage?.addEventListener("click",function(){
+      this.classList.toggle("zoomed");
+    });
+
+    document.addEventListener("keydown",(e)=>{
+      const isOpen = modal.classList.contains("open");
+      if(!isOpen)return;
+      if(e.key === "Escape") closeModal();
       if(e.key === "ArrowRight") nextImage();
       if(e.key === "ArrowLeft") prevImage();
-    }
-  });
+    });
 
-  // ===== Navbar & Menu JS (unchanged) =====
-  const navbar = document.getElementById('navbar');
-  const menuToggle = document.getElementById('menuToggle');
-  const dropdown = document.getElementById('dropdown');
-  const othersMenu = document.getElementById('othersMenu');
-  const navLinksContainer = document.getElementById('navLinks');
-  const navLinks = navLinksContainer.querySelectorAll('a[href^="#"]');
-  const searchInput = document.getElementById('searchInput');
-  const searchBtn = document.getElementById('searchBtn');
-
-  function openMenu(){
-    navbar.classList.add('active');
-    menuToggle.textContent = '✖';
-    menuToggle.classList.add('rotated');
-    menuToggle.setAttribute('aria-expanded','true');
-  }
-  function closeMenu(){
-    navbar.classList.remove('active');
-    menuToggle.textContent = '☰';
-    menuToggle.classList.remove('rotated');
-    menuToggle.setAttribute('aria-expanded','false');
-    dropdown.classList.remove('active');
-    othersMenu.setAttribute('aria-expanded','false');
-  }
-  function toggleMenu(){ navbar.classList.contains('active') ? closeMenu() : openMenu(); }
-  menuToggle.addEventListener('click', (e)=>{ e.stopPropagation(); toggleMenu(); });
-
-  function toggleDropdown(e){
-    if (window.innerWidth <= 768){
-      e.preventDefault(); e.stopPropagation();
-      const willBeActive = !dropdown.classList.contains('active');
-      dropdown.classList.toggle('active');
-      othersMenu.setAttribute('aria-expanded', willBeActive ? 'true' : 'false');
-    }
-  }
-  othersMenu.addEventListener('click', toggleDropdown);
-  othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') toggleDropdown(e); });
-
-  navLinks.forEach(link=>{
-    link.addEventListener('click', ()=>{ if (window.innerWidth <= 768){ setTimeout(closeMenu,300); }});
-  });
-
-  document.addEventListener('click', (e)=>{
-    if (window.innerWidth <= 768 && !navbar.contains(e.target) && navbar.classList.contains('active')) closeMenu();
-  });
-
-  function handleSearch(){
-    const query = searchInput.value.trim();
-    if (query){ alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`); }
-    else { alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।'); }
-  }
-  searchBtn.addEventListener('click', handleSearch);
-  searchInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') handleSearch(); });
-
-  document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-    anchor.addEventListener('click', function(e){
-      const href = this.getAttribute('href'); if (!href || href === '#') return;
-      const target = document.getElementById(href.substring(1));
-      if (target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    window.addEventListener("resize",()=>{
+      if(window.innerWidth > 768) closeNavMenu();
     });
   });
-
-  function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 50); }
-  window.addEventListener('scroll', onScroll);
-  window.addEventListener('resize', onScroll);
-  window.addEventListener('orientationchange', onScroll);
-  window.addEventListener('resize', ()=>{ if (window.innerWidth > 768){ closeMenu(); }});
-  document.addEventListener('DOMContentLoaded', ()=>{ closeMenu(); onScroll(); });
 </script>
 </body>
 </html>
