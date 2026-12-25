@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon" />
-  <title>admission-section</title>
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
+  <title>ভর্তি তথ্য ও আবেদন ফর্ম — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css?v=2" />
 
   <style>
     :root {
@@ -25,7 +26,7 @@
       --transition: all 0.3s ease;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       font-family: "Noto Sans Bengali", "SutonnyMJ", "Kalpurush", Arial, sans-serif;
@@ -33,160 +34,129 @@
       min-height: 100vh;
       line-height: 1.6;
       color: #113D43;
+      word-break: keep-all;
+      hyphens: none;
     }
+
+    button { border: 0; font-family: inherit; cursor: pointer; }
 
     /* ===================== NAVBAR ===================== */
     .nav_bar {
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: space-between;
+      gap: 12px;
       background: linear-gradient(135deg, #DDF6D2 0%, #C8E6C9 100%);
-      padding: 0 20px;
+      padding: 8px 20px;
       position: sticky;
       top: 0;
       z-index: 1000;
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
       backdrop-filter: blur(10px);
-      transition: all 0.3s ease;
-      animation: fadeInUp 0.6s ease-out;
+      transition: background 0.25s ease;
     }
-    .nav_bar::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.1);
-      backdrop-filter: blur(5px);
-      z-index: -1;
-    }
+    .nav_bar.scrolled { background: rgba(221, 246, 210, 0.96); }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
       flex-wrap: wrap;
-      position: relative;
-      justify-content: center;
+      justify-content: flex-start;
+      flex: 1 1 auto;
+      min-width: 0;
     }
     .nav_bar a {
       color: #113D43;
-      font-size: 16px;
-      font-weight: 500;
-      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 9px 12px;
       text-decoration: none;
-      transition: all 0.3s cubic-bezier(.4, 0, .2, 1);
+      transition: all 0.25s ease;
       white-space: nowrap;
       border-radius: 8px;
-      position: relative;
-      overflow: hidden;
     }
-    .nav_bar a::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-      transition: left 0.5s ease;
-    }
-    .nav_bar a:hover::before { left: 100%; }
-    .nav_bar a:hover {
+    .nav_bar a:hover,
+    .nav_bar a.active {
       background: linear-gradient(135deg, #4CAF50, #45a049);
       color: #fff;
       box-shadow: 0 4px 12px rgba(76, 175, 80, 0.25);
     }
 
     /* Dropdown */
-    .dropdown { position: relative; display: inline-block; }
-    .dropdown > a { cursor: pointer; }
+    .dropdown { position: relative; }
+    #othersMenu { cursor: pointer; }
     .dropdown-content {
       display: none;
       position: absolute;
-      background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
-      min-width: 200px;
-      box-shadow: 0 8px 16px rgba(0,0,0,.2);
-      border-radius: 8px;
-      z-index: 1001;
-      overflow: hidden;
-      transform: translateY(10px);
-      opacity: 0;
-      transition: all 0.3s ease;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 225px;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+      border-radius: 10px;
+      padding: 6px;
+      z-index: 2000;
     }
-    .dropdown-content a {
-      display: block;
-      padding: 12px 16px;
-      font-size: 16px;
-      color: #113D43;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-    .dropdown-content a:hover {
-      background: linear-gradient(135deg, #4CAF50, #45a049);
-      color: #fff;
-    }
-
-    /* Desktop hover */
-    @media (min-width: 769px) {
-      .dropdown:hover .dropdown-content { display: block; transform: translateY(0); opacity: 1; }
-      .nav_bar a { display: inline-flex; align-items: center; height: 48px; }
-    }
+    .dropdown-content a { display: block; padding: 10px 12px; font-size: 14px; }
+    .dropdown:hover .dropdown-content,
+    .dropdown.open .dropdown-content,
+    .dropdown.active .dropdown-content,
+    .dropdown:focus-within .dropdown-content { display: block; }
 
     /* Search Box */
     .search-box {
       display: flex;
       align-items: center;
       background: #fff;
-      border-radius: 25px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
       overflow: hidden;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-      position: absolute;
-      right: 20px;
-      top: 50%;
-      transform: translateY(-50%);
-      transition: all 0.3s ease;
+      flex: 0 0 230px;
+      max-width: 260px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
-    .search-box:focus-within { transform: translateY(-50%) scale(1.02); box-shadow: 0 5px 20px rgba(0,0,0,.15); }
     .search-box input {
-      padding: 8px 16px;
-      border: none;
-      font-size: 16px;
+      flex: 1 1 auto;
+      min-width: 0;
+      width: 100%;
+      border: 0;
       outline: none;
+      padding: 8px 12px;
+      font-size: 13px;
       background: transparent;
-      width: 200px;
       font-family: inherit;
     }
-    .search-box input::placeholder { color: #999; }
-    .search-box button {
-      padding: 8px 13px;
-      border: none;
-      background: linear-gradient(135deg, #FEA405, #FF9800);
-      color: #fff;
-      cursor: pointer;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.3s ease;
+    .search-box input::placeholder { color: #94a3b8; }
+    #clearSearchBtn {
+      background: transparent;
+      color: #64748b;
+      padding: 6px 8px;
+      font-size: 15px;
+      line-height: 1;
+      border-radius: 0;
     }
-    .search-box button:hover { background: linear-gradient(135deg, #FF9800, #F57C00); }
+    #clearSearchBtn:hover { color: #0f172a; background: #f1f5f9; }
+    #searchBtn {
+      background: #ff9800;
+      color: #fff;
+      font-size: 13px;
+      padding: 8px 13px;
+      border-radius: 0;
+      flex-shrink: 0;
+    }
+    #searchBtn:hover { background: #f57c00; }
 
-    /* Hamburger */
     .menu-toggle {
       display: none;
-      font-size: 24px;
-      color: #386641;
-      cursor: pointer;
-      padding: 8px;
+      background: #113D43;
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      padding: 8px 12px;
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      transition: all 0.3s ease;
+      flex-shrink: 0;
     }
-    .menu-toggle:hover { background: rgba(255,255,255,0.2); }
-    .menu-toggle.rotated { transform: rotate(180deg); }
-
-    /* Scroll effect */
-    .nav_bar.scrolled { background: rgba(221, 246, 210, 0.95); backdrop-filter: blur(15px); }
 
     /* Back to Home (fixed) */
     .back-home {
@@ -208,272 +178,127 @@
     .back-home:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(76, 175, 80, 0.35); }
 
     /* Responsive (Navbar) */
-    @media (max-width: 1024px) {
-      .search-box input { width: 150px; }
-      .nav_bar a { font-size: 16px; padding: 10px 12px; }
-      .dropdown-content { min-width: 180px; }
+    @media (max-width: 1080px) {
+      .nav_bar { flex-wrap: wrap; padding: 8px 14px; }
+      .nav-links { order: 1; width: 100%; justify-content: center; }
+      .search-box { order: 2; flex: 1 1 100%; max-width: 420px; margin: 4px auto 0; }
     }
-
     @media (max-width: 768px) {
-      .nav_bar { flex-direction: column; align-items: center; padding: 15px 20px 0; }
-      .menu-toggle { display: block; position: absolute; top: 15px; right: 20px; }
-
+      .nav_bar {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+        gap: 8px; padding: 10px 12px;
+      }
+      .menu-toggle {
+        display: inline-flex !important; align-items: center; justify-content: center;
+        order: 1; margin-left: auto;
+      }
       .nav-links {
-        flex-direction: column;
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height 0.5s ease-out;
-        align-items: center;
+        display: none; order: 2; flex-direction: column; align-items: center; justify-content: center;
+        gap: 4px; width: 100%; background: #f1f8e9; border: 1px solid #c8e6c9;
+        border-radius: 10px; padding: 10px 8px; margin-top: 4px;
       }
-      .nav_bar.active .nav-links { max-height: 850px; padding-bottom: 5px; }
-
-      .nav_bar a {
-        display: block;
-        width: 80%;
-        text-align: center;
-        padding: 8px;
-        margin: 3px auto;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(5px);
-        transform: translateX(-100px);
-        opacity: 0;
-        transition: all 0.4s cubic-bezier(.4, 0, .2, 1);
-      }
-      .nav_bar.active a { transform: translateX(0); opacity: 1; }
-
-      .dropdown { width: 80%; }
+      .nav-links.open { display: flex; }
+      .nav-links.open > a,
+      .nav-links.open > .dropdown { width: 100%; max-width: 340px; margin: 0 auto; text-align: center; }
+      .nav-links.open .dropdown > a,
+      .nav-links.open #othersMenu { display: flex; align-items: center; justify-content: center; width: 100%; }
+      .nav_bar a { width: 100%; max-width: 340px; text-align: center; font-size: 14px; padding: 10px 12px; white-space: normal; }
       .dropdown-content {
-        position: static;
-        display: none;
-        width: 100%;
-        box-shadow: none;
-        background: rgba(255, 255, 255, 0.1);
-        margin: 5px 0;
-        border-radius: 8px;
-        transform: none;
-        opacity: 1;
-        transition: none;
+        position: static; box-shadow: none; background: #e8f5e9; border-radius: 8px;
+        margin-top: 4px; padding: 4px 8px; text-align: center; width: 100%;
       }
-      .dropdown.active .dropdown-content { display: block; }
-      .dropdown-content a { padding: 10px 15px; text-align: center; font-size: 15px; }
-
-      .nav_bar.active .nav-links > a:nth-of-type(1) { transition-delay: .05s; }
-      .nav_bar.active .nav-links > a:nth-of-type(2) { transition-delay: .1s; }
-      .nav_bar.active .nav-links > a:nth-of-type(3) { transition-delay: .15s; }
-      .nav_bar.active .nav-links > a:nth-of-type(4) { transition-delay: .2s; }
-      .nav_bar.active .nav-links > a:nth-of-type(5) { transition-delay: .25s; }
-      .nav_bar.active .nav-links > a:nth-of-type(6) { transition-delay: .3s; }
-      .nav_bar.active .nav-links > a:nth-of-type(7) { transition-delay: .35s; }
-      .nav_bar.active .nav-links > a:nth-of-type(8) { transition-delay: .4s; }
-
-      .search-box {
-        width: 80%;
-        margin: 15px 0 10px;
-        opacity: 0;
-        transform: translateY(-20px);
-        position: static;
-        right: auto;
-        top: auto;
-      }
-      .nav_bar.active .search-box { opacity: 1; transform: translateY(0); transition-delay: .5s; }
-      .search-box input { flex: 1; width: auto; }
+      .search-box { display: none; order: 3; width: 100%; max-width: 340px; margin: 4px auto 0; }
+      .nav_bar.menu-open .search-box { display: flex; }
+      .search-box input { padding: 7px 10px; font-size: 13px; }
     }
-
-    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .nav_bar a, .dropdown-content, .search-box, .menu-toggle { transition: none !important; }
+      .nav_bar, .nav_bar a, .dropdown-content, .search-box, .menu-toggle { transition: none !important; }
     }
 
     /* ===================== ADMISSION SECTION ===================== */
     .admission-container {
       max-width: 1200px;
-      margin: 40px auto;
-      padding: 20px;
-      background: rgba(255, 255, 255, 0.9);
+      margin: 32px auto 64px;
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.94);
       border-radius: 15px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     }
     .admission-header { text-align: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #4CAF50; }
-    .admission-header h1 { font-size: 2.5rem; color: #113D43; margin-bottom: 10px; }
-    .admission-header p { font-size: 1.2rem; color: #386641; max-width: 800px; margin: 0 auto; }
+    .admission-header h1 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: #113D43; margin-bottom: 10px; }
+    .admission-header p { font-size: 1.1rem; color: #386641; max-width: 800px; margin: 0 auto; }
 
-    .admission-steps { display: flex; justify-content: space-between; margin-bottom: 40px; flex-wrap: wrap; }
+    .admission-steps { display: flex; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 12px; }
     .step {
-      flex: 1; min-width: 250px; text-align: center; padding: 20px; margin: 10px;
+      flex: 1; min-width: 240px; text-align: center; padding: 20px;
       background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
-      border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,.05); transition: transform .3s ease;
+      border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); transition: transform 0.25s ease;
     }
-    .step:hover { transform: translateY(-5px); }
-    .step-number { display: inline-block; width: 40px; height: 40px; line-height: 40px; background: #4CAF50; color: #fff; border-radius: 50%; margin-bottom: 15px; font-weight: 700; }
-    .step h3 { margin-bottom: 10px; color: #113D43; }
+    .step:hover { transform: translateY(-4px); }
+    .step-number {
+      display: inline-block; width: 40px; height: 40px; line-height: 40px;
+      background: #4CAF50; color: #fff; border-radius: 50%; margin-bottom: 12px; font-weight: 700;
+    }
+    .step h3 { margin-bottom: 8px; color: #113D43; }
 
-    .form-info-container { display: flex; gap: 20px; margin-top: 30px; flex-wrap: wrap; }
+    .form-info-container { display: flex; gap: 20px; margin-top: 24px; flex-wrap: wrap; }
     .form-wrapper { flex: 2; min-width: 300px; }
-    .info-wrapper { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 20px; }
+    .info-wrapper { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 20px; }
 
-    .admission-form-container { background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); }
-    .form-section { margin-bottom: 30px; }
-    .form-section h3 { padding-bottom: 10px; border-bottom: 1px solid #C8E6C9; margin-bottom: 20px; color: #386641; }
+    .admission-form-container { background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); }
+    .form-section { margin-bottom: 28px; }
+    .form-section h3 { padding-bottom: 10px; border-bottom: 1px solid #C8E6C9; margin-bottom: 18px; color: #386641; }
     .form-row { display: flex; flex-wrap: wrap; margin: 0 -10px; }
-    .form-group { flex: 1 0 300px; margin: 0 10px 20px; }
-    .form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: #113D43; }
+    .form-group { flex: 1 0 260px; margin: 0 10px 18px; }
+    .form-group label { display: block; margin-bottom: 7px; font-weight: 600; color: #113D43; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 12px 15px; border: 1px solid #C8E6C9; border-radius: 6px; font-family: inherit; font-size: 16px; transition: border-color .3s;
+      width: 100%; padding: 11px 14px; border: 1px solid #C8E6C9; border-radius: 6px;
+      font-family: inherit; font-size: 15px; transition: border-color 0.25s; background: #fff;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: #4CAF50; outline: none; box-shadow: 0 0 0 2px rgba(76, 175, 80, .2);
+      border-color: #4CAF50; outline: none; box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
     }
+    .form-group .is-invalid { border-color: #e53935 !important; }
     .required::after { content: " *"; color: #e53935; }
+    .error { color: #e53935; font-size: 13px; margin-top: 5px; display: none; }
+    .error.show { display: block; }
 
-    .form-submit { text-align: center; margin-top: 10px; }
-    .submit-btn { background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff; border: none; padding: 12px 28px; font-size: 16px; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; font-weight: 500; }
-    .submit-btn:hover { background: linear-gradient(135deg, #45a049, #388E3C); box-shadow: 0 5px 15px rgba(0,0,0,.1); }
+    .form-submit { text-align: center; margin-top: 12px; }
+    .submit-btn {
+      background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff;
+      padding: 12px 28px; font-size: 16px; border-radius: 6px; font-weight: 600;
+    }
+    .submit-btn:hover { background: linear-gradient(135deg, #45a049, #388E3C); }
 
-    /* Action buttons */
-    .action-buttons { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-    .action-btn { padding: 8px 14px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; background: #ccc; color: #fff; display: flex; align-items: center; gap: 8px; transition: all .25s ease; }
-    .print-btn { background: linear-gradient(135deg, #2196F3, #1976D2); }
-    .print-btn:hover { background: linear-gradient(135deg, #1976D2, #1565C0); }
-    .download-btn { background: linear-gradient(135deg, #4CAF50, #388E3C); }
-    .download-btn:hover { background: linear-gradient(135deg, #388E3C, #2E7D32); }
-    .open-btn { background: linear-gradient(135deg, #FF9800, #F57C00); }
-    .open-btn:hover { background: linear-gradient(135deg, #F57C00, #E65100); }
+    .success-message {
+      display: none; background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: #fff; padding: 18px; border-radius: 8px; text-align: center; margin-top: 20px;
+    }
+    .success-message.show { display: block; }
 
     /* Info cards */
     .info-item {
-      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,249,250,0.95));
-      padding: 25px;
-      border-radius: 12px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-      border: 1px solid rgba(200,230,201,0.6);
-      transition: all 0.3s ease;
+      background: #ffffff; padding: 22px; border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); border: 1px solid rgba(200, 230, 201, 0.8);
     }
-    .info-item:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,0.15); border-color: #4CAF50; }
-    .info-item h4 { color: #2E7D32; margin-bottom: 15px; font-size: 1.3em; font-weight: 600; border-bottom: 2px solid #C8E6C9; padding-bottom: 8px; }
-    .info-item p { margin-bottom: 8px; color: #424242; line-height: 1.7; }
-
-    .btn-container { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; }
-    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: var(--transition); border: 1px solid transparent; cursor: pointer; }
-    .btn-primary { background: var(--primary); color: var(--white); }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
-    .btn-outline:hover { background: var(--primary); color: var(--white); }
-
-    /* Print area */
-    @page { size: A4; margin: 10mm 8mm 8mm 8mm; }
-    @media print {
-      html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 11pt; line-height: 1.3; }
-      body * { visibility: hidden; }
-      .print-section, .print-section * { visibility: visible; }
-      .print-section { position: static; width: 100%; margin: 0; box-sizing: border-box; page-break-inside: avoid; font-size: 11pt; }
-      .print-header { page-break-after: avoid; margin-bottom: 12px; }
-      .header-container { page-break-inside: avoid; }
-      .print-body { page-break-inside: auto; }
-      .form-data-row { break-inside: avoid; margin-bottom: 4px; }
-      .print-footer { page-break-before: auto; margin-top: 20px; }
-      .no-print { display: none !important; }
-      .signature-area { display: flex; justify-content: space-between; margin-top: 144px; }
-      .signature-box { text-align: center; width: 30%; }
-      .signature-line { margin-top: 15px; border-top: 1px solid #333; padding-top: 3px; font-size: 10pt; }
+    .info-item h4 {
+      color: #2E7D32; margin-bottom: 12px; font-size: 1.2em; font-weight: 700;
+      border-bottom: 2px solid #C8E6C9; padding-bottom: 8px;
     }
+    .info-item p { margin-bottom: 8px; color: #424242; }
+    .info-item ul { margin-left: 18px; color: #424242; }
 
-    .print-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.8); z-index: 2000; overflow: auto; }
-    .print-content { background: #fff; margin: 3% auto; padding: 20px 24px; width: 85%; max-width: 900px; border-radius: 10px; position: relative; }
-    .close-modal { position: absolute; top: 15px; right: 15px; font-size: 28px; cursor: pointer; color: #333; background: transparent; border: none; }
-
-    .print-header { border-bottom: 2px solid #4CAF50; padding-bottom: 30px; }
-    .header-container { display: flex; justify-content: space-between; align-items: flex-start; position: relative; }
-    .header-main { display: flex; align-items: center; gap: 15px; flex: 1; }
-    .school-logo { width: 60px; height: 60px; object-fit: contain; }
-    .school-info { flex: 1; }
-    .school-info h2 { font-size: 23px; margin-bottom: 10px; color: #113D43; }
-    .school-info p { font-size: 14px; color: #444; line-height: 1.4; }
-    .print-datetime { position: absolute; top: 0; right: 0; font-size: 11px; color: #666; text-align: right; white-space: nowrap; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 4px; }
-
-    .print-body { margin-top: 15px; margin-bottom: 20px; }
-    .print-body h3 { text-align: center; margin-bottom: 32px; font-size: 16px; color: #113D43; }
-
-    .form-lines { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; font-size: 11pt; }
-    .form-data-row { display: flex; align-items: flex-start; margin-bottom: 4px; }
-    .form-label { display: inline-block; min-width: 120px; font-weight: 600; color: #113D43; }
-    .form-value { flex: 1; margin-left: 8px; }
-    .form-value::before { content: ":"; margin-right: 6px; }
-    .form-data-row.full-width { grid-column: 1 / -1; }
-
-    .print-footer { margin-top: 384px; }
-
-    /* Responsive (content) */
     @media (max-width: 768px) {
-      .admission-container { margin: 20px auto; padding: 15px; }
+      .admission-container { margin: 16px auto 48px; padding: 14px; }
+      .admission-form-container { padding: 18px; }
       .form-group { flex: 1 0 100%; }
-      .form-info-container { flex-direction: column; }
-      .print-content { width: 95%; padding: 10px; }
-      .action-btn { font-size: 13px; padding: 7px 12px; }
-      .form-lines { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-      .print-content { margin: 5% auto; }
-      .admission-header h1 { font-size: 1.8rem; }
-      .admission-header p { font-size: 1rem; }
-    }
-
-    .error { color: #e53935; font-size: 14px; margin-top: 5px; display: none; }
-    input:invalid, select:invalid, textarea:invalid { border-color: #e53935; }
-    .success-message { display: none; background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff; padding: 20px; border-radius: 8px; text-align: center; margin-top: 20px; }
-  </style>
-  <style id="print-onepage-overrides">
-    @page{ size:A4; margin:8mm; }
-    @media print{
-      html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:10pt; line-height:1.25; }
-      body *{ visibility:hidden }
-      .print-section,.print-section *{ visibility:visible }
-      .print-section{ position:static; width:100%; margin:0; box-sizing:border-box; page-break-inside:avoid; font-size:10pt; }
-      .print-section *{ break-inside:avoid; }
-      .print-header{ page-break-after:avoid; margin-bottom:8px; padding-bottom:8px }
-      .header-container{ page-break-inside:avoid }
-      .school-logo{ width:48px; height:48px }
-      .school-info h2{ font-size:18px; margin-bottom:6px }
-      .school-info p{ font-size:11px }
-      .print-datetime{ font-size:10px }
-      .print-body{ margin-top:8px; margin-bottom:8px; line-height:1.6; }
-      .print-body h3{ text-align:center; margin-top:72px; margin-bottom:44px; font-size:14px; }
-      .form-lines{ display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; font-size:10pt }
-      .form-data-row{ display:flex; align-items:flex-start; margin-bottom:2px }
-      .form-label{ min-width:110px; font-weight:600; color:#113D43 }
-      .form-value{ flex:1; margin-left:6px }
-      .form-value::before{ content:":"; margin-right:4px }
-      .form-data-row.full-width{ grid-column:1 / -1 }
-      .print-footer{ page-break-before:auto; margin-top:24px }
-      .signature-area{ display:flex; justify-content:space-between; margin-top:476px; }
-      .signature-box{ text-align:center; width:32% }
-      .signature-line{ margin-top:10px; border-top:1px solid #333; padding-top:3px; font-size:9pt }
-      .no-print{ display:none !important }
-    }
-  </style>
-  <style id="print-tweaks-singlepage">
-    @media print{
-      html,body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; font-size:9pt !important; line-height:1.2 !important; }
-      .print-section{ margin:0; padding:0; font-size:9pt !important; }
-      .print-body h3{ margin-top:0.4in !important; margin-bottom:0.4in !important; font-size:13px !important; }
-      .form-lines{ grid-template-columns:1fr 1fr; gap:3px 10px; font-size:9pt !important; }
-      .form-data-row{ margin-bottom:2px !important; }
-      .form-label{ min-width:100px; font-size:10pt !important; }
-      .form-value{ font-size:10pt !important; }
-      .signature-area{ margin-top:420px !important; }
-      .signature-line{ font-size:10pt !important; }
-      .no-print{ display:none !important; }
     }
   </style>
 </head>
 <body>
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
-
     <div class="nav-links" id="navLinks">
       <a href="index.html">হোম</a>
       <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
@@ -481,26 +306,28 @@
       <a href="students.html">শিক্ষার্থী</a>
       <a href="results.html">ফলাফল</a>
       <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="galleries.html">গ্যালারি</a>
-      <a href="admission.html">ভর্তি</a>
+      <a href="gallery.html">গ্যালারি</a>
+      <a href="admission.html" class="active" aria-current="page">ভর্তি</a>
       <a href="advice.html">পরামর্শ</a>
 
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="../headteachers-list.html" role="menuitem" class="active" aria-current="page">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
         </div>
       </div>
       <a href="contact.html">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-      <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
     </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
   <!-- Back to Home Button -->
@@ -526,7 +353,7 @@
       <div class="step">
         <div class="step-number">৩</div>
         <h3>নিশ্চিতকরণ</h3>
-        <p>ভর্তি নিশ্চিত করার জন্য আপনাকে ইমেল বা এসএমএস পাঠানো হবে</p>
+        <p>ভর্তি নিশ্চিত করার জন্য আপনাকে কল বা এসএমএস পাঠানো হবে</p>
       </div>
     </div>
 
@@ -534,7 +361,7 @@
       <!-- ===== Form Column ===== -->
       <div class="form-wrapper">
         <div class="admission-form-container">
-          <h2 style="text-align:center;margin-bottom:30px;color:#113D43;">ভর্তি ফর্ম</h2>
+          <h2 style="text-align:center;margin-bottom:26px;color:#113D43;">ভর্তি ফর্ম</h2>
 
           <form id="admissionForm" novalidate>
             <!-- Student Information -->
@@ -557,7 +384,7 @@
                 <div class="form-group">
                   <label for="birthRegNo" class="required">জন্মনিবন্ধন নম্বর</label>
                   <input type="text" id="birthRegNo" name="birthRegNo" required />
-                  <div class="error" id="birthRegNoError">জন্মনিবন্ধন প্রয়োজন</div>
+                  <div class="error" id="birthRegNoError">জন্মনিবন্ধন নম্বর প্রয়োজন</div>
                 </div>
                 <div class="form-group">
                   <label for="birthDate" class="required">জন্ম তারিখ</label>
@@ -573,7 +400,7 @@
                     <option value="">নির্বাচন করুন</option>
                     <option value="male">পুরুষ</option>
                     <option value="female">মহিলা</option>
-                    <option value="other">হিজড়া</option>
+                    <option value="other">অন্যান্য</option>
                   </select>
                   <div class="error" id="genderError">লিঙ্গ নির্বাচন করুন</div>
                 </div>
@@ -592,15 +419,15 @@
                   <label for="class" class="required">যে শ্রেণিতে ভর্তি হতে ইচ্ছুক</label>
                   <select id="class" name="class" required>
                     <option value="">নির্বাচন করুন</option>
-                    <option value="play">৪+</option>
-                    <option value="nursery">৫+</option>
-                    <option value="1">১ম শ্রেণী</option>
-                    <option value="2">২য় শ্রেণী</option>
-                    <option value="3">৩য় শ্রেণী</option>
-                    <option value="4">৪র্থ শ্রেণী</option>
-                    <option value="5">৫ম শ্রেণী</option>
+                    <option value="4plus">৪+</option>
+                    <option value="5plus">৫+</option>
+                    <option value="1">১ম শ্রেণি</option>
+                    <option value="2">২য় শ্রেণি</option>
+                    <option value="3">৩য় শ্রেণি</option>
+                    <option value="4">৪র্থ শ্রেণি</option>
+                    <option value="5">৫ম শ্রেণি</option>
                   </select>
-                  <div class="error" id="classError">ক্লাস নির্বাচন করুন</div>
+                  <div class="error" id="classError">শ্রেণি নির্বাচন করুন</div>
                 </div>
                 <div class="form-group">
                   <label for="previousSchool">পূর্ববর্তী বিদ্যালয় (যদি থাকে)</label>
@@ -642,24 +469,24 @@
                 <div class="form-group">
                   <label for="fatherPhone" class="required">মোবাইল (পিতা)</label>
                   <input type="tel" id="fatherPhone" name="fatherPhone" required pattern="[0-9]{11}" />
-                  <div class="error" id="fatherPhoneError">সঠিক মোবাইল নম্বর দিন (11 ডিজিট)</div>
+                  <div class="error" id="fatherPhoneError">সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)</div>
                 </div>
                 <div class="form-group">
                   <label for="motherPhone" class="required">মোবাইল (মাতা)</label>
                   <input type="tel" id="motherPhone" name="motherPhone" required pattern="[0-9]{11}" />
-                  <div class="error" id="motherPhoneError">সঠিক মোবাইল নম্বর দিন (11 ডিজিট)</div>
+                  <div class="error" id="motherPhoneError">সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)</div>
                 </div>
               </div>
 
               <div class="form-row">
                 <div class="form-group">
-                  <label for="gurdian">অভিভাবকের নাম (যদি থাকে)</label>
-                  <input type="text" id="gurdian" name="gurdian" />
+                  <label for="guardian">অভিভাবকের নাম (যদি থাকে)</label>
+                  <input type="text" id="guardian" name="guardian" />
                 </div>
                 <div class="form-group">
-                  <label for="gurdianPhone">অভিভাবকের মোবাইল</label>
-                  <input type="tel" id="gurdianPhone" name="gurdianPhone" pattern="[0-9]{11}" />
-                  <div class="error" id="gurdianPhoneError">সঠিক মোবাইল নম্বর দিন (11 ডিজিট)</div>
+                  <label for="guardianPhone">অভিভাবকের মোবাইল</label>
+                  <input type="tel" id="guardianPhone" name="guardianPhone" pattern="[0-9]{11}" />
+                  <div class="error" id="guardianPhoneError">সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)</div>
                 </div>
               </div>
             </div>
@@ -683,7 +510,7 @@
                 <div class="form-group">
                   <label for="postCode" class="required">পোস্ট কোড</label>
                   <input type="text" id="postCode" name="postCode" required pattern="[0-9]{4}" />
-                  <div class="error" id="postCodeError">সঠিক পোস্ট কোড দিন (4 ডিজিট)</div>
+                  <div class="error" id="postCodeError">সঠিক পোস্ট কোড দিন (৪ ডিজিট)</div>
                 </div>
               </div>
             </div>
@@ -691,11 +518,11 @@
             <!-- Documents -->
             <div class="form-section">
               <h3>প্রয়োজনীয় কাগজপত্র</h3>
-              <p style="margin-bottom:15px">নিচের কাগজপত্রগুলো ভর্তির সময় জমা দিতে হবে:</p>
-              <ul style="margin-left:20px; margin-bottom:20px;">
+              <p style="margin-bottom:12px;">নিচের কাগজপত্রগুলো ভর্তির সময় জমা দিতে হবে:</p>
+              <ul>
                 <li>ছাত্র/ছাত্রীর স্কুলড্রেস পরিহিত ১ কপি পাসপোর্ট সাইজের ছবি</li>
                 <li>জন্ম নিবন্ধন সনদপত্রের ফটোকপি</li>
-                <li>পূর্ববর্তী ক্লাসের progress report (যদি থাকে)</li>
+                <li>পূর্ববর্তী শ্রেণির অগ্রগতি প্রতিবেদন (যদি থাকে)</li>
                 <li>পিতামাতার জাতীয় পরিচয়পত্রের ফটোকপি</li>
               </ul>
             </div>
@@ -704,288 +531,205 @@
               <button type="submit" class="submit-btn">আবেদন জমা দিন</button>
             </div>
 
-            <div class="success-message" id="successMessage">
-              <h3>আবেদন সফলভাবে জমা হয়েছে!</h3>
-              <p>আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব। ধন্যবাদ।</p>
+            <div class="success-message" id="successMessage" role="status" aria-live="polite">
+              <h3>আবেদন যাচাই সম্পন্ন হয়েছে!</h3>
+              <p>ফর্মের তথ্যগুলো সঠিক পাওয়া গেছে। চূড়ান্ত ভর্তির জন্য বিদ্যালয় অফিসে যোগাযোগ করুন।</p>
             </div>
           </form>
         </div>
-
-        <!-- Action Buttons -->
-        <div class="action-buttons no-print">
-          <button type="button" class="action-btn print-btn" id="printBtn">🖨️ প্রিন্ট</button>
-          <button type="button" class="action-btn download-btn" id="downloadBtn">📥 ডাউনলোড</button>
-          <button type="button" class="action-btn open-btn" id="openOtherBtn">📄 ভর্তি ফরম প্রিন্ট করুন</button>
-        </div>
       </div>
 
-      <!-- ===== Info Column ===== -->
+      <!-- ===== Info Sidebar ===== -->
       <aside class="info-wrapper">
-        <div class="info-item" id="contact">
-          <h4>যোগাযোগ</h4>
-          <p>সকাল ৯টা থেকে বিকেল ৪টা (রবিবার থেকে বৃহস্পতিবার)</p>
-          <p>প্রধান শিক্ষক</p>
-          <p><i class="fas fa-map-marker-alt" style="color:var(--primary); width:20px;"></i> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
-          <p>
-            <i class="fas fa-phone" style="color:var(--primary); width:20px;"></i>
-            <a href="tel:01716651946" style="color:inherit;">01716651946</a>
-          </p>
-          <p>
-            <i class="fas fa-envelope" style="color:var(--primary); width:20px;"></i>
-            <a href="mailto:ggps1929@gmail.com" style="color:inherit;">ggps1929@gmail.com</a>
-          </p>
-          <div class="btn-container">
-            <a class="btn btn-primary" href="tel:01716651946"><i class="fas fa-phone"></i> কল করুন</a>
-            <a class="btn btn-outline" href="mailto:ggps1929@gmail.com"><i class="fas fa-envelope"></i> ইমেইল</a>
-            <a class="btn btn-outline" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-          </div>
-        </div>
-
         <div class="info-item">
-          <h4>ভর্তির সময়সূচী</h4>
-          <p>ভর্তির আবেদন: ১লা নভেম্বর - ১৫ই ডিসেম্বর</p>
-          <p>লিখিত পরীক্ষা: ২০শে ডিসেম্বর</p>
-          <p>মৌখিক পরীক্ষা: ২২শে ডিসেম্বর</p>
-          <p>ফলাফল প্রকাশ: ২৪শে ডিসেম্বর</p>
+          <h4>যোগাযোগ ও সময়সূচী</h4>
+          <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
+          <p><strong>মোবাইল:</strong> <a href="tel:+8801716651946">+8801716651946</a></p>
+          <p><strong>ই-মেইল:</strong> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></p>
         </div>
-
         <div class="info-item">
-          <h4>ভর্তি ফি</h4>
-          <p>প্লে - ২য় শ্রেণি: ০০ টাকা</p>
-          <p>৩য় - ৫ম শ্রেণি: ০০ টাকা</p>
+          <h4>ভর্তির নোট</h4>
+          <ul>
+            <li>ভর্তি ফর্ম সম্পূর্ণ বিনামূল্যে।</li>
+            <li>জন্মনিবন্ধন ও NID কপি যাচাইসাপেক্ষে শ্রেণি নির্ধারণ করা হয়।</li>
+          </ul>
         </div>
       </aside>
     </div>
-
-    <!-- Print Modal -->
-    <div id="printModal" class="print-modal" aria-hidden="true" role="dialog" aria-labelledby="printTitle">
-      <div class="print-content">
-        <button type="button" class="close-modal" id="closeModal" aria-label="বন্ধ করুন">&times;</button>
-
-        <div class="print-section">
-          <header class="print-header">
-            <div class="header-container">
-              <div class="header-main">
-                <img src="school_image/school_logo.jpg" alt="School Logo" class="school-logo" />
-                <div class="school-info">
-                  <h2 id="printTitle">গয়হাট্টা সরকারি প্রাথমিক বিদ্যালয়</h2>
-                  <p>গ্রামঃ পারকুল, ডাকঘরঃ গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।<br />ইমেইল: ggps1929@gmail.com, ফোন: ০১৭১৮-৭২৪৪১৪</p>
-                </div>
-              </div>
-              <div class="print-datetime" id="printDateTime">প্রিন্টের সময়: </div>
-            </div>
-          </header>
-
-          <div class="print-body">
-            <h3>ভর্তি ফর্ম</h3>
-            <div id="printFormData" class="form-lines"></div>
-          </div>
-
-          <footer class="print-footer">
-            <div class="signature-area">
-              <div class="signature-box"><div class="signature-line">ছাত্র/ছাত্রীর স্বাক্ষর</div></div>
-              <div class="signature-box"><div class="signature-line">শ্রেণি শিক্ষকের স্বাক্ষর</div></div>
-              <div class="signature-box"><div class="signature-line">প্রধান শিক্ষকের স্বাক্ষর</div></div>
-            </div>
-          </footer>
-        </div>
-
-        <div class="action-buttons" style="justify-content:center; margin-top: 20px;">
-          <button type="button" class="action-btn print-btn" id="modalPrintBtn">🖨️ প্রিন্ট</button>
-          <button type="button" class="action-btn download-btn" id="modalCloseBtn">❌ বন্ধ করুন</button>
-        </div>
-      </div>
-    </div>
   </section>
 
+  <!-- Footer -->
+  <footer class="site-footer" aria-label="ফুটার">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
+          <div>
+            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+          </div>
+        </div>
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+      <p class="footer-dev">
+        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
+        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
+      </p>
+    </div>
+  </footer>
+
   <script>
-    // ===== Navbar logic =====
-    const navbar = document.getElementById('navbar');
-    const menuToggle = document.getElementById('menuToggle');
-    const dropdown = document.getElementById('dropdown');
-    const othersMenu = document.getElementById('othersMenu');
-    const navLinksContainer = document.getElementById('navLinks');
-    const navLinks = navLinksContainer.querySelectorAll('a');
-    const searchInput = document.getElementById('searchInput');
-    const searchBtn = document.getElementById('searchBtn');
+    "use strict";
 
-    function openMenu(){
-      navbar.classList.add('active');
-      menuToggle.textContent = '✖';
-      menuToggle.classList.add('rotated');
-      menuToggle.setAttribute('aria-expanded','true');
-    }
-    function closeMenu(){
-      navbar.classList.remove('active');
-      menuToggle.textContent = '☰';
-      menuToggle.classList.remove('rotated');
-      menuToggle.setAttribute('aria-expanded','false');
-      dropdown.classList.remove('active');
-      othersMenu.setAttribute('aria-expanded','false');
-    }
-    function toggleMenu(){ navbar.classList.contains('active') ? closeMenu() : openMenu(); }
-    menuToggle.addEventListener('click', (e)=>{ e.stopPropagation(); toggleMenu(); });
+    document.addEventListener("DOMContentLoaded", () => {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-    // Dropdown (mobile only)
-    function toggleDropdown(e){
-      if (window.innerWidth <= 768){
-        e.preventDefault();
+      const navbar = document.getElementById("navbar");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+      const dropdown = document.getElementById("dropdown");
+      const othersMenu = document.getElementById("othersMenu");
+      const searchInput = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const searchBtn = document.getElementById("searchBtn");
+
+      function closeNavMenu() {
+        navbar?.classList.remove("open", "menu-open", "active");
+        navLinks?.classList.remove("open");
+        menuToggle?.setAttribute("aria-expanded", "false");
+        if (menuToggle) menuToggle.textContent = "☰";
+        dropdown?.classList.remove("open", "active");
+        othersMenu?.setAttribute("aria-expanded", "false");
+      }
+
+      menuToggle?.addEventListener("click", (e) => {
         e.stopPropagation();
-        const willBeActive = !dropdown.classList.contains('active');
-        dropdown.classList.toggle('active');
-        othersMenu.setAttribute('aria-expanded', willBeActive ? 'true' : 'false');
-      }
-    }
-    othersMenu.addEventListener('click', toggleDropdown);
-    othersMenu.addEventListener('keydown', (e)=>{ if (e.key==='Enter' || e.key===' ') { e.preventDefault(); toggleDropdown(e); } });
-
-    // Close on link click (mobile)
-    navLinks.forEach(link=>{ link.addEventListener('click', ()=>{ if (window.innerWidth <= 768){ setTimeout(closeMenu, 300); } }); });
-
-    // Click outside to close (mobile)
-    document.addEventListener('click', (e)=>{ if (window.innerWidth <= 768 && !navbar.contains(e.target) && navbar.classList.contains('active')) closeMenu(); });
-
-    // Search
-    function handleSearch(){
-      const query = searchInput.value.trim();
-      if (query) alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`);
-      else alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।');
-    }
-    searchBtn.addEventListener('click', handleSearch);
-    searchInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') handleSearch(); });
-
-    // Smooth scroll (skip if no target)
-    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-      anchor.addEventListener('click', function(e){
-        const href = this.getAttribute('href');
-        if (!href || href === '#') return;
-        const targetId = href.substring(1);
-        const target = document.getElementById(targetId);
-        if (target){ e.preventDefault(); target.scrollIntoView({ behavior:'smooth', block:'start' }); }
+        const isOpen = navLinks?.classList.toggle("open");
+        navbar?.classList.toggle("menu-open", Boolean(isOpen));
+        menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
       });
-    });
 
-    // Navbar scroll effect
-    function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 50); }
-    window.addEventListener('scroll', onScroll);
-    window.addEventListener('resize', ()=>{
-      onScroll();
-      if (window.innerWidth > 768) closeMenu();
-    });
-    window.addEventListener('orientationchange', onScroll);
-    document.addEventListener('DOMContentLoaded', ()=>{ closeMenu(); onScroll(); });
+      function toggleDropdown(e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !dropdown?.classList.contains("open");
+          dropdown?.classList.toggle("open", willOpen);
+          dropdown?.classList.toggle("active", willOpen);
+          othersMenu?.setAttribute("aria-expanded", String(willOpen));
+        }
+      }
 
-    // ===== Admission Form & Print =====
-    const admissionForm = document.getElementById('admissionForm');
-    const successMessage = document.getElementById('successMessage');
-    const printBtn = document.getElementById('printBtn');
-    const downloadBtn = document.getElementById('downloadBtn');
-    const openOtherBtn = document.getElementById('openOtherBtn');
-    const printModal = document.getElementById('printModal');
-    const closeModal = document.getElementById('closeModal');
-    const modalPrintBtn = document.getElementById('modalPrintBtn');
-    const modalCloseBtn = document.getElementById('modalCloseBtn');
-    const printFormData = document.getElementById('printFormData');
-    const printDateTime = document.getElementById('printDateTime');
-
-    // Form validation
-    admissionForm.addEventListener('submit', function(e){
-      e.preventDefault();
-      let isValid = true;
-      const requiredFields = admissionForm.querySelectorAll('[required]');
-      requiredFields.forEach(field=>{
-        const val = (field.value || '').trim();
-        const err = document.getElementById(field.id + 'Error');
-        if(!val){ isValid = false; field.style.borderColor = '#e53935'; if(err) err.style.display = 'block'; }
-        else { field.style.borderColor = '#C8E6C9'; if(err) err.style.display = 'none'; }
+      othersMenu?.addEventListener("click", toggleDropdown);
+      othersMenu?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") toggleDropdown(e);
       });
-      if(isValid){
-        successMessage.style.display = 'block';
-        successMessage.scrollIntoView({ behavior:'smooth' });
-        setTimeout(()=>{ admissionForm.reset(); successMessage.style.display='none'; }, 5000);
+
+      document.addEventListener("click", (e) => {
+        if (!navbar?.contains(e.target)) closeNavMenu();
+      });
+
+      function syncClearSearchBtn() {
+        if (!searchInput || !clearSearchBtn) return;
+        clearSearchBtn.hidden = searchInput.value.trim().length === 0;
       }
-    });
 
-    // Labels
-    function labels(k){
-      return {
-        studentNameBn:'ছাত্র/ছাত্রীর নাম (বাংলায়)',
-        studentNameEn:'ছাত্র/ছাত্রীর নাম (ইংরেজিতে)',
-        birthRegNo:'জন্মনিবন্ধন নম্বর',
-        birthDate:'জন্ম তারিখ',
-        gender:'লিঙ্গ',
-        bloodGroup:'রক্তের গ্রুপ',
-        class:'ভর্তি ক্লাস',
-        previousSchool:'পূর্ববর্তী বিদ্যালয়',
-        fatherName:'পিতার নাম',
-        motherName:'মাতার নাম',
-        fatherNid:'পিতার NID',
-        motherNid:'মাতার NID',
-        fatherPhone:'পিতার মোবাইল',
-        motherPhone:'মাতার মোবাইল',
-        gurdian:'অভিভাবকের নাম',
-        gurdianPhone:'অভিভাবকের মোবাইল',
-        address:'ঠিকানা',
-        district:'জেলা',
-        postCode:'পোস্ট কোড'
-      }[k] || k;
-    }
-
-    function mapVal(k, v){
-      if(k==='gender') return v==='male' ? 'পুরুষ' : v==='female' ? 'মহিলা' : v==='other' ? 'অন্যান্য' : '';
-      if(k==='class'){
-        const m = { play:'৪+', nursery:'৫+', 1:'১ম শ্রেণী', 2:'২য় শ্রেণী', 3:'৩য় শ্রেণী', 4:'৪র্থ শ্রেণী', 5:'৫ম শ্রেণী', 6:'৬ষ্ঠ শ্রেণী', 7:'৭ম শ্রেণী', 8:'৮ম শ্রেণী', 9:'৯ম শ্রেণী', 10:'১০ম শ্রেণী' };
-        return m[v] || '';
+      function handleSearch() {
+        const query = (searchInput?.value ?? "").trim();
+        if (!query) {
+          searchInput?.focus();
+          return;
+        }
+        window.location.href = `admission.html?q=${encodeURIComponent(query)}`;
       }
-      if(k==='bloodGroup' && !v) return 'নাই';
-      if((k==='previousSchool'||k==='gurdian'||k==='gurdianPhone') && !v) return 'নাই';
-      return v || '';
-    }
 
-    function buildPrintHTML(data){
-      const order = ['studentNameBn','studentNameEn','birthRegNo','birthDate','gender','bloodGroup','class','previousSchool','fatherName','motherName','fatherNid','motherNid','fatherPhone','motherPhone','gurdian','gurdianPhone','district','postCode','address'];
-      return order.map(k=>{
-        const isFull = k === 'address';
-        const cls = isFull ? 'form-data-row full-width' : 'form-data-row';
-        return `<div class="${cls}"><span class="form-label">${labels(k)}</span><span class="form-value">${mapVal(k, data[k])}</span></div>`;
-      }).join('');
-    }
-
-    function setPrintDateTime(){
-      const now = new Date();
-      try {
-        const opts = { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false };
-        const bn = now.toLocaleString('bn-BD', opts);
-        printDateTime.textContent = 'প্রিন্টের তারিখ ও সময়: ' + bn;
-      } catch { printDateTime.textContent = 'প্রিন্টের তারিখ ও সময়: ' + now.toLocaleString(); }
-    }
-
-    // Open print preview
-    printBtn.addEventListener('click', ()=>{
-      const formData = {};
-      Array.from(admissionForm.elements).forEach(el=>{
-        if(el.name && el.type !== 'submit'){
-          if((el.type==='checkbox' || el.type==='radio')){ if(el.checked) formData[el.name] = el.value; }
-          else { formData[el.name] = el.value; }
+      searchInput?.addEventListener("input", syncClearSearchBtn);
+      searchBtn?.addEventListener("click", handleSearch);
+      searchInput?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleSearch();
         }
       });
-      printFormData.innerHTML = buildPrintHTML(formData);
-      setPrintDateTime();
-      printModal.style.display = 'block';
-      printModal.setAttribute('aria-hidden', 'false');
+      clearSearchBtn?.addEventListener("click", () => {
+        if (!searchInput) return;
+        searchInput.value = "";
+        syncClearSearchBtn();
+        searchInput.focus();
+      });
+
+      function syncScrollState() {
+        navbar?.classList.toggle("scrolled", window.scrollY > 50);
+      }
+
+      window.addEventListener("scroll", syncScrollState);
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 768) closeNavMenu();
+        syncScrollState();
+      });
+      syncScrollState();
+
+      // Form validation
+      const form = document.getElementById("admissionForm");
+      const successMsg = document.getElementById("successMessage");
+
+      form?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let allValid = true;
+        const fields = form.querySelectorAll("input, select, textarea");
+
+        fields.forEach((field) => {
+          const errorEl = document.getElementById(`${field.id}Error`);
+          const val = field.value.trim();
+          let valid = true;
+
+          if (field.hasAttribute("required") && !val) valid = false;
+          if (valid && field.hasAttribute("pattern") && val) {
+            const regex = new RegExp(`^${field.getAttribute("pattern")}$`);
+            if (!regex.test(val)) valid = false;
+          }
+
+          field.classList.toggle("is-invalid", !valid);
+          if (errorEl) errorEl.classList.toggle("show", !valid);
+          if (!valid) allValid = false;
+        });
+
+        if (successMsg) successMsg.classList.toggle("show", allValid);
+        if (!allValid) {
+          form.querySelector(".is-invalid")?.focus();
+        }
+      });
     });
-
-    // Modal controls
-    closeModal.addEventListener('click', ()=>{ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); });
-    modalCloseBtn.addEventListener('click', ()=>{ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); });
-    window.addEventListener('click', (e)=>{ if(e.target === printModal){ printModal.style.display='none'; printModal.setAttribute('aria-hidden','true'); } });
-
-    // Print from modal
-    modalPrintBtn.addEventListener('click', ()=>{ setPrintDateTime(); window.print(); });
-
-    // Placeholders
-    downloadBtn.addEventListener('click', ()=>{ alert('ডাউনলোড বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।'); });
-    openOtherBtn.addEventListener('click', ()=>{ alert('অন্যান্য ফাইল খোলার বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।'); });
   </script>
 </body>
 </html>

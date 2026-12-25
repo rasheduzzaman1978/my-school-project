@@ -9,66 +9,70 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <link rel="stylesheet" href="school-site/css/base.css" />
   <link rel="stylesheet" href="school-site/css/layout.css" />
   <link rel="stylesheet" href="school-site/css/sections.css" />
 
-<style>
-/* ছোট স্ক্রিনে স্লাইডার ছবির উপর লোগো + নাম */
-.mobile-school-badge{
-  display:none;
-}
-@media (max-width:768px){
-  .slider{
-    position:relative;
-    overflow:hidden;
-  }
-  .mobile-school-badge{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    position:absolute;
-    top:8px;
-    left:8px;
-    right:8px;
-    z-index:5;
-    /* background:rgba(0,0,0,0.45); */
-    /* border:1px solid rgba(255,255,255,0.25); */
-    border-radius:10px;
-    padding:6px 10px;
-    pointer-events:none;
-  }
-  .mobile-school-badge img{
-    width:44px;
-    height:44px;
-    flex:0 0 auto;
-    object-fit:contain;
-    background:#fff;
-    border-radius:50%;
-    padding:2px;
-  }
-  .mobile-school-badge span{
-    flex:1 1 auto;
-    min-width:0;
-    color:#fff;
-    font-weight:700;
-    font-size:14px;
-    line-height:1.4;
-    text-shadow:0 1px 3px rgba(0,0,0,0.7);
-  }
-}
-@media (max-width:400px){
-  .mobile-school-badge span{
-    font-size:13px;
-  }
-  .mobile-school-badge img{
-    width:38px;
-    height:38px;
-  }
-}
-</style>
+  <style>
+    /* ছোট স্ক্রিনে স্লাইডার ছবির উপর লোগো + নাম */
+    .mobile-school-badge {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .slider {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mobile-school-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        right: 8px;
+        z-index: 5;
+        border-radius: 10px;
+        padding: 6px 10px;
+        pointer-events: none;
+      }
+
+      .mobile-school-badge img {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        object-fit: contain;
+        background: #fff;
+        border-radius: 50%;
+        padding: 2px;
+      }
+
+      .mobile-school-badge span {
+        flex: 1 1 auto;
+        min-width: 0;
+        color: #fff;
+        font-weight: 700;
+        font-size: 16px;
+        line-height: 1.35;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .mobile-school-badge span {
+        font-size: 14px;
+      }
+
+      .mobile-school-badge img {
+        width: 38px;
+        height: 38px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -95,7 +99,7 @@
       <a href="students.html">শিক্ষার্থী</a>
       <a href="results.html">ফলাফল</a>
       <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="galleries.html">গ্যালারি</a>
+      <a href="gallery.html">গ্যালারি</a>
       <a href="admission.html">ভর্তি</a>
       <a href="advice.html">পরামর্শ</a>
 
@@ -111,14 +115,14 @@
     </div>
 
     <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" />
+      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" autocomplete="off" />
       <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
     </div>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
 
-   <!-- Notice Marquee -->
+  <!-- Notice Marquee -->
   <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
     <div class="notice-label">
       <span class="pulse-dot" aria-hidden="true"></span>
@@ -126,41 +130,33 @@
     </div>
     <div class="notice-viewport">
       <div class="notice-track" id="noticeTrack">
-          <span class="notice-item">
-        📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।
-      </span>
-
-      <span class="notice-item">
-        📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।
-      </span>
-
-<span class="notice-item">
-  📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।
-</span>
-
-<span class="notice-item">
-  📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।
-</span>
-
-<span class="notice-item">
-  📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।
-</span>
-
-<span class="notice-item">
-  📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।
-</span>
-
-<span class="notice-item">
-  📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।
-</span>
-
-<span class="notice-item">
-  📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।
-</span>
-
-<span class="notice-item">
-  📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।
-</span>
+        <span class="notice-item">
+          📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।
+        </span>
+        <span class="notice-item">
+          📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।
+        </span>
+        <span class="notice-item">
+          📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।
+        </span>
+        <span class="notice-item">
+          📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।
+        </span>
+        <span class="notice-item">
+          📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।
+        </span>
+        <span class="notice-item">
+          📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।
+        </span>
+        <span class="notice-item">
+          📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।
+        </span>
+        <span class="notice-item">
+          📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।
+        </span>
+        <span class="notice-item">
+          📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।
+        </span>
       </div>
     </div>
   </div>
@@ -173,7 +169,7 @@
         <div class="slider" aria-label="বিদ্যালয়ের ছবির স্লাইডার">
           <div class="mobile-school-badge" aria-hidden="true">
             <img src="school_image/school-logo.png" alt="" />
-            <span style="font-size: 20px;">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
+            <span>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
           </div>
           <div class="slides">
             <img src="school_image/img1.1.jpg" width="1000" height="500" alt="স্লাইড ১" class="active" />
@@ -196,11 +192,9 @@
           </div>
           <div class="principal-text">
             <h3>📝 প্রধান শিক্ষকের বার্তা</h3>
-            <p style="text-align: justify;">প্রিয় শিক্ষার্থীবৃন্দ, সম্মানিত অভিভাবক ও অতিথিবৃন্দ,
-              গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ে আপনাদের আন্তরিক
-              স্বাগতম। শিক্ষা কেবল জ্ঞানার্জনের নাম নয়—এটি শৃঙ্খলা,
-              নৈতিকতা ও মানবিকতার মূল চাবিকাঠি। আমাদের লক্ষ্য প্রতিটি
-              শিশুর অন্তর্নিহিত সৃজনশীলতা ও সম্ভাবনার পূর্ণ বিকাশ।</p>
+            <p class="principal-body">
+              প্রিয় শিক্ষার্থীবৃন্দ, সম্মানিত অভিভাবক ও অতিথিবৃন্দ, গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ে আপনাদের আন্তরিক স্বাগতম। শিক্ষা কেবল জ্ঞানার্জনের নাম নয়—এটি শৃঙ্খলা, নৈতিকতা ও মানবিকতার মূল চাবিকাঠি। আমাদের লক্ষ্য প্রতিটি শিশুর অন্তর্নিহিত সৃজনশীলতা ও সম্ভাবনার পূর্ণ বিকাশ।
+            </p>
             <p class="principal-sign">-- মোঃ রাশেদুজ্জামান, প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
           </div>
         </div>
@@ -223,9 +217,9 @@
         <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
         <p><strong>মোবাইল:</strong> +8801716651946</p>
         <div class="contact-actions">
-          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
-          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
-          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল</a>
+          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
+          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
         </div>
       </div>
 
@@ -240,14 +234,14 @@
         </ul>
       </div>
 
-      <button id="feedbackBtn">💬 মতামত দিন</button>
+      <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
     </aside>
   </div>
 
   <!-- Back to Top & Feedback Modal -->
-  <button id="backToTop" aria-label="উপরে যান">↑</button>
-  <div class="feedback-form" id="feedbackForm">
-    <h3>আপনার মতামত দিন</h3>
+  <button type="button" id="backToTop" aria-label="উপরে যান">↑</button>
+  <div class="feedback-form" id="feedbackForm" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <h3 id="feedbackTitle">আপনার মতামত দিন</h3>
     <form>
       <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
       <div class="feedback-actions">
@@ -257,11 +251,52 @@
     </form>
   </div>
 
-  <footer class="footer">
-    <p>&copy; <span id="currentYear"></span> Goyhatta MGPS, All rights reserved.</p>
-    <p class="tooltip">Developer: <em>Md. Rasheduzzaman</em>
-      <span class="tooltiptext">প্রধান শিক্ষক (ভারপ্রাপ্ত), গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</span>
-    </p>
+  <!-- Footer -->
+  <footer class="site-footer" aria-label="ফুটার">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
+          <div>
+            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+          </div>
+        </div>
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+      <p class="footer-dev">
+        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
+        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
+      </p>
+    </div>
   </footer>
 
   <script src="school-site/js/index.js"></script>

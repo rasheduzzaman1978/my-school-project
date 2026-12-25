@@ -10,12 +10,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="school-site/css/base.css" />
   <link rel="stylesheet" href="school-site/css/layout.css" />
-  <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css?v=2" />
 
   <style>
     .teachers-summary {
@@ -116,6 +116,44 @@
     .teacher-link:hover {
       background: #4CAF50;
       color: #fff;
+    }
+
+    /* Responsive navbar override for mobile */
+    @media (max-width: 768px) {
+      .nav_bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .menu-toggle {
+        order: 1;
+        margin-left: auto;
+      }
+      .nav-links {
+        order: 2;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-links.open > a,
+      .nav-links.open > .dropdown {
+        width: 100%;
+        max-width: 340px;
+        margin: 0 auto;
+        text-align: center;
+      }
+      .search-box {
+        display: none;
+        order: 3;
+        width: 100%;
+        max-width: 340px;
+        margin: 4px auto 0;
+      }
+      .nav_bar.active .search-box {
+        display: flex;
+      }
     }
 
     /* Stylish Bottom Action Buttons */
@@ -239,7 +277,7 @@
           <div class="teachers-stats">
             <p><strong>পদসংখ্যাঃ</strong> ১০ জন</p>
             <p><strong>শূন্যপদঃ</strong> ১ জন (প্রধান শিক্ষক)</p>
-            <p id="teachersSummaryText"><strong>দেখানো হচ্ছেঃ</strong> ৯ জন (সবাই)</p>
+            <p id="teachersSummaryText"><strong>দেখানো হচ্ছেঃ</strong> ১০ জন (সবাই)</p>
           </div>
           <div class="teachers-filter" role="group" aria-label="পদবি অনুযায়ী ফিল্টার">
             <button type="button" class="filter-chip active" data-role="all">সবাই</button>
@@ -360,9 +398,9 @@
         <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
         <p><strong>মোবাইল:</strong> +8801716651946</p>
         <div class="contact-actions">
-          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
-          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
-          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল</a>
+          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
+          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
         </div>
       </div>
 
@@ -377,12 +415,12 @@
         </ul>
       </div>
 
-      <button id="feedbackBtn">💬 মতামত দিন</button>
+      <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
     </aside>
   </div>
 
   <!-- ===== Back to Top & Feedback Modal ===== -->
-  <button id="backToTop" aria-label="উপরে যান">↑</button>
+  <button type="button" id="backToTop" aria-label="উপরে যান">↑</button>
   <div class="feedback-form" id="feedbackForm">
     <h3>আপনার মতামত দিন</h3>
     <form>
@@ -395,16 +433,61 @@
   </div>
 
   <!-- ===== Footer ===== -->
-  <footer class="footer">
-    <p>&copy; <span id="currentYear"></span> Goyhatta MGPS, All rights reserved.</p>
-    <p class="tooltip">Developer: <em>Md. Rasheduzzaman</em>
-      <span class="tooltiptext">প্রধান শিক্ষক (ভারপ্রাপ্ত), গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</span>
-    </p>
+  <footer class="site-footer" aria-label="ফুটার">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
+          <div>
+            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+          </div>
+        </div>
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul>
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+      <p class="footer-dev">
+        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
+        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
+      </p>
+    </div>
   </footer>
 
   <script type="module" src="js/index.js"></script>
   <script>
     (function () {
+      "use strict";
+
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
       const navbar = document.getElementById('navbar');
       const menuToggle = document.getElementById('menuToggle');
       const navLinks = document.getElementById('navLinks');
@@ -414,6 +497,7 @@
       function setMenuState(open) {
         if (!navbar || !menuToggle) return;
         navbar.classList.toggle('active', open);
+        navLinks?.classList.toggle('open', open);
         menuToggle.setAttribute('aria-expanded', String(open));
         menuToggle.textContent = open ? '✕' : '☰';
       }
@@ -434,6 +518,7 @@
         e.preventDefault();
         e.stopPropagation();
         const open = dropdown?.classList.toggle('active');
+        dropdown?.classList.toggle('open', Boolean(open));
         othersMenu.setAttribute('aria-expanded', String(Boolean(open)));
       });
 
@@ -447,7 +532,7 @@
       document.addEventListener('click', (e) => {
         if (navbar && !navbar.contains(e.target)) {
           setMenuState(false);
-          dropdown?.classList.remove('active');
+          dropdown?.classList.remove('active', 'open');
           othersMenu?.setAttribute('aria-expanded', 'false');
         }
       });
@@ -455,7 +540,7 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           setMenuState(false);
-          dropdown?.classList.remove('active');
+          dropdown?.classList.remove('active', 'open');
           othersMenu?.setAttribute('aria-expanded', 'false');
         }
       });
@@ -464,6 +549,7 @@
       const cards = document.querySelectorAll('.teacher-card');
       const input = document.getElementById('searchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
+      const searchBtn = document.getElementById('searchBtn');
       const searchStatus = document.getElementById('searchStatus');
       const summaryText = document.getElementById('teachersSummaryText');
       let activeRole = 'all';
@@ -513,7 +599,15 @@
       });
 
       input?.addEventListener('input', filterTeachers);
+      input?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          filterTeachers();
+        }
+      });
+      searchBtn?.addEventListener('click', filterTeachers);
       clearBtn?.addEventListener('click', () => {
+        if (!input) return;
         input.value = '';
         filterTeachers();
         input.focus();
@@ -522,7 +616,11 @@
       const track = document.getElementById('noticeTrack');
       if (track && !track.dataset.cloned) {
         track.dataset.cloned = 'true';
-        track.innerHTML += track.innerHTML;
+        Array.from(track.children).forEach((item) => {
+          const clone = item.cloneNode(true);
+          clone.setAttribute('aria-hidden', 'true');
+          track.appendChild(clone);
+        });
       }
 
       filterTeachers();
