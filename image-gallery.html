@@ -11,7 +11,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="school-site/css/sections.css?v=2">
+  
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
 
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -264,19 +267,34 @@
 </head>
 <body>
 
+  <!-- Header -->
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
+      </div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
+  
   <!-- Navbar -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="index.html">হোম</a>
-      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
-      <a href="teachers.html">শিক্ষক</a>
-      <a href="students.html">শিক্ষার্থী</a>
-      <a href="results.html">ফলাফল</a>
-      <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="gallery.html" class="active" aria-current="page">গ্যালারি</a>
-      <a href="admission.html">ভর্তি</a>
-      <a href="advice.html">পরামর্শ</a>
+      <a href="index.html#school-info">বিদ্যালয়ের তথ্য</a>
+      <a href="index.html#teachers">শিক্ষক</a>
+      <a href="index.html#students">শিক্ষার্থী</a>
+      <a href="index.html#results">ফলাফল</a>
+      <a href="index.html#notices">নোটিশ বোর্ড</a>
+      <a href="index.html#gallery" class="active">গ্যালারি</a>
+      <a href="index.html#admission">ভর্তি</a>
+      <a href="index.html#advice">পরামর্শ</a>
 
+      <!-- Dropdown -->
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
@@ -286,12 +304,12 @@
         </div>
       </div>
 
-      <a href="contact.html">যোগাযোগ</a>
+      <a href="index.html#contact">যোগাযোগ</a>
     </div>
 
     <div class="search-box">
       <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
       <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
     </div>
 
@@ -308,7 +326,7 @@
         <a href="pre-primary-image-gallery.html">শিশু-শ্রেণি ও শিক্ষার্থীবৃন্দ</a>
         <a href="ex-five-student-teachers.html">বিভিন্ন সালে ৫ম শ্রেণির বিদায়ী শিক্ষার্থীবৃন্দ</a>
         <a href="meritorious-student-image.html">কৃতি শিক্ষার্থীদের ছবি</a>
-        <a href="different-occasion-image.html" target="_blank" rel="noopener">বিভিন্ন অনুষ্ঠানের ছবি</a>
+        <a href="different-occasion-image.html">বিভিন্ন অনুষ্ঠানের ছবি</a>
       </div>
     </div>
   </section>
