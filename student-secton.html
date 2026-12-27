@@ -3,487 +3,556 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon" />
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-  <title>students-section</title>
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
+  <title>শিক্ষার্থীদের তথ্য | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis" />
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
   <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
 
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{
-      font-family:"Noto Sans Bengali",Arial,sans-serif;
-      background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
-      min-height:100vh; line-height:1.6; color:#113D43;
+    body {
+      background: linear-gradient(135deg, #F0F2BD 0%, #B8CFCE 100%);
+      min-height: 100vh;
     }
 
-/* =============== NAVBAR (FIXED) =============== */
-.nav_bar{
-  display:flex; align-items:center; justify-content:space-between;
-  background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-  padding:0 20px; position:sticky; top:0; z-index:1000;
-  box-shadow:0 4px 15px rgba(0,0,0,.1); backdrop-filter:blur(10px);
-  transition:all .3s ease; animation:fadeInUp .6s ease-out;
-  flex-wrap: wrap;
-}
-.nav_bar::before{content:''; position:absolute; inset:0; background:rgba(255,255,255,.1); backdrop-filter:blur(5px); z-index:-1}
-
-.nav-links{
-  display:flex; align-items:center; gap:10px; flex-wrap:wrap; position:relative;
-  justify-content:flex-start; flex: 1 1 auto; min-width: 320px;
-}
-.nav_bar a{
-  color:#113D43;
-  font-size: clamp(14px, 1vw, 16px);
-  font-weight:500;
-  padding:12px 16px;
-  text-decoration:none;
-  transition:all .3s cubic-bezier(.4,0,.2,1);
-  white-space:nowrap; border-radius:8px; position:relative; overflow:hidden;
-}
-.nav_bar a::before{content:''; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); transition:left .5s ease}
-.nav_bar a:hover::before{left:100%}
-.nav_bar a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none; box-shadow:0 4px 12px rgba(76,175,80,.25)}
-.nav_bar a:active{transform:translateY(0)}
-
-/* Dropdown */
-.dropdown{position:relative; display:inline-block}
-.dropdown > a{cursor:pointer}
-.dropdown-content{
-  display:none; position:absolute; background:linear-gradient(135deg,#E8F5E9 0%,#C8E6C9 100%);
-  min-width:200px; box-shadow:0 8px 16px rgba(0,0,0,.2); border-radius:8px; z-index:1001; overflow:hidden; transform:translateY(10px);
-  opacity:0; transition:all .3s ease;
-}
-.dropdown-content a{display:block; padding:12px 16px; font-size:16px; color:#113D43; text-decoration:none; transition:all .3s ease}
-.dropdown-content a:hover{background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; transform:none}
-
-/* Desktop hover */
-@media (min-width:769px){
-  .dropdown:hover .dropdown-content{display:block; transform:translateY(0); opacity:1}
-  .nav_bar a{display:inline-flex; align-items:center; height:48px; will-change:transform}
-}
-
-/* Search Box */
-.search-box{
-  display:flex; align-items:center; background:#fff; border-radius:25px; overflow:hidden;
-  box-shadow:0 3px 10px rgba(0,0,0,.1); transition:all .3s ease;
-  position: static;
-  margin-left: auto;
-  flex-shrink: 0;
-}
-.search-box:focus-within{transform:scale(1.02); box-shadow:0 5px 20px rgba(0,0,0,.15)}
-.search-box input{
-  padding:8px 16px; border:none; font-size:15px; outline:none; background:transparent;
-  width: 140px;
-  font-family:inherit
-}
-.search-box input::placeholder{color:#999}
-.search-box button{padding:8px 13px; border:none; background:linear-gradient(135deg,#FEA405,#FF9800); color:#fff; cursor:pointer; font-size:16px; transition:all .3s ease; display:flex; align-items:center; justify-content:center}
-.search-box button:hover{background:linear-gradient(135deg,#FF9800,#F57C00); transform:scale(1.05)}
-
-/* Hamburger */
-.menu-toggle{display:none; font-size:24px; color:#386641; cursor:pointer; padding:8px; border-radius:8px; transition:all .3s ease; background:rgba(255,255,255,.1); border:none}
-.menu-toggle:hover{background:rgba(255,255,255,.2); transform:scale(1.1)}
-.menu-toggle.rotated{transform:rotate(180deg); transition:transform .3s ease}
-
-/* Scroll effect */
-.nav_bar.scrolled{background:rgba(221,246,210,.95); backdrop-filter:blur(15px)}
-
-/* =============== RESPONSIVE (DESKTOP DOWN) =============== */
-@media (max-width: 1200px){
-  .search-box input{ width: min(22rem, 34vw); }
-}
-@media (max-width: 1024px){
-  .nav_bar a{ font-size: 15px; padding:10px 12px; }
-  .dropdown-content{ min-width:180px; }
-  .search-box input{ width: min(18rem, 40vw); }
-}
-
-@media (max-width:768px){
-  .header_container{display:none;}
-
-  .nav_bar{flex-direction:column; align-items:center; padding:15px 20px 0; justify-content:center}
-  .menu-toggle{display:block; position:absolute; top:15px; right:20px}
-
-  .nav-links{
-    flex-direction:column; width:100%; max-height:0; overflow:hidden; transition:max-height .5s ease-out; align-items:center
-  }
-  .nav_bar.active .nav-links{max-height:850px;padding-bottom:5px}
-
-  .nav_bar a{
-    display:block;width:80%;text-align:center;padding:8px;margin:3px auto;border-radius:10px;
-    background:rgba(255,255,255,.1);backdrop-filter:blur(5px);
-    transform:translateX(-100px);opacity:0;transition:all .4s cubic-bezier(.4,0,.2,1)
-  }
-  .nav_bar.active a{transform:translateX(0);opacity:1}
-
-  .dropdown{width:80%}
-  .dropdown-content{
-    position:static;display:none;width:100%;box-shadow:none;background:rgba(255,255,255,.1);
-    margin:5px 0;border-radius:8px;transform:none;opacity:1;transition:none
-  }
-  .dropdown.active .dropdown-content{display:block}
-  .dropdown-content a{text-align:center;font-size:15px}
-
-  .search-box{
-    position:static;right:auto;top:auto;
-    width:80%;margin:15px 0 10px;
-    opacity:0;transform:translateY(-20px);
-    transition:all .3s ease;
-  }
-  .nav_bar.active .search-box{
-    opacity:1;transform:translateY(0);transition-delay:.5s;
-  }
-
-  .search-box input{width:100%}
-
-  .main-content{flex-direction:column}
-  .left-panel{border-right:none;border-bottom:1px solid #dee2e6}
-}
-
-@media (prefers-reduced-motion:reduce){
-  .nav_bar a,.dropdown-content,.search-box,.menu-toggle{transition:none!important}
-}
+    #students [hidden] { display: none !important; }
 
     /* ===== Students Section ===== */
-    #students{max-width:1200px;margin:16px auto;background:#fff;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);overflow:hidden}
-    #students .header{background:transparent;padding:24px 20px 10px}
-    #students .header h1{
-      font-size:32px;font-weight:700;color:#1a4b5f;background:linear-gradient(to right,#eaf6ff,#fff);
-      border-bottom:3px solid #3498db;border-radius:8px;padding:12px 16px;text-align:center;
-      box-shadow:0 3px 10px rgba(0,0,0,.06);text-shadow:1px 1px 2px rgba(0,0,0,.1)
+    #students {
+      max-width: 1200px;
+      margin: 24px auto;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .15);
+      overflow: hidden;
+      font-family: "Noto Sans Bengali", Arial, sans-serif;
+      color: #113D43;
+      line-height: 1.6;
+    }
+    #students .students-header { padding: 24px 20px 10px; }
+    #students .students-header h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      color: #1a4b5f;
+      background: linear-gradient(to right, #eaf6ff, #fff);
+      border-bottom: 3px solid #3498db;
+      border-radius: 8px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, .06);
     }
 
-    .main-content{display:flex;min-height:600px}
-    .left-panel{flex:1;padding:30px;background:#f8f9fa;border-right:1px solid #dee2e6}
-    .right-panel{flex:1;padding:30px;background:#fff;position:relative;z-index:10}
+    #students .students-layout { display: flex; min-height: 600px; }
+    #students .left-panel { flex: 1; padding: 30px; background: #f8f9fa; border-right: 1px solid #dee2e6; }
+    #students .right-panel { flex: 1; padding: 30px; background: #fff; }
 
-    .school-info{text-align:center;margin-bottom:30px}
-    .school-name{font-size:24px;font-weight:bold;color:#2a5298;margin-bottom:5px}
-    .school-address{font-size:16px;color:#666;margin-bottom:20px}
-    .title-underline{font-size:18px;font-weight:bold;color:#333;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #2a5298}
-
-    table{width:100%;border-collapse:collapse;margin-top:20px;box-shadow:0 2px 10px rgba(0,0,0,0.1);border-radius:8px;overflow:hidden}
-    th{background:linear-gradient(135deg,#2a5298,#1e3c72);color:#fff;padding:15px;text-align:center;font-weight:700;font-size:16px}
-    td{padding:12px 15px;text-align:center;border-bottom:1px solid #eee;font-size:15px}
-    tr:nth-child(even){background-color:#f8f9fa}
-    tr:hover{background-color:#e3f2fd;transition:background-color .3s}
-    .total-row{background:linear-gradient(135deg,#4CAF50,#45a049)!important;color:#fff!important;font-weight:bold}
-    .total-row td{border:none;font-size:16px}
-
-    .right-panel h2{color:#2a5298;font-size:24px;margin-bottom:25px;text-align:center;padding-bottom:10px;border-bottom:2px solid #2a5298}
-    .summary-info{background:linear-gradient(135deg,#4CAF50,#45a049);color:#fff;padding:15px;border-radius:8px;margin-bottom:20px;text-align:center;font-weight:700}
-
-    /* Class dropdowns + Tooltip */
-    .students_class-dropdown{margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,.1);border-radius:8px;overflow:visible;position:relative;transition:transform .3s}
-    .students_class-dropdown:hover{transform:translateY(-2px)}
-    .students_dropbtn{background:linear-gradient(135deg,#2a5298,#1e3c72);color:#fff;padding:15px 20px;font-size:16px;border:none;cursor:pointer;width:100%;text-align:left;display:flex;align-items:center}
-    .students_dropbtn:hover{background:linear-gradient(135deg,#1e3c72,#2a5298)}
-    .students_dropbtn .material-icons{margin-right:10px}
-    .students_dropdown-content{display:none;background:#f9f9f9;min-width:100%;box-shadow:0 8px 16px rgba(0,0,0,.2);position:relative;z-index:100}
-    .students_dropdown-content a{color:#333;padding:12px 20px;text-decoration:none;display:flex;align-items:center;border-bottom:1px solid #eee;position:relative}
-    .students_dropdown-content a:hover{background:#e3f2fd}
-    .students_dropdown-content a .material-icons{margin-right:10px;color:#2a5298}
-    .students_class-dropdown:hover .students_dropdown-content{display:block}
-
-    .branch-tooltip-text{
-      visibility:hidden;opacity:0;background:linear-gradient(135deg,#333,#555);color:#fff;text-align:center;border-radius:12px;
-      padding:10px 14px;position:absolute;z-index:3000;bottom:120%;left:50%;transform:translateX(-50%);transition:all .3s ease;white-space:nowrap
+    #students .school-info { text-align: center; margin-bottom: 30px; }
+    #students .school-name { font-size: 24px; font-weight: 700; color: #2a5298; margin-bottom: 5px; }
+    #students .school-address { font-size: 16px; color: #666; margin-bottom: 20px; }
+    #students .title-underline {
+      font-size: 18px; font-weight: 700; color: #333;
+      margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #2a5298;
     }
-    .branch-tooltip-text::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border-width:6px;border-style:solid;border-color:#333 transparent transparent transparent}
-    .students_dropdown-content a:hover .branch-tooltip-text{visibility:visible;opacity:1;bottom:130%}
 
-    /* Back to Home */
-    .back-home{
-      position:fixed;right:18px;bottom:18px;
-      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;text-decoration:none;
-      background:linear-gradient(135deg,#4CAF50,#45a049);color:#fff;font-weight:700;box-shadow:0 6px 18px rgba(76,175,80,.28);z-index:940
+    #students table {
+      width: 100%; border-collapse: collapse; margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, .1); border-radius: 8px; overflow: hidden;
     }
-    .back-home:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(76,175,80,.35)}
+    #students th {
+      background: linear-gradient(135deg, #2a5298, #1e3c72);
+      color: #fff; padding: 15px; text-align: center; font-weight: 700; font-size: 16px;
+    }
+    #students td { padding: 12px 15px; text-align: center; border-bottom: 1px solid #eee; font-size: 15px; }
+    #students tbody tr:nth-child(even) { background: #f8f9fa; }
+    #students tbody tr:hover { background: #e3f2fd; transition: background-color .3s; }
+    #students .total-row td {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: #fff; font-weight: 700; font-size: 16px; border: none;
+    }
 
-    /* Animations */
-    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
+    #students .right-panel h2 {
+      color: #2a5298; font-size: 24px; margin: 0 0 25px; text-align: center;
+      padding-bottom: 10px; border-bottom: 2px solid #2a5298;
+    }
+    #students .summary-info {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px;
+      text-align: center; font-weight: 700;
+    }
+
+    /* শ্রেণি ড্রপডাউন */
+    #students .students_class-dropdown {
+      margin-bottom: 15px; box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+      border-radius: 8px; position: relative; transition: transform .3s;
+    }
+    #students .students_class-dropdown:hover { transform: translateY(-2px); }
+    #students .students_dropbtn {
+      display: flex; align-items: center; width: 100%; padding: 15px 20px;
+      background: linear-gradient(135deg, #2a5298, #1e3c72); color: #fff;
+      border: none; border-radius: 8px; cursor: pointer;
+      font-family: inherit; font-size: 16px; text-align: left;
+    }
+    #students .students_dropbtn:hover { background: linear-gradient(135deg, #1e3c72, #2a5298); }
+    #students .students_dropbtn .material-icons { margin-right: 10px; }
+    #students .students_dropdown-content {
+      display: none; background: #f9f9f9; min-width: 100%;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, .2); position: relative; z-index: 100;
+      border-radius: 0 0 8px 8px; overflow: hidden;
+    }
+    #students .students_class-dropdown.open .students_dropdown-content { display: block; }
+    @media (hover: hover) {
+      #students .students_class-dropdown:hover .students_dropdown-content { display: block; }
+    }
+    #students .students_dropdown-content a {
+      position: relative; display: flex; align-items: center;
+      padding: 12px 20px; color: #333; text-decoration: none; border-bottom: 1px solid #eee;
+    }
+    #students .students_dropdown-content a:hover { background: #e3f2fd; }
+    #students .students_dropdown-content a .material-icons { margin-right: 10px; color: #2a5298; }
+
+    /* টুলটিপ (শাখাভিত্তিক সংখ্যা) */
+    #students .branch-tooltip-text {
+      visibility: hidden; opacity: 0; position: absolute; z-index: 3000;
+      bottom: 120%; left: 50%; transform: translateX(-50%);
+      padding: 10px 14px; border-radius: 12px; white-space: nowrap;
+      background: linear-gradient(135deg, #333, #555); color: #fff; text-align: center;
+      transition: all .3s ease;
+    }
+    #students .branch-tooltip-text::after {
+      content: ""; position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+      border-width: 6px; border-style: solid; border-color: #333 transparent transparent transparent;
+    }
+    #students .students_dropdown-content a:hover .branch-tooltip-text,
+    #students .students_dropdown-content a:focus-visible .branch-tooltip-text {
+      visibility: visible; opacity: 1; bottom: 130%;
+    }
+
+    /* হোম বাটন */
+    .back-home {
+      position: fixed; right: 18px; bottom: 18px; z-index: 940;
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px;
+      border-radius: 999px; text-decoration: none; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      box-shadow: 0 6px 18px rgba(76, 175, 80, .28);
+    }
+    .back-home:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(76, 175, 80, .35); }
 
     /* ===== Responsive ===== */
-    @media (max-width:1024px){.search-box input{width:150px}.nav_bar a{font-size:16px;padding:10px 12px}.dropdown-content{min-width:190px}}
+    @media (max-width: 768px) {
+      #students { margin: 12px auto; border-radius: 10px; }
+      #students .students-header h1 { font-size: 24px; }
+      #students .students-layout { flex-direction: column; min-height: 0; }
+      #students .left-panel { border-right: none; border-bottom: 1px solid #dee2e6; padding: 20px; }
+      #students .right-panel { padding: 20px; }
+      #students th, #students td { padding: 10px 6px; font-size: 14px; }
+      #students .right-panel h2 { font-size: 20px; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
-
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">হোম</a>
-      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
-      <a href="teachers.html">শিক্ষক</a>
-      <a href="students.html" class="active" aria-current="page">শিক্ষার্থী</a>
-      <a href="results.html">ফলাফল</a>
-      <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="gallery.html">গ্যালারি</a>
-      <a href="admission.html">ভর্তি</a>
-      <a href="advice.html">পরামর্শ</a>
-
-      <div class="dropdown" id="dropdown">
-        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="../smc-chairman-list.html" role="menuitem" class="active" aria-current="page">সভাপতিদের তালিকা</a>
-          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-        </div>
-      </div>
-      <a href="contact.html">যোগাযোগ</a>
-    </div>
-
-    <div class="search-box">
-      <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-      <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
-    </div>
-  </nav>
-
-  <!-- ===== Students Content ===== -->
-  <section id="students">
-    <div class="header"><h1>📚 শিক্ষার্থীদের তথ্য</h1></div>
-
-    <div class="main-content">
-      <div class="left-panel" id="student-summary-info">
-        <div class="school-info">
-          <p class="school-name">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
-          <p class="school-address">উল্লাপাড়া, সিরাজগঞ্জ।</p>
-          <p class="title-underline">বিদ্যালয়ের শিক্ষার্থীদের তালিকা</p>
-        </div>
-
-        <table>
-          <thead>
-            <tr>
-              <th>শ্রেণি</th>
-              <th>ছেলে</th>
-              <th>ছাত্রী</th>
-              <th>সর্বমোট</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>প্রাক-প্রাথমিক (৪+)</td><td>৫</td><td>৬</td><td>১১</td></tr>
-            <tr><td>প্রাক-প্রাথমিক (৫+)</td><td>১৫</td><td>২১</td><td>৩৬</td></tr>
-            <tr><td>প্রথম</td><td>২৯</td><td>৪২</td><td>৭১</td></tr>
-            <tr><td>দ্বিতীয়</td><td>৬১</td><td>৩২</td><td>৯৩</td></tr>
-            <tr><td>তৃতীয়</td><td>৬৩</td><td>৫৪</td><td>১১৭</td></tr>
-            <tr><td>চতুর্থ</td><td>৫২</td><td>৬০</td><td>১১২</td></tr>
-            <tr><td>পঞ্চম</td><td>৪৩</td><td>৪৮</td><td>৯১</td></tr>
-            <tr class="total-row"><td>সর্বমোট</td><td>২৬৮</td><td>২৬৩</td><td>৫৩১</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="right-panel">
-        <h2>শ্রেণিভিত্তিক শিক্ষার্থীর তথ্য</h2>
-        <div class="summary-info">
-          মোট শিক্ষার্থী: ৫০৬ জন | ছেলে: ২৬৩ জন | ছাত্রী: ২৪৩ জন
-        </div>
-
-        <!-- শিশু শ্রেণি -->
-        <div class="students_class-dropdown">
-          <button type="button" class="students_dropbtn"><span class="material-icons">menu_book</span> শিশু শ্রেণি</button>
-          <div class="students_dropdown-content">
-            <a class="download-link" href="students-shishu-ka.xlsx" download>
-              <span class="material-icons">folder_open</span> প্রাক-প্রাথমিক (৪+)
-              <span class="branch-tooltip-text">মোট শিক্ষার্থী: ২৪ জন | ছেলে: ১১ | মেয়ে: ১৩</span>
-            </a>
-            <a class="download-link" href="students-shishu-kha.xlsx" download>
-              <span class="material-icons">folder_open</span> প্রাক-প্রাথমিক (৫+)
-              <span class="branch-tooltip-text">মোট শিক্ষার্থী: ৩৯ জন | ছেলে: ১৮ | মেয়ে: ২১</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- প্রথম শ্রেণি -->
-        <div class="students_class-dropdown">
-          <button type="button" class="students_dropbtn"><span class="material-icons">menu_book</span> প্রথম শ্রেণি</button>
-          <div class="students_dropdown-content">
-            <a class="download-link" href="students-class1-ka.xlsx" download>
-              <span class="material-icons">folder_open</span> প্রথম শ্রেণি (ক শাখা)
-              <span class="branch-tooltip-text">মোট: ৩৫ | ছেলে: ৯ | মেয়ে: ২৬</span>
-            </a>
-            <a class="download-link" href="students-class1-kha.xlsx" download>
-              <span class="material-icons">folder_open</span> প্রথম শ্রেণি (খ শাখা)
-              <span class="branch-tooltip-text">মোট: ৩২ | ছেলে: ১৬ | মেয়ে: ১৫</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- দ্বিতীয় শ্রেণি -->
-        <div class="students_class-dropdown">
-          <button type="button" class="students_dropbtn"><span class="material-icons">menu_book</span> দ্বিতীয় শ্রেণি</button>
-          <div class="students_dropdown-content">
-            <a class="download-link" href="students-class2-ka.xlsx" download>
-              <span class="material-icons">folder_open</span> দ্বিতীয় শ্রেণি (ক শাখা)
-              <span class="branch-tooltip-text">মোট: ৪৬ | ছেলে: ৩০ | মেয়ে: ১৬</span>
-            </a>
-            <a class="download-link" href="students-class2-kha.xlsx" download>
-              <span class="material-icons">folder_open</span> দ্বিতীয় শ্রেণি (খ শাখা)
-              <span class="branch-tooltip-text">মোট: ৪৭ | ছেলে: ৩১ | মেয়ে: ১৬</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- তৃতীয় শ্রেণি -->
-        <div class="students_class-dropdown">
-          <button type="button" class="students_dropbtn"><span class="material-icons">menu_book</span> তৃতীয় শ্রেণি</button>
-          <div class="students_dropdown-content">
-            <a class="download-link" href="students-class3-ka.xlsx" download>
-              <span class="material-icons">folder_open</span> তৃতীয় শ্রেণি (ক শাখা)
-              <span class="branch-tooltip-text">মোট: ৫৯ | ছেলে: ৩০ | মেয়ে: ২৯</span>
-            </a>
-            <a class="download-link" href="students-class3-kha.xlsx" download>
-              <span class="material-icons">folder_open</span> তৃতীয় শ্রেণি (খ শাখা)
-              <span class="branch-tooltip-text">মোট: ৬১ | ছেলে: ৩৬ | মেয়ে: ২৫</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- চতুর্থ শ্রেণি -->
-        <div class="students_class-dropdown">
-          <button type="button" class="students_dropbtn"><span class="material-icons">menu_book</span> চতুর্থ শ্রেণি</button>
-          <div class="students_dropdown-content">
-            <a class="download-link" href="students-class4-ka.xlsx" download>
-              <span class="material-icons">folder_open</span> চতুর্থ শ্রেণি (ক শাখা)
-              <span class="branch-tooltip-text">মোট: ৫৪ | ছেলে: ৩২ | মেয়ে: ২২</span>
-            </a>
-            <a class="download-link" href="students-class4-kha.xlsx" download>
-              <span class="material-icons">folder_open</span> চতুর্থ শ্রেণি (খ শাখা)
-              <span class="branch-tooltip-text">মোট: ৫৭ | ছেলে: ১৯ | মেয়ে: ৩৮</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- পঞ্চম শ্রেণি -->
-        <div class="students_class-dropdown">
-          <button type="button" class="students_dropbtn"><span class="material-icons">menu_book</span> পঞ্চম শ্রেণি</button>
-          <div class="students_dropdown-content">
-            <a class="download-link" href="students-class5-ka.xlsx" download>
-              <span class="material-icons">folder_open</span> পঞ্চম শ্রেণি (ক শাখা)
-              <span class="branch-tooltip-text">মোট: ৪৩ | ছেলে: ২০ | মেয়ে: ২৩</span>
-            </a>
-            <a class="download-link" href="students-class5-kha.xlsx" download>
-              <span class="material-icons">folder_open</span> পঞ্চম শ্রেণি (খ শাখা)
-              <span class="branch-tooltip-text">মোট: ৪৮ | ছেলে: ২৫ | মেয়ে: ২৩</span>
-            </a>
-          </div>
-        </div>
-
+  <!-- Header, Navigation, Notice (সব পেজে একই) -->
+  <!-- include: school-site/partials/header.html -->
+<div class="header_container">
+  <header>
+    <div class="left_text"></div>
+    <div class="header-content">
+      <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+      <div class="text-content">
+        <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+        <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
       </div>
     </div>
-  </section>
+    <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+  </header>
+</div>
+  <!-- /include: school-site/partials/header.html -->
+  <!-- include: school-site/partials/nav.html -->
+<nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+  <div class="nav-links" id="navLinks">
+    <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+    <a href="teachers.html">শিক্ষক</a>
+    <a href="students.html">শিক্ষার্থী</a>
+    <a href="results.html">ফলাফল</a>
+    <a href="notices.html">নোটিশ বোর্ড</a>
+    <a href="gallery.html">গ্যালারি</a>
+    <a href="admission.html">ভর্তি</a>
+    <a href="advice.html">পরামর্শ</a>
 
-  <!-- Only Back to Home -->
+    <div class="dropdown" id="dropdown">
+      <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+      <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+        <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+        <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+        <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+      </div>
+    </div>
+    <a href="contact.html">যোগাযোগ</a>
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" autocomplete="off" />
+    <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+  </div>
+
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+</nav>
+  <!-- /include: school-site/partials/nav.html -->
+  <!-- include: school-site/partials/marquee.html -->
+<div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
+  <div class="notice-label">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span class="atlast">সর্বশেষ</span>
+  </div>
+  <div class="notice-viewport">
+    <div class="notice-track" id="noticeTrack">
+      <span class="notice-item">📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।</span>
+      <span class="notice-item">📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।</span>
+      <span class="notice-item">📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।</span>
+      <span class="notice-item">📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।</span>
+      <span class="notice-item">📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।</span>
+      <span class="notice-item">📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।</span>
+      <span class="notice-item">📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।</span>
+      <span class="notice-item">📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।</span>
+      <span class="notice-item">📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।</span>
+    </div>
+  </div>
+</div>
+  <!-- /include: school-site/partials/marquee.html -->
+
+  <main>
+    <section id="students">
+      <div class="students-header">
+        <h1>📚 শিক্ষার্থীদের তথ্য</h1>
+      </div>
+
+      <div class="students-layout">
+        <!-- বাম পাশ: সারাংশ টেবিল -->
+        <div class="left-panel">
+          <div class="school-info">
+            <p class="school-name">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
+            <p class="school-address">উল্লাপাড়া, সিরাজগঞ্জ।</p>
+            <p class="title-underline">বিদ্যালয়ের শিক্ষার্থীদের তালিকা</p>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>শ্রেণি</th>
+                <th>ছেলে</th>
+                <th>ছাত্রী</th>
+                <th>সর্বমোট</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>প্রাক-প্রাথমিক (৪+)</td><td>৫</td><td>৬</td><td>১১</td></tr>
+              <tr><td>প্রাক-প্রাথমিক (৫+)</td><td>১৫</td><td>২১</td><td>৩৬</td></tr>
+              <tr><td>প্রথম</td><td>২৯</td><td>৪২</td><td>৭১</td></tr>
+              <tr><td>দ্বিতীয়</td><td>৬১</td><td>৩২</td><td>৯৩</td></tr>
+              <tr><td>তৃতীয়</td><td>৬৩</td><td>৫৪</td><td>১১৭</td></tr>
+              <tr><td>চতুর্থ</td><td>৫২</td><td>৬০</td><td>১১২</td></tr>
+              <tr><td>পঞ্চম</td><td>৪৩</td><td>৪৮</td><td>৯১</td></tr>
+              <tr class="total-row"><td>সর্বমোট</td><td>২৬৮</td><td>২৬৩</td><td>৫৩১</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ডান পাশ: শ্রেণিভিত্তিক ডাউনলোড -->
+        <div class="right-panel">
+          <h2>শ্রেণিভিত্তিক শিক্ষার্থীর তথ্য</h2>
+          <div class="summary-info">
+            মোট শিক্ষার্থী: ৫৩১ জন | ছেলে: ২৬৮ জন | ছাত্রী: ২৬৩ জন
+          </div>
+
+          <!-- শিশু শ্রেণি -->
+          <div class="students_class-dropdown">
+            <button type="button" class="students_dropbtn" aria-expanded="false">
+              <span class="material-icons">menu_book</span> শিশু শ্রেণি
+            </button>
+            <div class="students_dropdown-content">
+              <a class="download-link" href="students-shishu-ka.xlsx" download>
+                <span class="material-icons">folder_open</span> প্রাক-প্রাথমিক (৪+)
+                <span class="branch-tooltip-text">মোট শিক্ষার্থী: ২৪ জন | ছেলে: ১১ | মেয়ে: ১৩</span>
+              </a>
+              <a class="download-link" href="students-shishu-kha.xlsx" download>
+                <span class="material-icons">folder_open</span> প্রাক-প্রাথমিক (৫+)
+                <span class="branch-tooltip-text">মোট শিক্ষার্থী: ৩৯ জন | ছেলে: ১৮ | মেয়ে: ২১</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- প্রথম শ্রেণি -->
+          <div class="students_class-dropdown">
+            <button type="button" class="students_dropbtn" aria-expanded="false">
+              <span class="material-icons">menu_book</span> প্রথম শ্রেণি
+            </button>
+            <div class="students_dropdown-content">
+              <a class="download-link" href="students-class1-ka.xlsx" download>
+                <span class="material-icons">folder_open</span> প্রথম শ্রেণি (ক শাখা)
+                <span class="branch-tooltip-text">মোট: ৩৫ | ছেলে: ৯ | মেয়ে: ২৬</span>
+              </a>
+              <a class="download-link" href="students-class1-kha.xlsx" download>
+                <span class="material-icons">folder_open</span> প্রথম শ্রেণি (খ শাখা)
+                <span class="branch-tooltip-text">মোট: ৩২ | ছেলে: ১৬ | মেয়ে: ১৫</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- দ্বিতীয় শ্রেণি -->
+          <div class="students_class-dropdown">
+            <button type="button" class="students_dropbtn" aria-expanded="false">
+              <span class="material-icons">menu_book</span> দ্বিতীয় শ্রেণি
+            </button>
+            <div class="students_dropdown-content">
+              <a class="download-link" href="students-class2-ka.xlsx" download>
+                <span class="material-icons">folder_open</span> দ্বিতীয় শ্রেণি (ক শাখা)
+                <span class="branch-tooltip-text">মোট: ৪৬ | ছেলে: ৩০ | মেয়ে: ১৬</span>
+              </a>
+              <a class="download-link" href="students-class2-kha.xlsx" download>
+                <span class="material-icons">folder_open</span> দ্বিতীয় শ্রেণি (খ শাখা)
+                <span class="branch-tooltip-text">মোট: ৪৭ | ছেলে: ৩১ | মেয়ে: ১৬</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- তৃতীয় শ্রেণি -->
+          <div class="students_class-dropdown">
+            <button type="button" class="students_dropbtn" aria-expanded="false">
+              <span class="material-icons">menu_book</span> তৃতীয় শ্রেণি
+            </button>
+            <div class="students_dropdown-content">
+              <a class="download-link" href="students-class3-ka.xlsx" download>
+                <span class="material-icons">folder_open</span> তৃতীয় শ্রেণি (ক শাখা)
+                <span class="branch-tooltip-text">মোট: ৫৯ | ছেলে: ৩০ | মেয়ে: ২৯</span>
+              </a>
+              <a class="download-link" href="students-class3-kha.xlsx" download>
+                <span class="material-icons">folder_open</span> তৃতীয় শ্রেণি (খ শাখা)
+                <span class="branch-tooltip-text">মোট: ৬১ | ছেলে: ৩৬ | মেয়ে: ২৫</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- চতুর্থ শ্রেণি -->
+          <div class="students_class-dropdown">
+            <button type="button" class="students_dropbtn" aria-expanded="false">
+              <span class="material-icons">menu_book</span> চতুর্থ শ্রেণি
+            </button>
+            <div class="students_dropdown-content">
+              <a class="download-link" href="students-class4-ka.xlsx" download>
+                <span class="material-icons">folder_open</span> চতুর্থ শ্রেণি (ক শাখা)
+                <span class="branch-tooltip-text">মোট: ৫৪ | ছেলে: ৩২ | মেয়ে: ২২</span>
+              </a>
+              <a class="download-link" href="students-class4-kha.xlsx" download>
+                <span class="material-icons">folder_open</span> চতুর্থ শ্রেণি (খ শাখা)
+                <span class="branch-tooltip-text">মোট: ৫৭ | ছেলে: ১৯ | মেয়ে: ৩৮</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- পঞ্চম শ্রেণি -->
+          <div class="students_class-dropdown">
+            <button type="button" class="students_dropbtn" aria-expanded="false">
+              <span class="material-icons">menu_book</span> পঞ্চম শ্রেণি
+            </button>
+            <div class="students_dropdown-content">
+              <a class="download-link" href="students-class5-ka.xlsx" download>
+                <span class="material-icons">folder_open</span> পঞ্চম শ্রেণি (ক শাখা)
+                <span class="branch-tooltip-text">মোট: ৪৩ | ছেলে: ২০ | মেয়ে: ২৩</span>
+              </a>
+              <a class="download-link" href="students-class5-kha.xlsx" download>
+                <span class="material-icons">folder_open</span> পঞ্চম শ্রেণি (খ শাখা)
+                <span class="branch-tooltip-text">মোট: ৪৮ | ছেলে: ২৫ | মেয়ে: ২৩</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
 
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+  <!-- Footer ও Widgets (সব পেজে একই) -->
+  <!-- include: school-site/partials/footer.html -->
+<footer class="site-footer" aria-label="ফুটার">
+
+  <div class="footer-grid">
+
+    <!-- ১. ব্র্যান্ড -->
+    <div class="footer-col footer-brand">
+      <div class="footer-brand-head">
+        <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+      </div>
+
+      <p class="footer-desc">
+        শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+      </p>
+
+      <p class="footer-address">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+      </p>
+
+      <div class="footer-actions">
+        <a class="act-call" href="tel:+8801716651946">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন
+        </a>
+        <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+        </a>
+        <a class="act-mail" href="mailto:ggps1929@gmail.com">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল
+        </a>
+      </div>
+    </div>
+
+    <!-- ২. দ্রুত লিংক -->
+    <div class="footer-col">
+      <h4>দ্রুত লিংক</h4>
+      <ul class="footer-links">
+        <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+        <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+        <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+        <li><a href="results.html">ফলাফল</a></li>
+        <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+        <li><a href="admission.html">ভর্তি তথ্য</a></li>
+      </ul>
+    </div>
+
+    <!-- ৩. যোগাযোগ ও পোর্টাল -->
+    <div class="footer-col">
+      <h4>যোগাযোগ ও পোর্টাল</h4>
+      <ul class="footer-contact">
+        <li>
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <a href="tel:+8801716651946">+8801716651946</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a>
+        </li>
+      </ul>
+
+      <p class="footer-sub">সরকারি পোর্টাল</p>
+      <ul class="footer-contact">
+        <li>
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+            IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+          <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+            প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ৪. ডিজাইনার ও ডেভেলপার -->
+    <div class="footer-col">
+      <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+
+      <div class="dev-card">
+        <div class="dev-top">
+          <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+          <div class="dev-info">
+            <strong>Md. Rasheduzzaman</strong>
+            <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
           </div>
         </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+
+        <p class="dev-school">
+          গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ
         </p>
-      </div>
 
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
+        <a class="dev-btn"
+           href="https://www.facebook.com/md.rasheduzzaman.rashed.227094"
+           target="_blank" rel="noopener">
+          ফেসবুকে যোগাযোগ করুন
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
 
-    <div class="footer-bottom">
+  </div>
+
+  <!-- নিচের অংশ -->
+  <div class="footer-bottom">
+
+    <div class="footer-updated">
+      🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span>
+    </div>
+
+    <div class="footer-bottom-inner">
       <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
+      <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
     </div>
-  </footer>
 
+  </div>
+
+</footer>
+  <!-- /include: school-site/partials/footer.html -->
+  <!-- include: school-site/partials/widgets.html -->
+<button type="button" id="backToTop" aria-label="উপরে যান">↑</button>
+
+<div class="feedback-form" id="feedbackForm" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+  <h3 id="feedbackTitle">আপনার মতামত দিন</h3>
+  <form>
+    <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
+    <div class="feedback-actions">
+      <input type="submit" value="জমা দিন" />
+      <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
+    </div>
+  </form>
+</div>
+  <!-- /include: school-site/partials/widgets.html -->
+
+  <script src="school-site/js/components.js"></script>
+
+  <!-- শুধু শিক্ষার্থী পেজের ড্রপডাউন ও সার্চ -->
   <script>
-    const navbar=document.getElementById('navbar');
-    const menuToggle=document.getElementById('menuToggle');
-    const dropdown=document.getElementById('dropdown');
-    const othersMenu=document.getElementById('othersMenu');
-    const navLinksContainer=document.getElementById('navLinks');
-    const navLinks=navLinksContainer.querySelectorAll('a');
-    const searchInput=document.getElementById('searchInput');
-    const searchBtn=document.getElementById('searchBtn');
+    (function () {
+      'use strict';
 
-    function openMenu(){navbar.classList.add('active'); if(menuToggle){menuToggle.textContent='✖'; menuToggle.setAttribute('aria-expanded','true');}}
-    function closeMenu(){navbar.classList.remove('active'); if(menuToggle){menuToggle.textContent='☰'; menuToggle.setAttribute('aria-expanded','false');} dropdown?.classList.remove('active'); othersMenu?.setAttribute('aria-expanded','false');}
-    function toggleMenu(){navbar.classList.contains('active')?closeMenu():openMenu();}
-    if(menuToggle){menuToggle.addEventListener('click',e=>{e.stopPropagation();toggleMenu();});}
-
-    function toggleDropdown(e){
-      if(window.innerWidth<=768){
-        e.preventDefault(); e.stopPropagation();
-        const active=!dropdown.classList.contains('active');
-        dropdown.classList.toggle('active');
-        othersMenu.setAttribute('aria-expanded',active?'true':'false');
-      }
-    }
-    if(othersMenu){
-      othersMenu.addEventListener('click',toggleDropdown);
-      othersMenu.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' ') { e.preventDefault(); toggleDropdown(e); }});
-    }
-
-    navLinks.forEach(link=>{ link.addEventListener('click',()=>{ if(window.innerWidth<=768){ setTimeout(closeMenu,300); } }); });
-
-    document.addEventListener('click',e=>{ if(window.innerWidth<=768 && !navbar.contains(e.target) && navbar.classList.contains('active')) closeMenu(); });
-
-    function handleSearch(){
-      const q=searchInput.value.trim();
-      if(q){ alert(`অনুসন্ধান: "${q}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`); }
-      else { alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।'); }
-    }
-    if(searchBtn){searchBtn.addEventListener('click',handleSearch);}
-    if(searchInput){searchInput.addEventListener('keypress',e=>{ if(e.key==='Enter') handleSearch(); });}
-
-    document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
-      anchor.addEventListener('click', function(e){
-        const href = this.getAttribute('href');
-        if (!href || href === '#') return;
-        const targetId = href.substring(1);
-        const target = document.getElementById(targetId);
-        if (target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth', block:'start'}); }
+      // শ্রেণির ড্রপডাউন খোলা/বন্ধ (মোবাইলে ট্যাপের জন্য)
+      document.querySelectorAll('#students .students_dropbtn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const box = btn.closest('.students_class-dropdown');
+          const open = box.classList.toggle('open');
+          btn.setAttribute('aria-expanded', String(open));
+        });
       });
-    });
 
-    function onScroll(){ navbar.classList.toggle('scrolled', window.scrollY > 50); }
-    window.addEventListener('scroll', onScroll); onScroll();
-    window.addEventListener('resize', ()=>{ if(window.innerWidth>768) closeMenu(); });
+      // নেভবারের সার্চ বক্স দিয়ে শ্রেণির তালিকা ফিল্টার
+      const input = document.getElementById('searchInput');
+      const groups = document.querySelectorAll('#students .students_class-dropdown');
+      if (input) {
+        input.addEventListener('input', () => {
+          const q = input.value.trim().toLowerCase();
+          groups.forEach((g) => {
+            g.hidden = Boolean(q) && !g.textContent.toLowerCase().includes(q);
+          });
+        });
+      }
+    })();
   </script>
 </body>
 </html>

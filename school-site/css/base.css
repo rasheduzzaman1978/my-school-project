@@ -219,7 +219,7 @@ header {
   gap: 24px;
   white-space: nowrap;
   padding-left: 100%;
-  animation: marqueeScroll 200s linear infinite;
+  animation: marqueeScroll 150s linear infinite;
 }
 
 .notice-marquee:hover .notice-track,

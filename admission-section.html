@@ -4,733 +4,839 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
-  <title>ভর্তি তথ্য ও আবেদন ফর্ম — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+  <title>ভর্তি ২০২৭ | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="school-site/css/sections.css?v=2" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
 
   <style>
-    :root {
-      --primary: #006699;
-      --primary-dark: #004d73;
-      --secondary: #f4f8fb;
-      --dark: #222;
-      --muted: #555;
-      --light-gray: #eee;
-      --white: #fff;
-      --shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-      --transition: all 0.3s ease;
+    /* hidden অ্যাট্রিবিউট সব সময় কাজ করবে */
+    [hidden] {
+      display: none !important;
     }
 
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: "Noto Sans Bengali", "SutonnyMJ", "Kalpurush", Arial, sans-serif;
-      background: linear-gradient(135deg, #F0F2BD 0%, #B8CFCE 100%);
-      min-height: 100vh;
-      line-height: 1.6;
-      color: #113D43;
-      word-break: keep-all;
-      hyphens: none;
-    }
-
-    button { border: 0; font-family: inherit; cursor: pointer; }
-
-    /* ===================== NAVBAR ===================== */
-    .nav_bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: linear-gradient(135deg, #DDF6D2 0%, #C8E6C9 100%);
-      padding: 8px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      backdrop-filter: blur(10px);
-      transition: background 0.25s ease;
-    }
-    .nav_bar.scrolled { background: rgba(221, 246, 210, 0.96); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-    .nav_bar a {
-      color: #113D43;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 9px 12px;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      white-space: nowrap;
-      border-radius: 8px;
-    }
-    .nav_bar a:hover,
-    .nav_bar a.active {
-      background: linear-gradient(135deg, #4CAF50, #45a049);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.25);
-    }
-
-    /* Dropdown */
-    .dropdown { position: relative; }
-    #othersMenu { cursor: pointer; }
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      min-width: 225px;
-      background: #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
+    /* ===== ব্যানার ও বাটন ===== */
+    .admission-banner {
+      background: #eaf6e7;
+      border-left: 5px solid #16a34a;
+      padding: 14px 18px;
       border-radius: 10px;
-      padding: 6px;
-      z-index: 2000;
+      margin: 16px 0 20px;
+      color: #113d43;
+      font-weight: 600;
+      line-height: 1.7;
     }
-    .dropdown-content a { display: block; padding: 10px 12px; font-size: 14px; }
-    .dropdown:hover .dropdown-content,
-    .dropdown.open .dropdown-content,
-    .dropdown.active .dropdown-content,
-    .dropdown:focus-within .dropdown-content { display: block; }
-
-    /* Search Box */
-    .search-box {
+    .admission-buttons {
       display: flex;
-      align-items: center;
-      background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 999px;
-      overflow: hidden;
-      flex: 0 0 230px;
-      max-width: 260px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .search-box input {
-      flex: 1 1 auto;
-      min-width: 0;
-      width: 100%;
-      border: 0;
-      outline: none;
-      padding: 8px 12px;
-      font-size: 13px;
-      background: transparent;
-      font-family: inherit;
-    }
-    .search-box input::placeholder { color: #94a3b8; }
-    #clearSearchBtn {
-      background: transparent;
-      color: #64748b;
-      padding: 6px 8px;
-      font-size: 15px;
-      line-height: 1;
-      border-radius: 0;
-    }
-    #clearSearchBtn:hover { color: #0f172a; background: #f1f5f9; }
-    #searchBtn {
-      background: #ff9800;
-      color: #fff;
-      font-size: 13px;
-      padding: 8px 13px;
-      border-radius: 0;
-      flex-shrink: 0;
-    }
-    #searchBtn:hover { background: #f57c00; }
-
-    .menu-toggle {
-      display: none;
-      background: #113D43;
-      color: #fff;
-      font-size: 18px;
-      line-height: 1;
-      padding: 8px 12px;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-
-    /* Back to Home (fixed) */
-    .back-home {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
+    .admission-buttons a {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 14px;
+      padding: 10px 18px;
       border-radius: 999px;
       text-decoration: none;
-      background: linear-gradient(135deg, #4CAF50, #45a049);
-      color: #fff;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(76, 175, 80, 0.28);
-      z-index: 3500;
+      font-size: 14px;
+      background: #113d43;
+      color: #fff;
+      transition: transform 0.2s ease, background 0.2s ease;
     }
-    .back-home:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(76, 175, 80, 0.35); }
+    .admission-buttons a.is-green {
+      background: #16a34a;
+    }
+    .admission-buttons a:hover {
+      transform: translateY(-2px);
+      opacity: 0.95;
+    }
 
-    /* Responsive (Navbar) */
-    @media (max-width: 1080px) {
-      .nav_bar { flex-wrap: wrap; padding: 8px 14px; }
-      .nav-links { order: 1; width: 100%; justify-content: center; }
-      .search-box { order: 2; flex: 1 1 100%; max-width: 420px; margin: 4px auto 0; }
+    /* ===== ফোকাস (কীবোর্ড ব্যবহারকারীর জন্য) ===== */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 2px;
     }
-    @media (max-width: 768px) {
-      .nav_bar {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end;
-        gap: 8px; padding: 10px 12px;
+
+    /* ===== টুলবার ও অনুসন্ধান ===== */
+    .admission-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 12px;
+      padding: 12px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+    }
+    .admission-search {
+      flex: 1 1 260px;
+      max-width: 420px;
+      min-width: 0;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: #113d43;
+    }
+    .admission-status {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #113d43;
+    }
+    .admission-empty {
+      text-align: center;
+      padding: 20px 16px;
+      color: #475569;
+      font-size: 15px;
+    }
+
+    /* ===== তথ্য কার্ড ===== */
+    .admission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .admission-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #3498db;
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .admission-card h3 {
+      color: #113d43;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+    .admission-card ul {
+      padding-left: 18px;
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* ===== আবেদন ফর্ম ===== */
+    .admission-form-box {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+    .admission-form-box h3 {
+      color: #113d43;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-field-wide {
+      margin-top: 12px;
+    }
+    .form-field label {
+      font-size: 14px;
+      font-weight: 700;
+      color: #113d43;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: #0f172a;
+    }
+    .form-field textarea {
+      resize: vertical;
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .form-actions .btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      border: 1.5px solid #198754;
+      background: #fff;
+      color: #113d43;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .form-actions .btn:hover:not(:disabled) {
+      background: #eaf6e7;
+    }
+    .form-actions .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .form-actions .btn.primary {
+      background: linear-gradient(135deg, #0f5132 0%, #2e7d32 100%);
+      color: #fff;
+      border-color: transparent;
+    }
+    .form-actions .btn.primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #146c43 0%, #388e3c 100%);
+    }
+    .preview-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: #f0f9ff;
+      border-left: 4px solid #2563eb;
+      border-radius: 8px;
+      color: #0f172a;
+      font-size: 14px;
+      line-height: 1.75;
+      overflow-wrap: anywhere;
+    }
+
+    /* ===== নিচের বাটন ===== */
+    .bottom-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+    }
+    .action-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .action-pill-btn.secondary {
+      background: #ffffff;
+      color: #113d43;
+      border: 1.5px solid #198754;
+      box-shadow: 0 4px 12px rgba(17, 61, 67, 0.08);
+    }
+    .action-pill-btn.secondary:hover {
+      background: #eaf6e7;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(25, 135, 84, 0.16);
+    }
+    .action-pill-btn.primary {
+      background: linear-gradient(135deg, #0f5132 0%, #2e7d32 100%);
+      color: #ffffff;
+      border: 1.5px solid transparent;
+      box-shadow: 0 6px 16px rgba(25, 135, 84, 0.28);
+    }
+    .action-pill-btn.primary:hover {
+      background: linear-gradient(135deg, #146c43 0%, #388e3c 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(25, 135, 84, 0.36);
+    }
+
+    /* ===== ছোট স্ক্রিন ===== */
+    @media (max-width: 760px) {
+      .admission-tools {
+        flex-direction: column;
+        align-items: stretch;
       }
-      .menu-toggle {
-        display: inline-flex !important; align-items: center; justify-content: center;
-        order: 1; margin-left: auto;
+      .admission-search {
+        max-width: none;
       }
-      .nav-links {
-        display: none; order: 2; flex-direction: column; align-items: center; justify-content: center;
-        gap: 4px; width: 100%; background: #f1f8e9; border: 1px solid #c8e6c9;
-        border-radius: 10px; padding: 10px 8px; margin-top: 4px;
+      .form-grid {
+        grid-template-columns: 1fr;
       }
-      .nav-links.open { display: flex; }
-      .nav-links.open > a,
-      .nav-links.open > .dropdown { width: 100%; max-width: 340px; margin: 0 auto; text-align: center; }
-      .nav-links.open .dropdown > a,
-      .nav-links.open #othersMenu { display: flex; align-items: center; justify-content: center; width: 100%; }
-      .nav_bar a { width: 100%; max-width: 340px; text-align: center; font-size: 14px; padding: 10px 12px; white-space: normal; }
-      .dropdown-content {
-        position: static; box-shadow: none; background: #e8f5e9; border-radius: 8px;
-        margin-top: 4px; padding: 4px 8px; text-align: center; width: 100%;
+    }
+
+    @media (max-width: 520px) {
+      .admission-form-box {
+        padding: 14px;
       }
-      .search-box { display: none; order: 3; width: 100%; max-width: 340px; margin: 4px auto 0; }
-      .nav_bar.menu-open .search-box { display: flex; }
-      .search-box input { padding: 7px 10px; font-size: 13px; }
+      .admission-banner {
+        font-size: 14px;
+        padding: 12px 14px;
+      }
+      .admission-buttons a {
+        width: 100%;
+        justify-content: center;
+      }
+      .form-actions .btn {
+        flex: 1 1 100%;
+      }
+      .action-pill-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 16px;
+      }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .nav_bar, .nav_bar a, .dropdown-content, .search-box, .menu-toggle { transition: none !important; }
+    @media (max-width: 380px) {
+      .admission-card h3 {
+        font-size: 16px;
+      }
     }
 
-    /* ===================== ADMISSION SECTION ===================== */
-    .admission-container {
-      max-width: 1200px;
-      margin: 32px auto 64px;
-      padding: 24px;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    }
-    .admission-header { text-align: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid #4CAF50; }
-    .admission-header h1 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); color: #113D43; margin-bottom: 10px; }
-    .admission-header p { font-size: 1.1rem; color: #386641; max-width: 800px; margin: 0 auto; }
-
-    .admission-steps { display: flex; justify-content: space-between; margin-bottom: 36px; flex-wrap: wrap; gap: 12px; }
-    .step {
-      flex: 1; min-width: 240px; text-align: center; padding: 20px;
-      background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
-      border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); transition: transform 0.25s ease;
-    }
-    .step:hover { transform: translateY(-4px); }
-    .step-number {
-      display: inline-block; width: 40px; height: 40px; line-height: 40px;
-      background: #4CAF50; color: #fff; border-radius: 50%; margin-bottom: 12px; font-weight: 700;
-    }
-    .step h3 { margin-bottom: 8px; color: #113D43; }
-
-    .form-info-container { display: flex; gap: 20px; margin-top: 24px; flex-wrap: wrap; }
-    .form-wrapper { flex: 2; min-width: 300px; }
-    .info-wrapper { flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 20px; }
-
-    .admission-form-container { background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05); }
-    .form-section { margin-bottom: 28px; }
-    .form-section h3 { padding-bottom: 10px; border-bottom: 1px solid #C8E6C9; margin-bottom: 18px; color: #386641; }
-    .form-row { display: flex; flex-wrap: wrap; margin: 0 -10px; }
-    .form-group { flex: 1 0 260px; margin: 0 10px 18px; }
-    .form-group label { display: block; margin-bottom: 7px; font-weight: 600; color: #113D43; }
-    .form-group input, .form-group select, .form-group textarea {
-      width: 100%; padding: 11px 14px; border: 1px solid #C8E6C9; border-radius: 6px;
-      font-family: inherit; font-size: 15px; transition: border-color 0.25s; background: #fff;
-    }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: #4CAF50; outline: none; box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
-    }
-    .form-group .is-invalid { border-color: #e53935 !important; }
-    .required::after { content: " *"; color: #e53935; }
-    .error { color: #e53935; font-size: 13px; margin-top: 5px; display: none; }
-    .error.show { display: block; }
-
-    .form-submit { text-align: center; margin-top: 12px; }
-    .submit-btn {
-      background: linear-gradient(135deg, #4CAF50, #45a049); color: #fff;
-      padding: 12px 28px; font-size: 16px; border-radius: 6px; font-weight: 600;
-    }
-    .submit-btn:hover { background: linear-gradient(135deg, #45a049, #388E3C); }
-
-    .success-message {
-      display: none; background: linear-gradient(135deg, #4CAF50, #45a049);
-      color: #fff; padding: 18px; border-radius: 8px; text-align: center; margin-top: 20px;
-    }
-    .success-message.show { display: block; }
-
-    /* Info cards */
-    .info-item {
-      background: #ffffff; padding: 22px; border-radius: 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); border: 1px solid rgba(200, 230, 201, 0.8);
-    }
-    .info-item h4 {
-      color: #2E7D32; margin-bottom: 12px; font-size: 1.2em; font-weight: 700;
-      border-bottom: 2px solid #C8E6C9; padding-bottom: 8px;
-    }
-    .info-item p { margin-bottom: 8px; color: #424242; }
-    .info-item ul { margin-left: 18px; color: #424242; }
-
-    @media (max-width: 768px) {
-      .admission-container { margin: 16px auto 48px; padding: 14px; }
-      .admission-form-container { padding: 18px; }
-      .form-group { flex: 1 0 100%; }
+    /* ===== প্রিন্ট: শুধু খসড়া থাকবে ===== */
+    @media print {
+      .header_container,
+      .nav_bar,
+      .notice-marquee,
+      .right-sidebar,
+      .admission-buttons,
+      .admission-tools,
+      .admission-status,
+      .admission-empty,
+      #admissionDraftForm,
+      .bottom-actions,
+      .site-footer,
+      #backToTop,
+      .feedback-form,
+      #feedbackBtn {
+        display: none !important;
+      }
+      .main-container {
+        display: block;
+      }
+      .admission-form-box {
+        border: none;
+        padding: 0;
+      }
     }
   </style>
 </head>
 <body>
-  
-  <!-- Navbar -->
-  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">হোম</a>
-      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
-      <a href="teachers.html">শিক্ষক</a>
-      <a href="students.html">শিক্ষার্থী</a>
-      <a href="results.html">ফলাফল</a>
-      <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="gallery.html">গ্যালারি</a>
-      <a href="admission.html" class="active" aria-current="page">ভর্তি</a>
-      <a href="advice.html">পরামর্শ</a>
 
-      <div class="dropdown" id="dropdown">
-        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-        </div>
-      </div>
-      <a href="contact.html">যোগাযোগ</a>
-    </div>
-
-    <div class="search-box">
-      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
-    </div>
-
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
-  </nav>
-
-  <!-- Back to Home Button -->
-  <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
-
-  <section id="admission" class="admission-container">
-    <div class="admission-header">
-      <h1>ভর্তি সংক্রান্ত তথ্য</h1>
-      <p>আমাদের বিদ্যালয়ে ভর্তি প্রক্রিয়া সম্পর্কে সকল প্রয়োজনীয় তথ্য এখানে প্রদান করা হয়েছে। অনুগ্রহ করে নিচের ধাপগুলো অনুসরণ করুন।</p>
-    </div>
-
-    <div class="admission-steps">
-      <div class="step">
-        <div class="step-number">১</div>
-        <h3>আবেদন ফর্ম পূরণ</h3>
-        <p>নিচের ফর্মটি সঠিকভাবে পূরণ করুন এবং প্রয়োজনীয় কাগজপত্র সংযুক্ত করুন</p>
-      </div>
-      <div class="step">
-        <div class="step-number">২</div>
-        <h3>যাচাইকরণ</h3>
-        <p>আমাদের কর্মকর্তারা আপনার জমা দেওয়া তথ্য যাচাই করবেন</p>
-      </div>
-      <div class="step">
-        <div class="step-number">৩</div>
-        <h3>নিশ্চিতকরণ</h3>
-        <p>ভর্তি নিশ্চিত করার জন্য আপনাকে কল বা এসএমএস পাঠানো হবে</p>
+  <!-- ===== শেয়ার্ড অংশ (build-partials দিয়ে বসবে) ===== -->
+  <!-- include: school-site/partials/header.html -->
+<div class="header_container">
+  <header>
+    <div class="left_text"></div>
+    <div class="header-content">
+      <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+      <div class="text-content">
+        <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+        <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
       </div>
     </div>
+    <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+  </header>
+</div>
+  <!-- /include: school-site/partials/header.html -->
+  <!-- include: school-site/partials/nav.html -->
+<nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+  <div class="nav-links" id="navLinks">
+    <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+    <a href="teachers.html">শিক্ষক</a>
+    <a href="students.html">শিক্ষার্থী</a>
+    <a href="results.html">ফলাফল</a>
+    <a href="notices.html">নোটিশ বোর্ড</a>
+    <a href="gallery.html">গ্যালারি</a>
+    <a href="admission.html">ভর্তি</a>
+    <a href="advice.html">পরামর্শ</a>
 
-    <div class="form-info-container">
-      <!-- ===== Form Column ===== -->
-      <div class="form-wrapper">
-        <div class="admission-form-container">
-          <h2 style="text-align:center;margin-bottom:26px;color:#113D43;">ভর্তি ফর্ম</h2>
+    <div class="dropdown" id="dropdown">
+      <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+      <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+        <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+        <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+        <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+      </div>
+    </div>
+    <a href="contact.html">যোগাযোগ</a>
+  </div>
 
-          <form id="admissionForm" novalidate>
-            <!-- Student Information -->
-            <div class="form-section">
-              <h3>ছাত্র/ছাত্রীর তথ্য</h3>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="studentNameBn" class="required">ছাত্র/ছাত্রীর নাম (বাংলায়)</label>
-                  <input type="text" id="studentNameBn" name="studentNameBn" required />
-                  <div class="error" id="studentNameBnError">নাম প্রয়োজন</div>
-                </div>
-                <div class="form-group">
-                  <label for="studentNameEn" class="required">ছাত্র/ছাত্রীর নাম (ইংরেজিতে)</label>
-                  <input type="text" id="studentNameEn" name="studentNameEn" required />
-                  <div class="error" id="studentNameEnError">নাম প্রয়োজন</div>
-                </div>
-              </div>
+  <div class="search-box">
+    <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" autocomplete="off" />
+    <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+  </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="birthRegNo" class="required">জন্মনিবন্ধন নম্বর</label>
-                  <input type="text" id="birthRegNo" name="birthRegNo" required />
-                  <div class="error" id="birthRegNoError">জন্মনিবন্ধন নম্বর প্রয়োজন</div>
-                </div>
-                <div class="form-group">
-                  <label for="birthDate" class="required">জন্ম তারিখ</label>
-                  <input type="date" id="birthDate" name="birthDate" required />
-                  <div class="error" id="birthDateError">জন্ম তারিখ প্রয়োজন</div>
-                </div>
-              </div>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+</nav>
+  <!-- /include: school-site/partials/nav.html -->
+  <!-- include: school-site/partials/marquee.html -->
+<div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
+  <div class="notice-label">
+    <span class="pulse-dot" aria-hidden="true"></span>
+    <span class="atlast">সর্বশেষ</span>
+  </div>
+  <div class="notice-viewport">
+    <div class="notice-track" id="noticeTrack">
+      <span class="notice-item">📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।</span>
+      <span class="notice-item">📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।</span>
+      <span class="notice-item">📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।</span>
+      <span class="notice-item">📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।</span>
+      <span class="notice-item">📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।</span>
+      <span class="notice-item">📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।</span>
+      <span class="notice-item">📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।</span>
+      <span class="notice-item">📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।</span>
+      <span class="notice-item">📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।</span>
+    </div>
+  </div>
+</div>
+  <!-- /include: school-site/partials/marquee.html -->
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="gender" class="required">লিঙ্গ</label>
-                  <select id="gender" name="gender" required>
-                    <option value="">নির্বাচন করুন</option>
-                    <option value="male">পুরুষ</option>
-                    <option value="female">মহিলা</option>
-                    <option value="other">অন্যান্য</option>
-                  </select>
-                  <div class="error" id="genderError">লিঙ্গ নির্বাচন করুন</div>
-                </div>
-                <div class="form-group">
-                  <label for="bloodGroup">রক্তের গ্রুপ (যদি থাকে)</label>
-                  <select id="bloodGroup" name="bloodGroup">
-                    <option value="">নির্বাচন করুন</option>
-                    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-                    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-                  </select>
-                </div>
-              </div>
+  <!-- ===== মূল লেআউট ===== -->
+  <div class="main-container">
+    <main class="content-main">
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="class" class="required">যে শ্রেণিতে ভর্তি হতে ইচ্ছুক</label>
-                  <select id="class" name="class" required>
-                    <option value="">নির্বাচন করুন</option>
-                    <option value="4plus">৪+</option>
-                    <option value="5plus">৫+</option>
-                    <option value="1">১ম শ্রেণি</option>
-                    <option value="2">২য় শ্রেণি</option>
-                    <option value="3">৩য় শ্রেণি</option>
-                    <option value="4">৪র্থ শ্রেণি</option>
-                    <option value="5">৫ম শ্রেণি</option>
-                  </select>
-                  <div class="error" id="classError">শ্রেণি নির্বাচন করুন</div>
-                </div>
-                <div class="form-group">
-                  <label for="previousSchool">পূর্ববর্তী বিদ্যালয় (যদি থাকে)</label>
-                  <input type="text" id="previousSchool" name="previousSchool" />
-                </div>
-              </div>
-            </div>
+      <section class="main-section" id="admission">
+        <div class="section-box">
+          <div class="section-main-header">📝 ভর্তি ২০২৭</div>
 
-            <!-- Parent/Guardian Information -->
-            <div class="form-section">
-              <h3>পিতামাতা/অভিভাবকের তথ্য</h3>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="fatherName" class="required">পিতার নাম</label>
-                  <input type="text" id="fatherName" name="fatherName" required />
-                  <div class="error" id="fatherNameError">পিতার নাম প্রয়োজন</div>
-                </div>
-                <div class="form-group">
-                  <label for="motherName" class="required">মাতার নাম</label>
-                  <input type="text" id="motherName" name="motherName" required />
-                  <div class="error" id="motherNameError">মাতার নাম প্রয়োজন</div>
-                </div>
-              </div>
+          <div class="admission-banner">
+            📢 ২০২৭ শিক্ষাবর্ষে ৪+, ৫+ (প্রাক-প্রাথমিক) এবং ১ম থেকে ৫ম শ্রেণিতে ভর্তি কার্যক্রম চলমান। ভর্তি সংক্রান্ত যেকোনো সহায়তার জন্য বিদ্যালয় অফিসে যোগাযোগ করুন।
+          </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="fatherNid" class="required">পিতার NID</label>
-                  <input type="text" id="fatherNid" name="fatherNid" required />
-                  <div class="error" id="fatherNidError">পিতার NID প্রয়োজন</div>
-                </div>
-                <div class="form-group">
-                  <label for="motherNid" class="required">মাতার NID</label>
-                  <input type="text" id="motherNid" name="motherNid" required />
-                  <div class="error" id="motherNidError">মাতার NID প্রয়োজন</div>
-                </div>
-              </div>
+          <div class="admission-buttons">
+            <a href="admission-section.html">📖 ভর্তি সংক্রান্ত তথ্য</a>
+            <a class="is-green" href="admission-form.pdf" target="_blank" rel="noopener">⬇️ ভর্তি ফরম ডাউনলোড</a>
+          </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="fatherPhone" class="required">মোবাইল (পিতা)</label>
-                  <input type="tel" id="fatherPhone" name="fatherPhone" required pattern="[0-9]{11}" />
-                  <div class="error" id="fatherPhoneError">সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)</div>
-                </div>
-                <div class="form-group">
-                  <label for="motherPhone" class="required">মোবাইল (মাতা)</label>
-                  <input type="tel" id="motherPhone" name="motherPhone" required pattern="[0-9]{11}" />
-                  <div class="error" id="motherPhoneError">সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)</div>
-                </div>
-              </div>
+          <div class="admission-tools">
+            <input
+              type="search"
+              id="admissionSearch"
+              class="admission-search"
+              placeholder="ভর্তি তথ্য খুঁজুন..."
+              aria-label="ভর্তি তথ্য অনুসন্ধান"
+              autocomplete="off"
+            />
+          </div>
 
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="guardian">অভিভাবকের নাম (যদি থাকে)</label>
-                  <input type="text" id="guardian" name="guardian" />
-                </div>
-                <div class="form-group">
-                  <label for="guardianPhone">অভিভাবকের মোবাইল</label>
-                  <input type="tel" id="guardianPhone" name="guardianPhone" pattern="[0-9]{11}" />
-                  <div class="error" id="guardianPhoneError">সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)</div>
-                </div>
-              </div>
-            </div>
+          <p class="admission-status" id="admissionStatus" role="status" aria-live="polite" hidden></p>
 
-            <!-- Address Information -->
-            <div class="form-section">
-              <h3>ঠিকানা</h3>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="address" class="required">বর্তমান ঠিকানা</label>
-                  <textarea id="address" name="address" rows="3" required placeholder="গ্রাম, ডাকঘর, ইউনিয়ন, উপজেলা, জেলা লিখুন..."></textarea>
-                  <div class="error" id="addressError">ঠিকানা প্রয়োজন</div>
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="district" class="required">জেলা</label>
-                  <input type="text" id="district" name="district" required />
-                  <div class="error" id="districtError">জেলা প্রয়োজন</div>
-                </div>
-                <div class="form-group">
-                  <label for="postCode" class="required">পোস্ট কোড</label>
-                  <input type="text" id="postCode" name="postCode" required pattern="[0-9]{4}" />
-                  <div class="error" id="postCodeError">সঠিক পোস্ট কোড দিন (৪ ডিজিট)</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Documents -->
-            <div class="form-section">
-              <h3>প্রয়োজনীয় কাগজপত্র</h3>
-              <p style="margin-bottom:12px;">নিচের কাগজপত্রগুলো ভর্তির সময় জমা দিতে হবে:</p>
+          <div class="admission-grid" id="admissionInfoGrid">
+            <article class="admission-card">
+              <h3>🎒 ভর্তির শ্রেণিসমূহ</h3>
               <ul>
-                <li>ছাত্র/ছাত্রীর স্কুলড্রেস পরিহিত ১ কপি পাসপোর্ট সাইজের ছবি</li>
-                <li>জন্ম নিবন্ধন সনদপত্রের ফটোকপি</li>
-                <li>পূর্ববর্তী শ্রেণির অগ্রগতি প্রতিবেদন (যদি থাকে)</li>
-                <li>পিতামাতার জাতীয় পরিচয়পত্রের ফটোকপি</li>
+                <li>প্রাক-প্রাথমিক (৪+ বছর)</li>
+                <li>প্রাক-প্রাথমিক (৫+ বছর)</li>
+                <li>১ম থেকে ৫ম শ্রেণি (আসন সাপেক্ষে)</li>
               </ul>
-            </div>
+            </article>
 
-            <div class="form-submit">
-              <button type="submit" class="submit-btn">আবেদন জমা দিন</button>
-            </div>
+            <article class="admission-card">
+              <h3>📄 প্রয়োজনীয় কাগজপত্র</h3>
+              <ul>
+                <li>অনলাইন জন্ম নিবন্ধন সনদের কপি</li>
+                <li>শিক্ষার্থীর ২ কপি পাসপোর্ট সাইজ ছবি</li>
+                <li>পিতা-মাতা/অভিভাবকের NID কপি</li>
+                <li>পূর্বের শ্রেণির ছাড়পত্র (প্রযোজ্য ক্ষেত্রে)</li>
+              </ul>
+            </article>
 
-            <div class="success-message" id="successMessage" role="status" aria-live="polite">
-              <h3>আবেদন যাচাই সম্পন্ন হয়েছে!</h3>
-              <p>ফর্মের তথ্যগুলো সঠিক পাওয়া গেছে। চূড়ান্ত ভর্তির জন্য বিদ্যালয় অফিসে যোগাযোগ করুন।</p>
-            </div>
-          </form>
-        </div>
-      </div>
+            <article class="admission-card">
+              <h3>🕒 অফিস ও যোগাযোগ</h3>
+              <ul>
+                <li>রবিবার – বৃহস্পতিবার (সকাল ৯:০০ – বিকেল ৪:১৫)</li>
+                <li>মোবাইল: 01716-651946</li>
+                <li>ঠিকানা: গয়হাট্টা, উল্লাপাড়া, সিরাজগঞ্জ</li>
+              </ul>
+            </article>
+          </div>
 
-      <!-- ===== Info Sidebar ===== -->
-      <aside class="info-wrapper">
-        <div class="info-item">
-          <h4>যোগাযোগ ও সময়সূচী</h4>
-          <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
-          <p><strong>মোবাইল:</strong> <a href="tel:+8801716651946">+8801716651946</a></p>
-          <p><strong>ই-মেইল:</strong> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></p>
-        </div>
-        <div class="info-item">
-          <h4>ভর্তির নোট</h4>
-          <ul>
-            <li>ভর্তি ফর্ম সম্পূর্ণ বিনামূল্যে।</li>
-            <li>জন্মনিবন্ধন ও NID কপি যাচাইসাপেক্ষে শ্রেণি নির্ধারণ করা হয়।</li>
-          </ul>
-        </div>
-      </aside>
-    </div>
-  </section>
+          <p class="admission-empty" id="admissionEmpty" hidden>
+            কোনো তথ্য পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখুন।
+          </p>
 
-  <!-- Footer -->
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+          <div class="admission-form-box">
+            <h3>✍️ প্রাথমিক ভর্তি আবেদন (প্রিন্টযোগ্য খসড়া)</h3>
+            <form id="admissionDraftForm">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="studentName">শিক্ষার্থীর নাম *</label>
+                  <input type="text" id="studentName" required placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন" />
+                </div>
+                <div class="form-field">
+                  <label for="targetClass">কাঙ্ক্ষিত শ্রেণি *</label>
+                  <select id="targetClass" required>
+                    <option value="">নির্বাচন করুন</option>
+                    <option value="প্রাক-প্রাথমিক (৪+)">প্রাক-প্রাথমিক (৪+)</option>
+                    <option value="প্রাক-প্রাথমিক (৫+)">প্রাক-প্রাথমিক (৫+)</option>
+                    <option value="১ম শ্রেণি">১ম শ্রেণি</option>
+                    <option value="২য় শ্রেণি">২য় শ্রেণি</option>
+                    <option value="৩য় শ্রেণি">৩য় শ্রেণি</option>
+                    <option value="৪র্থ শ্রেণি">৪র্থ শ্রেণি</option>
+                    <option value="৫ম শ্রেণি">৫ম শ্রেণি</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="guardianName">পিতা / মাতা / অভিভাবকের নাম *</label>
+                  <input type="text" id="guardianName" required placeholder="অভিভাবকের নাম লিখুন" />
+                </div>
+                <div class="form-field">
+                  <label for="guardianPhone">মোবাইল নম্বর *</label>
+                  <input
+                    type="tel"
+                    id="guardianPhone"
+                    required
+                    pattern="01[3-9][0-9]{8}"
+                    title="১১ সংখ্যার মোবাইল নম্বর লিখুন, যেমন 01XXXXXXXXX"
+                    placeholder="01XXXXXXXXX"
+                    inputmode="numeric"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="birthReg">জন্ম নিবন্ধন নম্বর (ঐচ্ছিক)</label>
+                  <input type="text" id="birthReg" placeholder="জন্ম নিবন্ধন নম্বর" inputmode="numeric" />
+                </div>
+                <div class="form-field">
+                  <label for="address">বর্তমান ঠিকানা</label>
+                  <input type="text" id="address" placeholder="গ্রাম, ওয়ার্ড, ডাকঘর" />
+                </div>
+              </div>
+
+              <div class="form-field form-field-wide">
+                <label for="remarks">অতিরিক্ত মন্তব্য</label>
+                <textarea id="remarks" rows="2" placeholder="পূর্বের বিদ্যালয় বা বিশেষ কোনো তথ্য থাকলে লিখুন"></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn primary">খসড়া তৈরি করুন</button>
+                <button type="button" class="btn" id="copyDraftBtn" disabled>সারসংক্ষেপ কপি</button>
+                <button type="button" class="btn" id="printDraftBtn" disabled>প্রিন্ট করুন</button>
+                <button type="reset" class="btn" id="resetDraftBtn">রিসেট</button>
+              </div>
+            </form>
+
+            <div class="preview-box" id="draftPreview" hidden></div>
+          </div>
+
+          <div class="bottom-actions">
+            <a class="action-pill-btn secondary" href="index.html">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+              <span>মূল পাতায় ফিরে যান</span>
+            </a>
+            <a class="action-pill-btn primary" href="notices.html">
+              <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+              <span>নোটিশ বোর্ড দেখুন</span>
+            </a>
           </div>
         </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-        </p>
+      </section>
+
+    </main>
+
+    <!-- ===== ডান সাইডবার (শেয়ার্ড) ===== -->
+    <!-- include: school-site/partials/sidebar.html -->
+<aside class="right-sidebar">
+
+  <div class="sidebar-box sidebar-schedule">
+    <div class="datetime-banner" id="datetimeBanner"></div>
+    <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
+    <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
+    <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
+    <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
+    <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
+  </div>
+
+  <div class="sidebar-box sidebar-dates">
+    <h3>📅 ২০২৭ সালের পরীক্ষার সম্ভাব্য তারিখ</h3>
+
+    <h4>পরীক্ষা</h4>
+    <ul class="sidebar-dates-list">
+      <li><span class="date">২৫ মে</span> <span class="event">প্রথম প্রান্তিক পরীক্ষা</span></li>
+      <li><span class="date">২০ আগস্ট</span> <span class="event">দ্বিতীয় প্রান্তিক পরীক্ষা</span></li>
+      <li><span class="date">০১ ডিসেম্বর</span> <span class="event">তৃতীয় প্রান্তিক পরীক্ষা</span></li>
+      <li><span class="date">২০ ডিসেম্বর</span> <span class="event">৫ম শ্রেণির বৃত্তি পরীক্ষা শুরু</span></li>
+    </ul>
+  </div>
+
+  <div class="sidebar-box sidebar-links">
+    <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
+    <ul>
+      <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+      <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+      <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
+      <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
+      <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
+    </ul>
+  </div>
+
+  <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
+</aside>
+    <!-- /include: school-site/partials/sidebar.html -->
+  </div>
+
+  <!-- ===== ফুটার (শেয়ার্ড, ব্যাক-টু-টপ ও মতামত ফর্মসহ) ===== -->
+  <!-- include: school-site/partials/footer.html -->
+<footer class="site-footer" aria-label="ফুটার">
+
+  <div class="footer-grid">
+
+    <!-- ১. ব্র্যান্ড -->
+    <div class="footer-col footer-brand">
+      <div class="footer-brand-head">
+        <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
       </div>
 
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
+      <p class="footer-desc">
+        শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
       </p>
+
+      <p class="footer-address">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+      </p>
+
+      <div class="footer-actions">
+        <a class="act-call" href="tel:+8801716651946">
+          <i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন
+        </a>
+        <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+        </a>
+        <a class="act-mail" href="mailto:ggps1929@gmail.com">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল
+        </a>
+      </div>
     </div>
-  </footer>
 
+    <!-- ২. দ্রুত লিংক -->
+    <div class="footer-col">
+      <h4>দ্রুত লিংক</h4>
+      <ul class="footer-links">
+        <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+        <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+        <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+        <li><a href="results.html">ফলাফল</a></li>
+        <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+        <li><a href="admission.html">ভর্তি তথ্য</a></li>
+      </ul>
+    </div>
+
+    <!-- ৩. যোগাযোগ ও পোর্টাল -->
+    <div class="footer-col">
+      <h4>যোগাযোগ ও পোর্টাল</h4>
+      <ul class="footer-contact">
+        <li>
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span>
+        </li>
+        <li>
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <a href="tel:+8801716651946">+8801716651946</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a>
+        </li>
+      </ul>
+
+      <p class="footer-sub">সরকারি পোর্টাল</p>
+      <ul class="footer-contact">
+        <li>
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+            IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+          <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+            প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- ৪. ডিজাইনার ও ডেভেলপার -->
+    <div class="footer-col">
+      <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+
+      <div class="dev-card">
+        <div class="dev-top">
+          <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+          <div class="dev-info">
+            <strong>Md. Rasheduzzaman</strong>
+            <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+          </div>
+        </div>
+
+        <p class="dev-school">
+          গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ
+        </p>
+
+        <a class="dev-btn"
+           href="https://www.facebook.com/md.rasheduzzaman.rashed.227094"
+           target="_blank" rel="noopener">
+          ফেসবুকে যোগাযোগ করুন
+          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- নিচের অংশ -->
+  <div class="footer-bottom">
+
+    <div class="footer-updated">
+      🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span>
+    </div>
+
+    <div class="footer-bottom-inner">
+      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+      <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
+    </div>
+
+  </div>
+
+</footer>
+  <!-- /include: school-site/partials/footer.html -->
+
+  <script src="school-site/js/components.js"></script>
   <script>
-    "use strict";
+    (function () {
+      'use strict';
 
-    document.addEventListener("DOMContentLoaded", () => {
-      const yearEl = document.getElementById("currentYear");
-      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+      const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+      const toBn = (n) => String(n).replace(/\d/g, (d) => BN_DIGITS[d]);
 
-      const navbar = document.getElementById("navbar");
-      const menuToggle = document.getElementById("menuToggle");
-      const navLinks = document.getElementById("navLinks");
-      const dropdown = document.getElementById("dropdown");
-      const othersMenu = document.getElementById("othersMenu");
-      const searchInput = document.getElementById("searchInput");
-      const clearSearchBtn = document.getElementById("clearSearchBtn");
-      const searchBtn = document.getElementById("searchBtn");
+      /* ---------- ভর্তি তথ্য কার্ড অনুসন্ধান ---------- */
+      const searchInput = document.getElementById('admissionSearch');
+      const statusEl = document.getElementById('admissionStatus');
+      const emptyEl = document.getElementById('admissionEmpty');
+      const grid = document.getElementById('admissionInfoGrid');
+      const cards = Array.from(grid.querySelectorAll('.admission-card'));
 
-      function closeNavMenu() {
-        navbar?.classList.remove("open", "menu-open", "active");
-        navLinks?.classList.remove("open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-        if (menuToggle) menuToggle.textContent = "☰";
-        dropdown?.classList.remove("open", "active");
-        othersMenu?.setAttribute("aria-expanded", "false");
-      }
+      function applyCardFilter() {
+        const raw = searchInput.value.trim();
+        const q = raw.toLowerCase();
+        let visible = 0;
 
-      menuToggle?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = navLinks?.classList.toggle("open");
-        navbar?.classList.toggle("menu-open", Boolean(isOpen));
-        menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-      });
-
-      function toggleDropdown(e) {
-        if (window.innerWidth <= 768) {
-          e.preventDefault();
-          e.stopPropagation();
-          const willOpen = !dropdown?.classList.contains("open");
-          dropdown?.classList.toggle("open", willOpen);
-          dropdown?.classList.toggle("active", willOpen);
-          othersMenu?.setAttribute("aria-expanded", String(willOpen));
-        }
-      }
-
-      othersMenu?.addEventListener("click", toggleDropdown);
-      othersMenu?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") toggleDropdown(e);
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!navbar?.contains(e.target)) closeNavMenu();
-      });
-
-      function syncClearSearchBtn() {
-        if (!searchInput || !clearSearchBtn) return;
-        clearSearchBtn.hidden = searchInput.value.trim().length === 0;
-      }
-
-      function handleSearch() {
-        const query = (searchInput?.value ?? "").trim();
-        if (!query) {
-          searchInput?.focus();
-          return;
-        }
-        window.location.href = `admission.html?q=${encodeURIComponent(query)}`;
-      }
-
-      searchInput?.addEventListener("input", syncClearSearchBtn);
-      searchBtn?.addEventListener("click", handleSearch);
-      searchInput?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          handleSearch();
-        }
-      });
-      clearSearchBtn?.addEventListener("click", () => {
-        if (!searchInput) return;
-        searchInput.value = "";
-        syncClearSearchBtn();
-        searchInput.focus();
-      });
-
-      function syncScrollState() {
-        navbar?.classList.toggle("scrolled", window.scrollY > 50);
-      }
-
-      window.addEventListener("scroll", syncScrollState);
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) closeNavMenu();
-        syncScrollState();
-      });
-      syncScrollState();
-
-      // Form validation
-      const form = document.getElementById("admissionForm");
-      const successMsg = document.getElementById("successMessage");
-
-      form?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        let allValid = true;
-        const fields = form.querySelectorAll("input, select, textarea");
-
-        fields.forEach((field) => {
-          const errorEl = document.getElementById(`${field.id}Error`);
-          const val = field.value.trim();
-          let valid = true;
-
-          if (field.hasAttribute("required") && !val) valid = false;
-          if (valid && field.hasAttribute("pattern") && val) {
-            const regex = new RegExp(`^${field.getAttribute("pattern")}$`);
-            if (!regex.test(val)) valid = false;
-          }
-
-          field.classList.toggle("is-invalid", !valid);
-          if (errorEl) errorEl.classList.toggle("show", !valid);
-          if (!valid) allValid = false;
+        cards.forEach((card) => {
+          const show = !q || card.textContent.toLowerCase().includes(q);
+          card.hidden = !show;
+          if (show) visible++;
         });
 
-        if (successMsg) successMsg.classList.toggle("show", allValid);
-        if (!allValid) {
-          form.querySelector(".is-invalid")?.focus();
-        }
+        grid.hidden = visible === 0;
+        emptyEl.hidden = visible !== 0;
+        statusEl.hidden = !q;
+        statusEl.textContent = q
+          ? `"${raw}" এর জন্য ${toBn(visible)}টি তথ্য কার্ড পাওয়া গেছে।`
+          : '';
+      }
+
+      searchInput.addEventListener('input', applyCardFilter);
+
+      /* ---------- আবেদন খসড়া ---------- */
+      const form = document.getElementById('admissionDraftForm');
+      const preview = document.getElementById('draftPreview');
+      const copyBtn = document.getElementById('copyDraftBtn');
+      const printBtn = document.getElementById('printDraftBtn');
+      const COPY_LABEL = 'সারসংক্ষেপ কপি';
+      let latestSummary = '';
+
+      function fieldValue(id, fallback) {
+        const v = document.getElementById(id).value.trim();
+        return v || fallback;
+      }
+
+      function buildSummaryLines() {
+        return [
+          'ভর্তি আবেদন খসড়া — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়',
+          `শিক্ষার্থীর নাম: ${fieldValue('studentName', 'উল্লেখ নেই')}`,
+          `শ্রেণি: ${fieldValue('targetClass', 'উল্লেখ নেই')}`,
+          `অভিভাবক: ${fieldValue('guardianName', 'উল্লেখ নেই')}`,
+          `মোবাইল: ${fieldValue('guardianPhone', 'উল্লেখ নেই')}`,
+          `জন্ম নিবন্ধন: ${fieldValue('birthReg', 'উল্লেখ নেই')}`,
+          `ঠিকানা: ${fieldValue('address', 'উল্লেখ নেই')}`,
+          `মন্তব্য: ${fieldValue('remarks', 'নেই')}`
+        ];
+      }
+
+      function setDraftButtons(ready) {
+        copyBtn.disabled = !ready;
+        printBtn.disabled = !ready;
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const lines = buildSummaryLines();
+        latestSummary = lines.join('\n');
+
+        // ইনপুট সরাসরি HTML হিসেবে বসানো হয় না (textContent ব্যবহার)
+        preview.replaceChildren();
+        lines.forEach((line, i) => {
+          const row = document.createElement('div');
+          if (i === 0) {
+            const strong = document.createElement('strong');
+            strong.textContent = line;
+            row.appendChild(strong);
+          } else {
+            row.textContent = line;
+          }
+          preview.appendChild(row);
+        });
+
+        preview.hidden = false;
+        copyBtn.textContent = COPY_LABEL;
+        setDraftButtons(true);
+        preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
-    });
+
+      form.addEventListener('reset', () => {
+        latestSummary = '';
+        preview.hidden = true;
+        preview.replaceChildren();
+        copyBtn.textContent = COPY_LABEL;
+        setDraftButtons(false);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!latestSummary) return;
+        try {
+          await navigator.clipboard.writeText(latestSummary);
+          copyBtn.textContent = 'কপি হয়েছে';
+        } catch (err) {
+          copyBtn.textContent = 'কপি ব্যর্থ';
+        }
+        setTimeout(() => { copyBtn.textContent = COPY_LABEL; }, 1800);
+      });
+
+      printBtn.addEventListener('click', () => {
+        if (!latestSummary) return;
+        window.print();
+      });
+    })();
   </script>
 </body>
 </html>
