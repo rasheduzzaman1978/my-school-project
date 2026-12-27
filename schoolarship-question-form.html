@@ -1,157 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon">
+<link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon">
+<title>প্রাথমিক বিদ্যালয়ের বৃত্তি পরীক্ষার প্রশ্নকাঠামো ২০২৬</title>
 
-<title>প্রাথমিক বিদ্যালয়ের বৃত্তি পরীক্ষার প্রশ্নকাঠামো ২০২৬</title>
-
+<!-- Fonts & Icons -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="school-site/css/sections.css" />
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
+<!-- Stylesheets -->
+<link rel="stylesheet" href="school-site/css/base.css">
+<link rel="stylesheet" href="school-site/css/layout.css">
+<link rel="stylesheet" href="school-site/css/sections.css">
+<link rel="stylesheet" href="school-site/css/footer.css">
+
+<style>
 body {
-    font-family: "Noto Sans Bengali", "SutonnyMJ", "Kalpurush", Arial, sans-serif;
-    background: linear-gradient(135deg, #F0F2BD 0%, #B8CFCE 100%);
-    min-height: 100vh;
-    line-height: 1.6;
-    color: #113D43;
     word-break: keep-all;
     hyphens: none;
 }
 
-/* ================= NAVBAR ================= */
-
-.nav_bar {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #DDF6D2, #C8E6C9);
-    padding: 0 20px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 15px rgba(0,0,0,.1);
-    backdrop-filter: blur(10px);
-    transition: all .3s ease;
-}
-
-.nav_bar.scrolled {
-    background: rgba(221,246,210,.95);
-    backdrop-filter: blur(15px);
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.nav_bar a {
-    color: #113D43;
-    font-size: 20px;
-    font-weight: 500;
-    padding: 12px 16px;
-    text-decoration: none;
-    border-radius: 8px;
-    white-space: nowrap;
-    transition: .3s ease;
-}
-
-.nav_bar a:hover {
-    background: linear-gradient(135deg, #4CAF50, #45a049);
-    color: #fff;
-}
-
-/* Dropdown */
-
-.dropdown {
-    position: relative;
-    display: inline-block;
-}
-
-.dropdown-content {
-    display: none;
-    position: absolute;
-    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
-    min-width: 200px;
-    box-shadow: 0 8px 16px rgba(0,0,0,.2);
-    border-radius: 8px;
-    z-index: 1001;
-    overflow: hidden;
-}
-
-.dropdown-content a {
-    display: block;
-    padding: 12px 16px;
-    font-size: 16px;
-}
-
-@media (min-width:769px) {
-    .dropdown:hover .dropdown-content {
-        display: block;
-    }
-}
-
-/* Search */
-
-.search-box {
-    display: flex;
-    align-items: center;
-    background: #fff;
-    border-radius: 25px;
-    overflow: hidden;
-    box-shadow: 0 3px 10px rgba(0,0,0,.1);
-    position: absolute;
-    right: 20px;
-    top: 50%;
-    transform: translateY(-50%);
-}
-
-.search-box input {
-    padding: 8px 16px;
-    border: none;
-    outline: none;
-    width: 200px;
-    font-size: 16px;
-    font-family: inherit;
-}
-
-.search-box button {
-    padding: 8px 13px;
-    border: none;
-    background: #FF9800;
-    color: #fff;
-    cursor: pointer;
-    font-size: 16px;
-}
-
-/* Mobile Menu */
-
-.menu-toggle {
-    display: none;
-    font-size: 24px;
-    color: #386641;
-    cursor: pointer;
-    padding: 8px;
-    border: none;
-    background: transparent;
-}
-
 /* ================= CONTENT ================= */
-
 .main-section {
     background: #fff;
     border-radius: 12px;
@@ -187,7 +61,6 @@ body {
 }
 
 /* ================= IMAGE GALLERY ================= */
-
 .gallery-container {
     display: grid;
     grid-template-columns: 1fr;
@@ -220,7 +93,6 @@ body {
 }
 
 /* ================= IMAGE MODAL ================= */
-
 .modal {
     display: none;
     position: fixed;
@@ -254,8 +126,6 @@ body {
     cursor: zoom-out;
 }
 
-/* Close Button */
-
 .close {
     position: fixed;
     top: 12px;
@@ -271,8 +141,6 @@ body {
     height: 45px;
     line-height: 40px;
 }
-
-/* Previous / Next */
 
 .arrow {
     position: fixed;
@@ -302,8 +170,6 @@ body {
     right: 15px;
 }
 
-/* Image Counter */
-
 .image-counter {
     position: fixed;
     bottom: 15px;
@@ -318,7 +184,6 @@ body {
 }
 
 /* ================= HOME BUTTON ================= */
-
 .back-home {
     position: fixed;
     right: 18px;
@@ -340,91 +205,7 @@ body {
     transform: translateY(-2px);
 }
 
-/* ================= RESPONSIVE ================= */
-
-@media (max-width:1024px) {
-    .search-box input {
-        width: 150px;
-    }
-
-    .nav_bar a {
-        font-size: 16px;
-        padding: 10px 12px;
-    }
-}
-
 @media (max-width:768px) {
-
-    .nav_bar {
-        flex-direction: column;
-        align-items: center;
-        padding: 15px 20px 0;
-    }
-
-    .menu-toggle {
-        display: block;
-        position: absolute;
-        top: 10px;
-        right: 20px;
-    }
-
-    .nav-links {
-        flex-direction: column;
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height .5s ease;
-    }
-
-    .nav_bar.active .nav-links {
-        max-height: 1000px;
-        padding-bottom: 10px;
-    }
-
-    .nav_bar a {
-        display: block;
-        width: 80%;
-        text-align: center;
-        padding: 8px;
-        margin: 3px auto;
-        background: rgba(255,255,255,.1);
-    }
-
-    .dropdown {
-        width: 80%;
-    }
-
-    .dropdown-content {
-        position: static;
-        width: 100%;
-        box-shadow: none;
-        background: rgba(255,255,255,.1);
-        margin: 5px 0;
-    }
-
-    .dropdown.active .dropdown-content {
-        display: block;
-    }
-
-    .search-box {
-        width: 80%;
-        position: static;
-        transform: none;
-        margin: 15px 0;
-        opacity: 0;
-        display: none;
-    }
-
-    .nav_bar.active .search-box {
-        display: flex;
-        opacity: 1;
-    }
-
-    .search-box input {
-        flex: 1;
-        width: auto;
-    }
-
     .main-section {
         padding: 15px;
         margin: 15px auto;
@@ -457,11 +238,14 @@ body {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
+@media print {
+    .header_container,
+    .nav_bar,
+    .search-box,
+    .back-home,
+    .modal,
+    .site-footer {
+        display: none !important;
     }
 }
 </style>
@@ -469,72 +253,60 @@ body {
 
 <body>
 
-<!-- ================= NAVBAR ================= -->
+<!-- Header & Navigation (সব পেজে একই) -->
+<div class="header_container">
+  <header>
+    <div class="left_text"></div>
+    <div class="header-content">
+      <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+      <div class="text-content">
+        <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+        <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+      </div>
+    </div>
+    <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+  </header>
+</div>
 
 <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+  <div class="nav-links" id="navLinks">
+    <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+    <a href="teachers.html">শিক্ষক</a>
+    <a href="students.html" class="active" aria-current="page">শিক্ষার্থী</a>
+    <a href="results.html">ফলাফল</a>
+    <a href="notices.html">নোটিশ বোর্ড</a>
+    <a href="gallery.html">গ্যালারি</a>
+    <a href="admission.html">ভর্তি</a>
+    <a href="advice.html">পরামর্শ</a>
 
-    <div class="nav-links" id="navLinks">
-
-        <a href="#school-info">বিদ্যালয়ের তথ্য</a>
-        <a href="#teachers">শিক্ষক</a>
-        <a href="#students">শিক্ষার্থী</a>
-        <a href="#results">ফলাফল</a>
-        <a href="#notices">নোটিশ বোর্ড</a>
-        <a href="#gallery">গ্যালারি</a>
-        <a href="#admission">ভর্তি</a>
-        <a href="#advice">পরামর্শ</a>
-
-        <div class="dropdown" id="dropdown">
-
-            <a href="#" id="othersMenu"
-               aria-haspopup="true"
-               aria-expanded="false">
-                অন্যান্য ▼
-            </a>
-
-            <div class="dropdown-content" id="othersPanel">
-                <a href="#sub1">সাব-মেনু ১</a>
-                <a href="#sub2">সাব-মেনু ২</a>
-                <a href="#sub3">সাব-মেনু ৩</a>
-                <a href="#sub4">সাব-মেনু ৪</a>
-                <a href="#sub5">সাব-মেনু ৫</a>
-            </div>
-
-        </div>
-
-        <a href="#contact">যোগাযোগ</a>
-
+    <div class="dropdown" id="dropdown">
+      <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+      <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+        <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+        <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+        <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+      </div>
     </div>
+    <a href="contact.html">যোগাযোগ</a>
+  </div>
 
-    <div class="search-box">
-        <input type="text" id="searchInput"
-               placeholder="অনুসন্ধান করুন..."
-               aria-label="অনুসন্ধান">
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="তথ্য খুঁজুন..." aria-label="অনুসন্ধান" autocomplete="off">
+    <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+    <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+  </div>
 
-        <button type="button" id="searchBtn">🔍</button>
-    </div>
-
-    <button class="menu-toggle" id="menuToggle"
-            aria-label="মেনু খুলুন"
-            aria-expanded="false">
-        ☰
-    </button>
-
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
 </nav>
 
-
 <!-- ================= IMAGE GALLERY ================= -->
-
 <section class="main-section" id="gallery">
-
     <div class="section-box">
-
         <div class="section-main-header">
-            প্রাথমিক বিদ্যালয়ের বৃত্তি পরীক্ষার প্রশ্নকাঠামো ২০২৬
+            প্রাথমিক বিদ্যালয়ের বৃত্তি পরীক্ষার প্রশ্নকাঠামো ২০২৬
         </div>
 
         <div class="gallery-container" id="galleryContainer">
-
             <div class="gallery">
                 <img src="schoolarship-question-form/1.jpg"
                      alt="বৃত্তি পরীক্ষার প্রশ্নকাঠামো - ছবি ১"
@@ -558,505 +330,302 @@ body {
                      alt="বৃত্তি পরীক্ষার প্রশ্নকাঠামো - ছবি ৪"
                      loading="lazy">
             </div>
-
         </div>
-
     </div>
-
 </section>
 
-
 <!-- ================= IMAGE MODAL ================= -->
-
-<div id="imageModal" class="modal"
-     role="dialog"
-     aria-modal="true"
-     aria-label="ছবি বড় করে দেখুন">
-
-    <button class="close" id="closeModal"
-            aria-label="বন্ধ করুন">
-        &times;
-    </button>
-
-    <button class="arrow arrow-left" id="prevBtn"
-            aria-label="পূর্ববর্তী ছবি">
-        &#10094;
-    </button>
-
-    <img id="modalImage"
-         class="modal-content"
-         src=""
-         alt="বড় ছবি">
-
-    <button class="arrow arrow-right" id="nextBtn"
-            aria-label="পরবর্তী ছবি">
-        &#10095;
-    </button>
-
+<div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="ছবি বড় করে দেখুন">
+    <button type="button" class="close" id="closeModal" aria-label="বন্ধ করুন">&times;</button>
+    <button type="button" class="arrow arrow-left" id="prevBtn" aria-label="পূর্ববর্তী ছবি">&#10094;</button>
+    <img id="modalImage" class="modal-content" src="" alt="বড় ছবি">
+    <button type="button" class="arrow arrow-right" id="nextBtn" aria-label="পরবর্তী ছবি">&#10095;</button>
     <div class="image-counter" id="imageCounter"></div>
-
 </div>
 
-
 <!-- ================= HOME BUTTON ================= -->
-
-<a href="index.html" class="back-home">
-    🏠 হোম
-</a>
+<a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
 
 <!-- ===== Footer ===== -->
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+<footer class="site-footer" aria-label="ফুটার">
+  <div class="footer-grid">
+    <div class="footer-col footer-brand">
+      <div class="footer-brand-head">
+        <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+      </div>
+      <p class="footer-desc">
+        শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+      </p>
+      <p class="footer-address">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+      </p>
+      <div class="footer-actions">
+        <a class="act-call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন</a>
+        <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        <a class="act-mail" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>দ্রুত লিংক</h4>
+      <ul class="footer-links">
+        <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+        <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+        <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+        <li><a href="results.html">ফলাফল</a></li>
+        <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+        <li><a href="admission.html">ভর্তি তথ্য</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>যোগাযোগ ও পোর্টাল</h4>
+      <ul class="footer-contact">
+        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span></li>
+        <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+8801716651946">+8801716651946</a></li>
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
+      </ul>
+      <p class="footer-sub">সরকারি পোর্টাল</p>
+      <ul class="footer-contact">
+        <li>
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+            IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+          <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+            প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+      <div class="dev-card">
+        <div class="dev-top">
+          <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+          <div class="dev-info">
+            <strong>Md. Rasheduzzaman</strong>
+            <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
           </div>
         </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
+        <p class="dev-school">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</p>
+        <a class="dev-btn" href="https://www.facebook.com/md.rasheduzzaman.rashed.227094" target="_blank" rel="noopener">
+          ফেসবুকে যোগাযোগ করুন <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
       </div>
     </div>
+  </div>
 
-    <div class="footer-bottom">
+  <div class="footer-bottom">
+    <div class="footer-updated">🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span></div>
+    <div class="footer-bottom-inner">
       <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
+      <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
     </div>
-  </footer>
+  </div>
+</footer>
+
 <!-- ================= JAVASCRIPT ================= -->
-
 <script>
-
-// =====================================
-// IMAGE GALLERY
-// =====================================
-
-// গ্যালারির সব ছবি সংগ্রহ
-
-const galleryImages = Array.from(
-    document.querySelectorAll("#galleryContainer img")
-);
-
+const galleryCards = Array.from(document.querySelectorAll("#galleryContainer .gallery"));
+const galleryImages = Array.from(document.querySelectorAll("#galleryContainer img"));
 let currentIndex = 0;
 
 const modal = document.getElementById("imageModal");
 const modalImage = document.getElementById("modalImage");
 const imageCounter = document.getElementById("imageCounter");
 
-
-// ছবি Modal-এ দেখানো
-
 function openModal(index) {
-
     currentIndex = index;
-
     modal.style.display = "flex";
-
     showImage();
-
     document.body.style.overflow = "hidden";
 }
 
-
-// নির্দিষ্ট ছবি দেখানো
-
 function showImage() {
-
     if (!galleryImages.length) return;
-
     const selectedImage = galleryImages[currentIndex];
-
     modalImage.src = selectedImage.src;
-
     modalImage.alt = selectedImage.alt;
-
     modalImage.classList.remove("zoomed");
-
-    imageCounter.textContent =
-        (currentIndex + 1) + " / " + galleryImages.length;
+    imageCounter.textContent = (currentIndex + 1) + " / " + galleryImages.length;
 }
-
-
-// Modal বন্ধ
 
 function closeModal() {
-
     modal.style.display = "none";
-
     modalImage.src = "";
-
     modalImage.classList.remove("zoomed");
-
     document.body.style.overflow = "";
-
 }
-
-
-// পরবর্তী ছবি
 
 function nextImage() {
-
-    currentIndex =
-        (currentIndex + 1) % galleryImages.length;
-
+    currentIndex = (currentIndex + 1) % galleryImages.length;
     showImage();
 }
-
-
-// পূর্ববর্তী ছবি
 
 function prevImage() {
-
-    currentIndex =
-        (currentIndex - 1 + galleryImages.length)
-        % galleryImages.length;
-
+    currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
     showImage();
 }
 
-
-// প্রতিটি ছবিতে ক্লিক করলে Modal খুলবে
-
 galleryImages.forEach((img, index) => {
-
     img.addEventListener("click", function() {
-
         openModal(index);
-
     });
-
 });
 
-
-// Modal-এর বাটন
-
-document.getElementById("closeModal")
-    .addEventListener("click", closeModal);
-
-document.getElementById("nextBtn")
-    .addEventListener("click", nextImage);
-
-document.getElementById("prevBtn")
-    .addEventListener("click", prevImage);
-
-
-// ছবিতে ক্লিক করলে Zoom In / Zoom Out
+document.getElementById("closeModal").addEventListener("click", closeModal);
+document.getElementById("nextBtn").addEventListener("click", nextImage);
+document.getElementById("prevBtn").addEventListener("click", prevImage);
 
 modalImage.addEventListener("click", function() {
-
     this.classList.toggle("zoomed");
-
 });
-
-
-// Modal-এর বাইরে ক্লিক করলে বন্ধ হবে
 
 modal.addEventListener("click", function(e) {
-
-    if (e.target === modal) {
-
-        closeModal();
-
-    }
-
+    if (e.target === modal) closeModal();
 });
-
-
-// Keyboard Support
 
 document.addEventListener("keydown", function(e) {
-
-    const isOpen = modal.style.display === "flex";
-
-    if (!isOpen) return;
-
-    if (e.key === "Escape") {
-
-        closeModal();
-
-    }
-
-    if (e.key === "ArrowRight") {
-
-        nextImage();
-
-    }
-
-    if (e.key === "ArrowLeft") {
-
-        prevImage();
-
-    }
-
+    if (modal.style.display !== "flex") return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "ArrowRight") nextImage();
+    if (e.key === "ArrowLeft") prevImage();
 });
 
-
-// =====================================
-// NAVBAR & MOBILE MENU
-// =====================================
-
+// ================= NAVBAR & MOBILE MENU =================
 const navbar = document.getElementById("navbar");
-
 const menuToggle = document.getElementById("menuToggle");
-
+const navLinksContainer = document.getElementById("navLinks");
 const dropdown = document.getElementById("dropdown");
-
 const othersMenu = document.getElementById("othersMenu");
-
-const navLinks = document.querySelectorAll(
-    '.nav-links a[href^="#"]'
-);
-
-
-// Menu Open
-
-function openMenu() {
-
-    navbar.classList.add("active");
-
-    menuToggle.textContent = "✖";
-
-    menuToggle.setAttribute("aria-expanded", "true");
-
-}
-
-
-// Menu Close
-
-function closeMenu() {
-
-    navbar.classList.remove("active");
-
-    menuToggle.textContent = "☰";
-
-    menuToggle.setAttribute("aria-expanded", "false");
-
-    dropdown.classList.remove("active");
-
-    othersMenu.setAttribute("aria-expanded", "false");
-
-}
-
-
-// Menu Toggle
-
-menuToggle.addEventListener("click", function(e) {
-
-    e.stopPropagation();
-
-    if (navbar.classList.contains("active")) {
-
-        closeMenu();
-
-    } else {
-
-        openMenu();
-
-    }
-
-});
-
-
-// Dropdown Menu
-
-othersMenu.addEventListener("click", function(e) {
-
-    if (window.innerWidth <= 768) {
-
-        e.preventDefault();
-
-        const isActive = dropdown.classList.toggle("active");
-
-        othersMenu.setAttribute(
-            "aria-expanded",
-            isActive ? "true" : "false"
-        );
-
-    } else {
-
-        e.preventDefault();
-
-    }
-
-});
-
-
-// Mobile Menu Link Click
-
-navLinks.forEach(link => {
-
-    link.addEventListener("click", function() {
-
-        if (window.innerWidth <= 768) {
-
-            closeMenu();
-
-        }
-
-    });
-
-});
-
-
-// Outside Click
-
-document.addEventListener("click", function(e) {
-
-    if (
-        window.innerWidth <= 768 &&
-        !navbar.contains(e.target) &&
-        navbar.classList.contains("active")
-    ) {
-
-        closeMenu();
-
-    }
-
-});
-
-
-// =====================================
-// SEARCH
-// =====================================
-
 const searchInput = document.getElementById("searchInput");
-
+const clearSearchBtn = document.getElementById("clearSearchBtn");
 const searchBtn = document.getElementById("searchBtn");
 
-
-function handleSearch() {
-
-    const query = searchInput.value.trim();
-
-    if (query) {
-
-        alert(
-            `অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`
-        );
-
-    } else {
-
-        alert("অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।");
-
-    }
-
+function closeNavMenu() {
+    navbar?.classList.remove("open", "menu-open", "active");
+    navLinksContainer?.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    if (menuToggle) menuToggle.textContent = "☰";
+    dropdown?.classList.remove("open", "active");
+    othersMenu?.setAttribute("aria-expanded", "false");
 }
 
-
-searchBtn.addEventListener("click", handleSearch);
-
-searchInput.addEventListener("keydown", function(e) {
-
-    if (e.key === "Enter") {
-
-        handleSearch();
-
-    }
-
+menuToggle?.addEventListener("click", function(e) {
+    e.stopPropagation();
+    const isOpen = navLinksContainer?.classList.toggle("open");
+    navbar?.classList.toggle("menu-open", Boolean(isOpen));
+    navbar?.classList.toggle("active", Boolean(isOpen));
+    menuToggle.setAttribute("aria-expanded", String(Boolean(isOpen)));
+    menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
+function toggleDropdown(e) {
+    if (window.innerWidth <= 768) {
+        e.preventDefault();
+        e.stopPropagation();
+        const willOpen = !dropdown?.classList.contains("open");
+        dropdown?.classList.toggle("open", willOpen);
+        dropdown?.classList.toggle("active", willOpen);
+        othersMenu?.setAttribute("aria-expanded", String(willOpen));
+    }
+}
 
-// =====================================
-// NAVBAR SCROLL EFFECT
-// =====================================
+othersMenu?.addEventListener("click", toggleDropdown);
+othersMenu?.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" || e.key === " ") toggleDropdown(e);
+});
+
+document.addEventListener("click", function(e) {
+    if (!navbar?.contains(e.target)) closeNavMenu();
+});
+
+function filterGallery() {
+    const q = (searchInput?.value ?? "").trim().toLowerCase();
+    if (clearSearchBtn) clearSearchBtn.hidden = q.length === 0;
+    galleryCards.forEach((card) => {
+        const altText = (card.querySelector("img")?.alt || "").toLowerCase();
+        card.hidden = q.length > 0 && !altText.includes(q);
+    });
+}
+
+searchInput?.addEventListener("input", filterGallery);
+searchBtn?.addEventListener("click", filterGallery);
+searchInput?.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        e.preventDefault();
+        filterGallery();
+    }
+});
+clearSearchBtn?.addEventListener("click", function() {
+    if (!searchInput) return;
+    searchInput.value = "";
+    filterGallery();
+    searchInput.focus();
+});
 
 function onScroll() {
-
-    navbar.classList.toggle(
-        "scrolled",
-        window.scrollY > 50
-    );
-
+    navbar?.classList.toggle("scrolled", window.scrollY > 50);
 }
 
-
 window.addEventListener("scroll", onScroll);
-
-
-// Resize
-
 window.addEventListener("resize", function() {
-
-    if (window.innerWidth > 768) {
-
-        closeMenu();
-
-    }
-
+    if (window.innerWidth > 768) closeNavMenu();
+    onScroll();
 });
-
-
-// Smooth Scrolling
-
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-
-    anchor.addEventListener("click", function(e) {
-
-        const href = this.getAttribute("href");
-
-        if (!href || href === "#") return;
-
-        const target = document.getElementById(
-            href.substring(1)
-        );
-
-        if (target) {
-
-            e.preventDefault();
-
-            target.scrollIntoView({
-
-                behavior: "smooth",
-
-                block: "start"
-
-            });
-
-        }
-
-    });
-
-});
-
-
-// Initial Setup
 
 document.addEventListener("DOMContentLoaded", function() {
-
-    closeMenu();
-
+    closeNavMenu();
     onScroll();
-
 });
 
+// Footer year & lastUpdated
+const yearEl = document.getElementById("currentYear");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+(function () {
+    var BUILD_INFO_SRC = "school-site/js/build-info.js";
+    var el = document.getElementById("lastUpdated");
+    if (!el) return;
+
+    function formatDhaka(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return null;
+
+        var datePart = new Intl.DateTimeFormat("bn-BD", {
+            weekday: "long", day: "numeric", month: "long", year: "numeric",
+            timeZone: "Asia/Dhaka"
+        }).format(d);
+
+        var timePart = new Intl.DateTimeFormat("bn-BD", {
+            hour: "2-digit", minute: "2-digit", second: "2-digit",
+            hourCycle: "h23", timeZone: "Asia/Dhaka"
+        }).format(d);
+
+        return datePart + " এ " + timePart;
+    }
+
+    var s = document.createElement("script");
+    s.src = BUILD_INFO_SRC + "?v=" + Date.now();
+
+    s.onload = function () {
+        var text = formatDhaka(window.SITE_LAST_UPDATED);
+        el.textContent = text || "তথ্য পাওয়া যায়নি";
+    };
+
+    s.onerror = function () {
+        el.textContent = "তথ্য পাওয়া যায়নি";
+    };
+
+    document.body.appendChild(s);
+})();
 </script>
 
 </body>

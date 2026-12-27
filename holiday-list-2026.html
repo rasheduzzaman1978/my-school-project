@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon">
+<title>Holiday-list-2026 — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+
+<!-- Fonts & Icons -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- Stylesheets -->
+<link rel="stylesheet" href="school-site/css/base.css">
+<link rel="stylesheet" href="school-site/css/layout.css">
+<link rel="stylesheet" href="school-site/css/sections.css">
+<link rel="stylesheet" href="school-site/css/footer.css">
+
+<style>
+  body{
+    word-break: keep-all; hyphens: none;
+  }
+
+  /* ===== CONTENT ===== */
+  .main-section{
+    background:#fff;border-radius:12px;padding:30px 40px;
+    box-shadow:0 4px 20px rgba(0,0,0,.1);display:flex;flex-direction:column;gap:30px;
+    margin:30px auto;max-width:1200px;animation:fadeInUp .6s ease-out;
+  }
+  .section-box{
+    max-width:1200px;margin:0 auto;width:100%;background:#f9f9f9;border-radius:10px;padding:25px;
+    box-shadow:0 3px 10px rgba(0,0,0,.06);transition: transform .3s ease, box-shadow .3s ease;
+    border-left:4px solid #4CAF50;
+  }
+  .section-box:hover{transform:translateY(-5px);box-shadow:0 8px 25px rgba(0,0,0,.1)}
+  .section-main-header{
+    display:flex;align-items:center;justify-content:center;
+    font-size:24px;font-weight:600;color:#1e293b;margin:0 0 20px 0;
+    border-bottom:3px solid #3498db;padding-bottom:8px;text-align:center;
+    word-break: keep-all;
+  }
+
+  /* ===== Gallery Section (ছবি মাঝখানে) ===== */
+  .gallery-container{
+    display:grid;
+    grid-template-columns: 1fr;
+    place-items:center;
+    gap:20px;
+    padding:20px;
+  }
+  .gallery{
+    position:relative; overflow:hidden; border-radius:10px;
+    box-shadow:0 6px 15px rgba(0,0,0,.1);
+    transition: transform .3s ease;
+    display:flex; align-items:center; justify-content:center;
+    max-width:min(900px, 95vw);
+  }
+  .gallery img{
+    display:block;
+    width:100%; height:auto;
+    object-fit:contain;
+    border-radius:10px;
+  }
+  .gallery:hover{ transform: scale(1.02); }
+
+  /* ===== Modal (Zoomable Center) ===== */
+  .modal{
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,.85);
+    justify-content:center; align-items:center;
+    z-index:9999; padding:20px; overflow:auto;
+  }
+  .modal-content{
+    max-width:95vw; max-height:90vh; display:block; margin:auto;
+    border-radius:10px; object-fit:contain; cursor:zoom-in;
+    transition: transform .2s ease;
+  }
+  .modal-content.zoomed{
+    max-width:none; max-height:none;
+    width:auto; height:auto; cursor:zoom-out;
+  }
+  .close{
+    position:fixed; top:14px; right:16px; font-size:32px; color:#fff; cursor:pointer;
+    background:rgba(0,0,0,.5); padding:10px; border-radius:50%;
+  }
+  .arrow{
+    position:fixed; top:50%; transform:translateY(-50%); font-size:40px; color:#fff; cursor:pointer; z-index:10000;
+    user-select:none;
+  }
+  .arrow-left{ left:20px; }
+  .arrow-right{ right:20px; }
+
+  /* ===== Back to Home (fixed) ===== */
+  .back-home{
+    position:fixed; right:18px; bottom:18px;
+    display:inline-flex; align-items:center; gap:8px;
+    padding:10px 14px; border-radius:999px; text-decoration:none;
+    background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; font-weight:700;
+    box-shadow:0 6px 18px rgba(76,175,80,.28);
+    z-index:3500;
+  }
+  .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
+
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)}}
+
+  @media (max-width:768px){
+    .main-section{padding:20px 16px;margin:16px auto}
+    .section-box{padding:16px}
+    .gallery-container{padding:10px}
+  }
+
+  @media print{
+    .header_container,
+    .nav_bar,
+    .search-box,
+    .back-home,
+    .modal,
+    .site-footer{display:none !important}
+    .main-section{box-shadow:none;margin:0;padding:0}
+    .section-box{box-shadow:none;border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+  <!-- Header & Navigation (সব পেজে একই) -->
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
+      </div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
+
+  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-links" id="navLinks">
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html" class="active" aria-current="page">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="gallery.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
+
+      <div class="dropdown" id="dropdown">
+        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+        </div>
+      </div>
+      <a href="contact.html">যোগাযোগ</a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off" />
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </nav>
+
+  <!-- Gallery Section -->
+  <section class="main-section content-teachers" id="gallery">
+    <div class="section-box">
+      <div class="section-main-header">প্রাথমিক বিদ্যালয়ের ছুটির তালিকা ২০২৬</div>
+
+      <div class="gallery-container">
+        <div class="gallery">
+          <a href="school_image/HolidayList2026.jpg" onclick="openModal('school_image/HolidayList2026.jpg');return false;" aria-label="ছবি বড় করে দেখুন">
+            <img src="school_image/HolidayList2026.jpg" alt="প্রাথমিক বিদ্যালয়ের ছুটির তালিকা ২০২৬">
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="imageModal" class="modal" aria-hidden="true" aria-label="বড় ছবি প্রদর্শন">
+    <span class="close" onclick="closeModal()" aria-label="বন্ধ করুন">&times;</span>
+    <div class="arrow arrow-left" onclick="prevImage()" aria-label="পূর্বের ছবি">&#10094;</div>
+    <img id="modalImage" class="modal-content" src="" alt="Modal Image">
+    <div class="arrow arrow-right" onclick="nextImage()" aria-label="পরবর্তী ছবি">&#10095;</div>
+  </div>
+
+  <!-- Back to Home Button -->
+  <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" aria-label="ফুটার">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+          <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+        </div>
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+        </p>
+        <p class="footer-address">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+        </p>
+        <div class="footer-actions">
+          <a class="act-call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন</a>
+          <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a class="act-mail" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul class="footer-links">
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span></li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+8801716651946">+8801716651946</a></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
+        </ul>
+        <p class="footer-sub">সরকারি পোর্টাল</p>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+              IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+            <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+              প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+        <div class="dev-card">
+          <div class="dev-top">
+            <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+            <div class="dev-info">
+              <strong>Md. Rasheduzzaman</strong>
+              <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+            </div>
+          </div>
+          <p class="dev-school">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</p>
+          <a class="dev-btn" href="https://www.facebook.com/md.rasheduzzaman.rashed.227094" target="_blank" rel="noopener">
+            ফেসবুকে যোগাযোগ করুন <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-updated">🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span></div>
+      <div class="footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  // images list
+  const images = ['school_image/HolidayList2026.jpg'];
+  let currentIndex = 0;
+
+  function openModal(src) {
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    modal.style.display = "flex";
+    modal.setAttribute('aria-hidden','false');
+    modalImage.src = src;
+    modalImage.classList.remove('zoomed');
+    currentIndex = images.indexOf(src);
+    if(currentIndex === -1) currentIndex = 0;
+  }
+  function closeModal() {
+    const modal = document.getElementById('imageModal');
+    modal.style.display = "none";
+    modal.setAttribute('aria-hidden','true');
+  }
+  function nextImage() {
+    currentIndex = (currentIndex + 1) % images.length;
+    const img = document.getElementById('modalImage');
+    img.src = images[currentIndex];
+    img.classList.remove('zoomed');
+  }
+  function prevImage() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    const img = document.getElementById('modalImage');
+    img.src = images[currentIndex];
+    img.classList.remove('zoomed');
+  }
+
+  window.addEventListener('click', (e)=>{
+    const modal = document.getElementById('imageModal');
+    if (e.target === modal) closeModal();
+  });
+
+  document.getElementById('modalImage').addEventListener('click', function(){
+    this.classList.toggle('zoomed');
+  });
+
+  document.addEventListener('keydown', function(e){
+    const isOpen = document.getElementById('imageModal').style.display === "flex";
+    if(e.key === "Escape" && isOpen) closeModal();
+    if(isOpen){
+      if(e.key === "ArrowRight") nextImage();
+      if(e.key === "ArrowLeft") prevImage();
+    }
+  });
+
+  // ===== Navbar & Menu JS =====
+  const navbar = document.getElementById('navbar');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinksContainer = document.getElementById('navLinks');
+  const dropdown = document.getElementById('dropdown');
+  const othersMenu = document.getElementById('othersMenu');
+  const searchInput = document.getElementById('searchInput');
+  const clearSearchBtn = document.getElementById('clearSearchBtn');
+  const searchBtn = document.getElementById('searchBtn');
+
+  function closeNavMenu(){
+    navbar?.classList.remove('open', 'menu-open', 'active');
+    navLinksContainer?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    if (menuToggle) menuToggle.textContent = '☰';
+    dropdown?.classList.remove('open', 'active');
+    othersMenu?.setAttribute('aria-expanded', 'false');
+  }
+
+  menuToggle?.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const isOpen = navLinksContainer?.classList.toggle('open');
+    navbar?.classList.toggle('menu-open', Boolean(isOpen));
+    navbar?.classList.toggle('active', Boolean(isOpen));
+    menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+
+  function toggleDropdown(e){
+    if (window.innerWidth <= 768){
+      e.preventDefault(); e.stopPropagation();
+      const willOpen = !dropdown?.classList.contains('open');
+      dropdown?.classList.toggle('open', willOpen);
+      dropdown?.classList.toggle('active', willOpen);
+      othersMenu?.setAttribute('aria-expanded', String(willOpen));
+    }
+  }
+  othersMenu?.addEventListener('click', toggleDropdown);
+  othersMenu?.addEventListener('keydown', (e)=>{ if (e.key === 'Enter' || e.key === ' ') toggleDropdown(e); });
+
+  document.addEventListener('click', (e)=>{
+    if (!navbar?.contains(e.target)) closeNavMenu();
+  });
+
+  function syncClearSearchBtn(){
+    if (!searchInput || !clearSearchBtn) return;
+    clearSearchBtn.hidden = searchInput.value.trim().length === 0;
+  }
+
+  function handleSearch(){
+    const query = (searchInput?.value ?? '').trim();
+    if (!query){
+      searchInput?.focus();
+      return;
+    }
+    window.location.href = `students.html?q=${encodeURIComponent(query)}`;
+  }
+
+  searchInput?.addEventListener('input', syncClearSearchBtn);
+  searchBtn?.addEventListener('click', handleSearch);
+  searchInput?.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter'){
+      e.preventDefault();
+      handleSearch();
+    }
+  });
+  clearSearchBtn?.addEventListener('click', ()=>{
+    if (!searchInput) return;
+    searchInput.value = '';
+    syncClearSearchBtn();
+    searchInput.focus();
+  });
+
+  function onScroll(){ navbar?.classList.toggle('scrolled', window.scrollY > 50); }
+  window.addEventListener('scroll', onScroll);
+  window.addEventListener('resize', ()=>{
+    if (window.innerWidth > 768) closeNavMenu();
+    onScroll();
+  });
+  document.addEventListener('DOMContentLoaded', ()=>{ closeNavMenu(); onScroll(); });
+
+  // Footer year & lastUpdated
+  const yearEl = document.getElementById('currentYear');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  (function () {
+    var BUILD_INFO_SRC = 'school-site/js/build-info.js';
+    var el = document.getElementById('lastUpdated');
+    if (!el) return;
+
+    function formatDhaka(iso) {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return null;
+
+      var datePart = new Intl.DateTimeFormat('bn-BD', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+        timeZone: 'Asia/Dhaka'
+      }).format(d);
+
+      var timePart = new Intl.DateTimeFormat('bn-BD', {
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hourCycle: 'h23', timeZone: 'Asia/Dhaka'
+      }).format(d);
+
+      return datePart + ' এ ' + timePart;
+    }
+
+    var s = document.createElement('script');
+    s.src = BUILD_INFO_SRC + '?v=' + Date.now();
+
+    s.onload = function () {
+      var text = formatDhaka(window.SITE_LAST_UPDATED);
+      el.textContent = text || 'তথ্য পাওয়া যায়নি';
+    };
+
+    s.onerror = function () {
+      el.textContent = 'তথ্য পাওয়া যায়নি';
+    };
+
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>

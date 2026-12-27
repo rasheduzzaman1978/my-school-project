@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
+  <title>৩য় প্রান্তিক মূল্যায়ন ২০২৬ - সময়সূচী</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
+
+  <!-- PDF Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    .container {
+      max-width: 900px;
+      margin: 24px auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .exam-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+      background: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+    }
+
+    .time-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 30px;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    }
+
+    .time-slot {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .time-slot:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+
+    .time-slot h3 {
+      color: #333;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .time-slot .time {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #e74c3c;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+    }
+
+    .schedule-table {
+      margin: 30px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      background: white;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 15px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    td {
+      padding: 18px 15px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+      font-size: 1rem;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f9ff;
+    }
+
+    tr:hover {
+      background-color: #e3f2fd;
+      transition: all 0.3s ease;
+    }
+
+    .schedule-footer {
+      background: #2c3e50;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.95rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .print-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .pdf-btn {
+      background: linear-gradient(135deg, #ff7676 0%, #f54ea2 100%);
+      color: white;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* ===== Back to Home (fixed) ===== */
+    .back-home{
+      position:fixed; right:18px; bottom:18px;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:10px 14px; border-radius:999px; text-decoration:none;
+      background:linear-gradient(135deg,#4CAF50,#45a049); color:#fff; font-weight:700;
+      box-shadow:0 6px 18px rgba(76,175,80,.28);
+      z-index:3500;
+    }
+    .back-home:focus,.back-home:hover{transform:translateY(-1px); box-shadow:0 12px 28px rgba(76,175,80,.35);}
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 12px;
+        border-radius: 10px;
+      }
+
+      .header h1 {
+        font-size: 1.7rem;
+      }
+
+      .exam-title {
+        font-size: 1.3rem;
+      }
+
+      .time-info {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+
+      .schedule-table {
+        margin: 20px 10px;
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 600px;
+      }
+
+      th, td {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+        margin: 20px 10px;
+        gap: 10px;
+      }
+
+      .action-btn {
+        width: 100%;
+      }
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      @page {
+        size: A4;
+        margin: 0.5in;
+      }
+
+      body {
+        background: white !important;
+        padding: 0;
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .header_container,
+      .nav_bar,
+      .search-box,
+      .action-buttons,
+      .back-home,
+      .site-footer {
+        display: none !important;
+      }
+
+      .container {
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header & Navigation (সব পেজে একই) -->
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
+      </div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
+
+  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-links" id="navLinks">
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html" class="active" aria-current="page">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="gallery.html">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
+
+      <div class="dropdown" id="dropdown">
+        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+        </div>
+      </div>
+      <a href="contact.html">যোগাযোগ</a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off" />
+      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container" id="pdfContent">
+    <div class="header">
+      <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+      <div class="exam-title">তৃতীয় প্রান্তিক মূল্যায়ন ২০২৬ (বার্ষিক পরীক্ষা) এর সময়সূচী</div>
+    </div>
+
+    <div class="time-info">
+      <div class="time-slot">
+        <h3>১ম ও ২য় শ্রেণি</h3>
+        <div class="time">সকাল ১০:০০ - ১১:০০ টা পর্যন্ত</div>
+      </div>
+      <div class="time-slot">
+        <h3>৩য়, ৪র্থ ও ৫ম শ্রেণি</h3>
+        <div class="time">বিকাল ০১:৩০ - ০৪:০০ টা পর্যন্ত</div>
+      </div>
+    </div>
+
+    <div class="schedule-table">
+      <table>
+        <thead>
+          <tr>
+            <th>তারিখ</th>
+            <th>দিন</th>
+            <th>১ম ও ২য় শ্রেণি</th>
+            <th>৩য়, ৪র্থ ও ৫ম শ্রেণি</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>০১-১২-২০২৬</td>
+            <td>মঙ্গলবার</td>
+            <td>ইংরেজি</td>
+            <td>ইংরেজি</td>
+          </tr>
+          <tr>
+            <td>০২-১২-২০২৬</td>
+            <td>বুধবার</td>
+            <td>বাংলা</td>
+            <td>বাংলা</td>
+          </tr>
+          <tr>
+            <td>০৩-১২-২০২৬</td>
+            <td>বৃহস্পতিবার</td>
+            <td>-----</td>
+            <td>প্রাথমিক বিজ্ঞান</td>
+          </tr>
+          <tr>
+            <td>০৬-১২-২০২৬</td>
+            <td>রবিবার</td>
+            <td>প্রাথমিক গণিত</td>
+            <td>প্রাথমিক গণিত</td>
+          </tr>
+          <tr>
+            <td>০৭-১২-২০২৬</td>
+            <td>সোমবার</td>
+            <td>----</td>
+            <td>বাংলাদেশ ও বিশ্ব পরিচয়</td>
+          </tr>
+          <tr>
+            <td>০৮-১২-২০২৬</td>
+            <td>মঙ্গলবার</td>
+            <td>----</td>
+            <td>ইসলাম ও নৈতিক শিক্ষা</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Action Buttons at the bottom -->
+    <div class="action-buttons" data-html2canvas-ignore="true">
+      <button type="button" class="action-btn print-btn" onclick="printSchedule()">
+        <span>🖨️</span> প্রিন্ট করুন
+      </button>
+      <button type="button" class="action-btn pdf-btn" id="pdfBtn" onclick="downloadPDF()">
+        <span>📄</span> পিডিএফ ডাউনলোড
+      </button>
+    </div>
+
+    <div class="schedule-footer">
+      <p>সকল শিক্ষার্থীদের নির্ধারিত সময়ে পরীক্ষায় অংশগ্রহণ করার জন্য অনুরোধ করা হলো।</p>
+      <p><strong>শুভকামনা রইলো সবার জন্য! 🌟</strong></p>
+    </div>
+  </div>
+
+  <!-- Back to Home Button -->
+  <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer" aria-label="ফুটার">
+    <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+          <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
+        </div>
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
+        </p>
+        <p class="footer-address">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+        </p>
+        <div class="footer-actions">
+          <a class="act-call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন</a>
+          <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a class="act-mail" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul class="footer-links">
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span></li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+8801716651946">+8801716651946</a></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
+        </ul>
+        <p class="footer-sub">সরকারি পোর্টাল</p>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+              IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+            <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+              প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+        <div class="dev-card">
+          <div class="dev-top">
+            <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+            <div class="dev-info">
+              <strong>Md. Rasheduzzaman</strong>
+              <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+            </div>
+          </div>
+          <p class="dev-school">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</p>
+          <a class="dev-btn" href="https://www.facebook.com/md.rasheduzzaman.rashed.227094" target="_blank" rel="noopener">
+            ফেসবুকে যোগাযোগ করুন <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-updated">🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span></div>
+      <div class="footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinksContainer = document.getElementById('navLinks');
+    const dropdown = document.getElementById('dropdown');
+    const othersMenu = document.getElementById('othersMenu');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const searchBtn = document.getElementById('searchBtn');
+
+    function closeNavMenu(){
+      navbar?.classList.remove('open', 'menu-open', 'active');
+      navLinksContainer?.classList.remove('open');
+      menuToggle?.setAttribute('aria-expanded', 'false');
+      if (menuToggle) menuToggle.textContent = '☰';
+      dropdown?.classList.remove('open', 'active');
+      othersMenu?.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle?.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const isOpen = navLinksContainer?.classList.toggle('open');
+      navbar?.classList.toggle('menu-open', Boolean(isOpen));
+      navbar?.classList.toggle('active', Boolean(isOpen));
+      menuToggle.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+
+    function toggleDropdown(e){
+      if (window.innerWidth <= 768){
+        e.preventDefault(); e.stopPropagation();
+        const willOpen = !dropdown?.classList.contains('open');
+        dropdown?.classList.toggle('open', willOpen);
+        dropdown?.classList.toggle('active', willOpen);
+        othersMenu?.setAttribute('aria-expanded', String(willOpen));
+      }
+    }
+    othersMenu?.addEventListener('click', toggleDropdown);
+    othersMenu?.addEventListener('keydown', (e)=>{ if (e.key === 'Enter' || e.key === ' ') toggleDropdown(e); });
+
+    document.addEventListener('click', (e)=>{
+      if (!navbar?.contains(e.target)) closeNavMenu();
+    });
+
+    function syncClearSearchBtn(){
+      if (!searchInput || !clearSearchBtn) return;
+      clearSearchBtn.hidden = searchInput.value.trim().length === 0;
+    }
+
+    function handleSearch(){
+      const query = (searchInput?.value ?? '').trim();
+      if (!query){
+        searchInput?.focus();
+        return;
+      }
+      window.location.href = `students.html?q=${encodeURIComponent(query)}`;
+    }
+
+    searchInput?.addEventListener('input', syncClearSearchBtn);
+    searchBtn?.addEventListener('click', handleSearch);
+    searchInput?.addEventListener('keydown', (e)=>{
+      if (e.key === 'Enter'){
+        e.preventDefault();
+        handleSearch();
+      }
+    });
+    clearSearchBtn?.addEventListener('click', ()=>{
+      if (!searchInput) return;
+      searchInput.value = '';
+      syncClearSearchBtn();
+      searchInput.focus();
+    });
+
+    function onScroll(){ navbar?.classList.toggle('scrolled', window.scrollY > 50); }
+    window.addEventListener('scroll', onScroll);
+    window.addEventListener('resize', ()=>{
+      if (window.innerWidth > 768) closeNavMenu();
+      onScroll();
+    });
+    document.addEventListener('DOMContentLoaded', ()=>{ closeNavMenu(); onScroll(); });
+
+    function printSchedule() {
+      window.print();
+    }
+
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const element = document.getElementById('pdfContent');
+      const pdfBtn = document.getElementById('pdfBtn');
+      const prevBtnText = pdfBtn ? pdfBtn.innerHTML : '';
+
+      if (pdfBtn) {
+        pdfBtn.disabled = true;
+        pdfBtn.innerHTML = '<span>⏳</span> পিডিএফ তৈরি হচ্ছে...';
+      }
+
+      html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        logging: false
+      }).then(canvas => {
+        const imgData = canvas.toDataURL('image/png');
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        const imgWidth = 210;
+        const pageHeight = 297;
+        const imgHeight = canvas.height * imgWidth / canvas.width;
+        let heightLeft = imgHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+
+        while (heightLeft >= 0) {
+          position = heightLeft - imgHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
+
+        pdf.save('গয়হাট্টা-মডেল-সরকারি-প্রাথমিক-বিদ্যালয়-সময়সূচী-২০২৬.pdf');
+      }).catch(error => {
+        console.error('PDF generation error:', error);
+        alert('পিডিএফ ডাউনলোড করতে সমস্যা হচ্ছে। পরে আবার চেষ্টা করুন।');
+      }).finally(() => {
+        if (pdfBtn) {
+          pdfBtn.disabled = false;
+          pdfBtn.innerHTML = prevBtnText;
+        }
+      });
+    }
+
+    // Footer year & lastUpdated
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+    (function () {
+      var BUILD_INFO_SRC = 'school-site/js/build-info.js';
+      var el = document.getElementById('lastUpdated');
+      if (!el) return;
+
+      function formatDhaka(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return null;
+
+        var datePart = new Intl.DateTimeFormat('bn-BD', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+          timeZone: 'Asia/Dhaka'
+        }).format(d);
+
+        var timePart = new Intl.DateTimeFormat('bn-BD', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hourCycle: 'h23', timeZone: 'Asia/Dhaka'
+        }).format(d);
+
+        return datePart + ' এ ' + timePart;
+      }
+
+      var s = document.createElement('script');
+      s.src = BUILD_INFO_SRC + '?v=' + Date.now();
+
+      s.onload = function () {
+        var text = formatDhaka(window.SITE_LAST_UPDATED);
+        el.textContent = text || 'তথ্য পাওয়া যায়নি';
+      };
+
+      s.onerror = function () {
+        el.textContent = 'তথ্য পাওয়া যায়নি';
+      };
+
+      document.body.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
