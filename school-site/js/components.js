@@ -216,15 +216,21 @@
 
   /* ---------- মূল ক্রম ---------- */
   async function init() {
+  try {
     await loadPartials();
     highlightActiveLink();
     initNavbar();
-
     await loadBuildInfo();
     renderLastUpdated();
-
-    loadScript(INDEX_JS_SRC).catch(() => {});
+  } catch (err) {
+    console.error('Init ব্যর্থ:', err);
+  } finally {
+    // সব partial ও তারিখ প্রস্তুত হলে পেজ দেখানো হয়
+    document.documentElement.classList.add('site-ready');
   }
+
+  loadScript(INDEX_JS_SRC).catch(() => {});
+}
 
 
   if (document.readyState === 'loading') {
