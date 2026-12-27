@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon" />
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
   <title>শিক্ষার্থী | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
   <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="school-site/css/base.css" />
   <link rel="stylesheet" href="school-site/css/layout.css" />
   <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
 
   <style>
     .students-intro {
@@ -46,11 +47,18 @@
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+      transition: background 0.2s ease, color 0.2s ease;
     }
     .class-chip.active,
     .class-chip:hover {
       background: #4CAF50;
       color: #fff;
+    }
+    .btn-row-left {
+      justify-content: flex-start;
+    }
+    .section-box-spaced {
+      margin-top: 20px;
     }
     .class-overview-grid {
       display: grid;
@@ -130,12 +138,13 @@
 </head>
 <body>
 
-  <!-- ===== Header ===== -->
+  <!-- Header, Navigation, Notice (সব পেজে একই) -->
+  <!-- include: school-site/partials/header.html -->
   <div class="header_container">
     <header>
       <div class="left_text"></div>
       <div class="header-content">
-        <img src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
         <div class="text-content">
           <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
           <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
@@ -144,11 +153,10 @@
       <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
     </header>
   </div>
-
-  <!-- ===== Navigation Bar ===== -->
+  <!-- /include: school-site/partials/header.html -->
+  <!-- include: school-site/partials/nav.html -->
   <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
     <div class="nav-links" id="navLinks">
-      <a href="index.html">হোম</a>
       <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
       <a href="teachers.html">শিক্ষক</a>
       <a href="students.html" class="active" aria-current="page">শিক্ষার্থী</a>
@@ -161,9 +169,9 @@
       <div class="dropdown" id="dropdown">
         <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
         <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
         </div>
       </div>
       <a href="contact.html">যোগাযোগ</a>
@@ -177,14 +185,12 @@
 
     <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
   </nav>
-
-  <div class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></div>
-
-  <!-- ===== Notice Marquee ===== -->
+  <!-- /include: school-site/partials/nav.html -->
+  <!-- include: school-site/partials/marquee.html -->
   <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
     <div class="notice-label">
       <span class="pulse-dot" aria-hidden="true"></span>
-      <span>সর্বশেষ</span>
+      <span class="atlast">সর্বশেষ</span>
     </div>
     <div class="notice-viewport">
       <div class="notice-track" id="noticeTrack">
@@ -194,8 +200,9 @@
       </div>
     </div>
   </div>
+  <!-- /include: school-site/partials/marquee.html -->
 
-  <!-- ===== Main Layout ===== -->
+  <!-- Main Layout: মূল কন্টেন্ট + ডান পাশের সাইডবার -->
   <div class="main-container">
     <main class="content-main">
 
@@ -204,22 +211,24 @@
 
         <div class="students-intro">
           <p>আমাদের শিক্ষার্থীরা নিয়মিত পাঠদান, সহশিক্ষা ও বিভিন্ন প্রতিযোগিতায় অংশগ্রহণ করে।</p>
-          <a class="primary-btn" href="../student-secton.html">শিক্ষার্থীদের তথ্য দেখুন</a>
+          <a class="primary-btn" href="student-secton.html">শিক্ষার্থীদের তথ্য দেখুন</a>
         </div>
 
         <div class="class-chips" role="group" aria-label="শ্রেণি অনুযায়ী ফিল্টার">
-          <button type="button" class="class-chip active" data-class="all">সব শ্রেণি</button>
-          <button type="button" class="class-chip" data-class="pre">প্রাক-প্রাথমিক (৪+ / ৫+)</button>
-          <button type="button" class="class-chip" data-class="1-2">১ম–২য় শ্রেণি</button>
-          <button type="button" class="class-chip" data-class="3-5">৩য়–৫ম শ্রেণি</button>
+          <button type="button" class="class-chip active" data-class="all" aria-pressed="true">সব শ্রেণি</button>
+          <button type="button" class="class-chip" data-class="pre" aria-pressed="false">প্রাক-প্রাথমিক (৪+ / ৫+)</button>
+          <button type="button" class="class-chip" data-class="1-2" aria-pressed="false">১ম–২য় শ্রেণি</button>
+          <button type="button" class="class-chip" data-class="3-5" aria-pressed="false">৩য়–৫ম শ্রেণি</button>
         </div>
+
+        <div class="search-status" id="searchStatus" role="status" aria-live="polite" hidden></div>
 
         <div class="two-col">
           <div class="card-like">
             <h3>শিক্ষার্থীদের তথ্য</h3>
             <p>শ্রেণিভিত্তিক তালিকা, রোল নম্বর, উপস্থিতি ও ফলাফল সংক্রান্ত পাতায় যেতে নিচের বাটনে ক্লিক করুন।</p>
-            <div class="btn-row" style="justify-content: flex-start;">
-              <a class="primary-btn" href="../student-secton.html">শিক্ষার্থীদের তালিকা দেখুন</a>
+            <div class="btn-row btn-row-left">
+              <a class="primary-btn" href="student-secton.html">শিক্ষার্থীদের তালিকা দেখুন</a>
               <a class="btn" href="admission.html">ভর্তি তথ্য</a>
             </div>
           </div>
@@ -227,40 +236,40 @@
           <div class="card-like">
             <h3>শিক্ষার্থীদের পাতা</h3>
             <ul class="simple-list" id="studentResourcesList">
-              <li data-class="all"><a href="../3rdterm-exam-2026.html">৩য় প্রান্তিক মূল্যায়ন (বার্ষিক পরীক্ষা) ২০২৬ এর রুটিন</a></li>
-              <li data-class="3-5"><a href="../schoolarship-question-form/">প্রাথমিক বৃত্তি পরীক্ষা ২০২৬ এর প্রশ্নকাঠামো</a></li>
+              <li data-class="all"><a href="3rdterm-exam-2026.html">৩য় প্রান্তিক মূল্যায়ন (বার্ষিক পরীক্ষা) ২০২৬ এর রুটিন</a></li>
+              <li data-class="3-5"><a href="schoolarship-question-form/">প্রাথমিক বৃত্তি পরীক্ষা ২০২৬ এর প্রশ্নকাঠামো</a></li>
               <li data-class="all"><a href="https://nctb.portal.gov.bd/site/page/c57df64c-7ea0-4d93-a915-3921181dbefc" target="_blank" rel="noopener">পিডিএফ টেক্সটবুক (NCTB)</a></li>
-              <li data-class="all"><a href="../holiday-list-2026.html">২০২৬ সালের ছুটির তালিকা</a></li>
-              <li data-class="pre 1-2 3-5"><a href="../primary-song/">প্রাথমিকের ১৩টি গানের অডিও</a></li>
-              <li data-class="pre 1-2 3-5"><a href="../primary-song-pdf/">প্রাথমিকের ১৩টি গানের লিখিত পিডিএফ</a></li>
-              <li data-class="all"><a href="../shopoth-bakko.html">প্রাথমিক বিদ্যালয়ের শপথ বাক্য</a></li>
-              <li data-class="all"><a href="../somabesh-rules.html">দৈনিক সমাবেশের ধারাবাহিক নিয়মাবলি</a></li>
+              <li data-class="all"><a href="holiday-list-2026.html">২০২৬ সালের ছুটির তালিকা</a></li>
+              <li data-class="pre 1-2 3-5"><a href="primary-song/">প্রাথমিকের ১৩টি গানের অডিও</a></li>
+              <li data-class="pre 1-2 3-5"><a href="primary-song-pdf/">প্রাথমিকের ১৩টি গানের লিখিত পিডিএফ</a></li>
+              <li data-class="all"><a href="shopoth-bakko.html">প্রাথমিক বিদ্যালয়ের শপথ বাক্য</a></li>
+              <li data-class="all"><a href="somabesh-rules.html">দৈনিক সমাবেশের ধারাবাহিক নিয়মাবলি</a></li>
             </ul>
           </div>
         </div>
 
-        <div class="section-box" style="margin-top: 20px;">
+        <div class="section-box section-box-spaced">
           <h3>📚 শ্রেণিভিত্তিক দ্রুত শাখা</h3>
           <div class="class-overview-grid" id="classOverviewGrid">
             <div class="class-stat-card" data-class="pre">
               <h4>প্রাক-প্রাথমিক (৪+ ও ৫+)</h4>
               <p>খেলার ছলে শেখা ও প্রাথমিক প্রস্তুতি</p>
-              <a href="../student-secton.html">তালিকা দেখুন →</a>
+              <a href="student-secton.html">তালিকা দেখুন →</a>
             </div>
             <div class="class-stat-card" data-class="1-2">
               <h4>১ম ও ২য় শ্রেণি</h4>
               <p>মৌলিক পাঠ, লেখা ও গণিত</p>
-              <a href="../student-secton.html">তালিকা দেখুন →</a>
+              <a href="student-secton.html">তালিকা দেখুন →</a>
             </div>
             <div class="class-stat-card" data-class="3-5">
               <h4>৩য় ও ৪র্থ শ্রেণি</h4>
               <p>বিষয়ভিত্তিক পাঠ ও মূল্যায়ন</p>
-              <a href="../student-secton.html">তালিকা দেখুন →</a>
+              <a href="student-secton.html">তালিকা দেখুন →</a>
             </div>
             <div class="class-stat-card" data-class="3-5">
               <h4>৫ম শ্রেণি</h4>
               <p>সমাপনী ও বৃত্তি প্রস্তুতি</p>
-              <a href="../student-secton.html">তালিকা দেখুন →</a>
+              <a href="student-secton.html">তালিকা দেখুন →</a>
             </div>
           </div>
         </div>
@@ -279,7 +288,8 @@
 
     </main>
 
-    <!-- ===== Right Sidebar ===== -->
+    <!-- সাইডবার (সব পেজে একই) -->
+    <!-- include: school-site/partials/sidebar.html -->
     <aside class="right-sidebar">
       <div class="sidebar-box sidebar-schedule">
         <div class="datetime-banner" id="datetimeBanner"></div>
@@ -290,15 +300,15 @@
         <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
       </div>
 
-      <div class="sidebar-box sidebar-contact">
-        <h3>📞 যোগাযোগের তথ্য</h3>
-        <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
-        <p><strong>মোবাইল:</strong> +8801716651946</p>
-        <div class="contact-actions">
-          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
-          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
-          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-        </div>
+      <div class="sidebar-box sidebar-dates">
+        <h3>📅 ২০২৭ সালের পরীক্ষার সম্ভাব্য তারিখ</h3>
+        <h4>পরীক্ষা</h4>
+        <ul class="sidebar-dates-list">
+          <li><span class="date">২৫ মে</span> <span class="event">প্রথম প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">২০ আগস্ট</span> <span class="event">দ্বিতীয় প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">০১ ডিসেম্বর</span> <span class="event">তৃতীয় প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">২০ ডিসেম্বর</span> <span class="event">৫ম শ্রেণির বৃত্তি পরীক্ষা শুরু</span></li>
+        </ul>
       </div>
 
       <div class="sidebar-box sidebar-links">
@@ -312,42 +322,37 @@
         </ul>
       </div>
 
-      <button id="feedbackBtn">💬 মতামত দিন</button>
+      <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
     </aside>
+    <!-- /include: school-site/partials/sidebar.html -->
   </div>
 
-  <!-- ===== Back to Top & Feedback Modal ===== -->
-  <button id="backToTop" aria-label="উপরে যান">↑</button>
-  <div class="feedback-form" id="feedbackForm">
-    <h3>আপনার মতামত দিন</h3>
-    <form>
-      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
-      <div class="feedback-actions">
-        <input type="submit" value="জমা দিন" />
-        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- ===== Footer ===== -->
+  <!-- Footer ও Widgets (সব পেজে একই) -->
+  <!-- include: school-site/partials/footer.html -->
   <footer class="site-footer" aria-label="ফুটার">
     <div class="footer-grid">
       <div class="footer-col footer-brand">
         <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
-          </div>
+          <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+          <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
         </div>
         <p class="footer-desc">
           শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
         </p>
+        <p class="footer-address">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+        </p>
+        <div class="footer-actions">
+          <a class="act-call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন</a>
+          <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+          <a class="act-mail" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
+        </div>
       </div>
 
       <div class="footer-col">
         <h4>দ্রুত লিংক</h4>
-        <ul>
+        <ul class="footer-links">
           <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
           <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
           <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
@@ -360,90 +365,85 @@
       <div class="footer-col">
         <h4>যোগাযোগ ও পোর্টাল</h4>
         <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+          <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span></li>
+          <li><i class="fa-solid fa-phone" aria-hidden="true"></i><a href="tel:+8801716651946">+8801716651946</a></li>
+          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
         </ul>
+        <p class="footer-sub">সরকারি পোর্টাল</p>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+              IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+            <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+              প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+        <div class="dev-card">
+          <div class="dev-top">
+            <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+            <div class="dev-info">
+              <strong>Md. Rasheduzzaman</strong>
+              <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+            </div>
+          </div>
+          <p class="dev-school">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ</p>
+          <a class="dev-btn" href="https://www.facebook.com/md.rasheduzzaman.rashed.227094" target="_blank" rel="noopener">
+            ফেসবুকে যোগাযোগ করুন <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
+      <div class="footer-updated">🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span></div>
+      <div class="footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="js/index.js"></script>
+  <button type="button" id="backToTop" aria-label="উপরে যান">↑</button>
+
+  <div class="feedback-form" id="feedbackForm" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
+    <h3 id="feedbackTitle">আপনার মতামত দিন</h3>
+    <form>
+      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
+      <div class="feedback-actions">
+        <input type="submit" value="জমা দিন" />
+        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="school-site/js/components.js"></script>
   <script>
     (function () {
-      const navbar = document.getElementById('navbar');
-      const menuToggle = document.getElementById('menuToggle');
-      const navLinks = document.getElementById('navLinks');
-      const dropdown = document.getElementById('dropdown');
-      const othersMenu = document.getElementById('othersMenu');
+      'use strict';
 
-      function setMenuState(open) {
-        if (!navbar || !menuToggle) return;
-        navbar.classList.toggle('active', open);
-        menuToggle.setAttribute('aria-expanded', String(open));
-        menuToggle.textContent = open ? '✕' : '☰';
-      }
-
-      menuToggle?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        setMenuState(!navbar.classList.contains('active'));
-      });
-
-      navLinks?.addEventListener('click', (e) => {
-        const link = e.target.closest('a');
-        if (link && link.id !== 'othersMenu') {
-          setMenuState(false);
-        }
-      });
-
-      othersMenu?.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        const open = dropdown?.classList.toggle('active');
-        othersMenu.setAttribute('aria-expanded', String(Boolean(open)));
-      });
-
-      othersMenu?.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          othersMenu.click();
-        }
-      });
-
-      document.addEventListener('click', (e) => {
-        if (navbar && !navbar.contains(e.target)) {
-          setMenuState(false);
-          dropdown?.classList.remove('active');
-          othersMenu?.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          setMenuState(false);
-          dropdown?.classList.remove('active');
-          othersMenu?.setAttribute('aria-expanded', 'false');
-        }
-      });
-
-      const chips = document.querySelectorAll('.class-chip');
+      const chips = Array.from(document.querySelectorAll('.class-chip'));
       const items = document.querySelectorAll('#studentResourcesList li, #classOverviewGrid .class-stat-card');
-      const input = document.getElementById('searchInput');
-      const clearBtn = document.getElementById('clearSearchBtn');
       const searchStatus = document.getElementById('searchStatus');
       let activeClass = 'all';
+      let searchInput = null;
+      let clearBtn = null;
+
+      function toBengaliDigits(num) {
+        return String(num).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+      }
 
       function filterItems() {
-        const q = (input?.value || '').trim().toLowerCase();
+        const q = (searchInput?.value || '').trim().toLowerCase();
         if (clearBtn) clearBtn.hidden = !q;
 
         let visible = 0;
@@ -453,36 +453,62 @@
           const textMatch = !q || el.textContent.toLowerCase().includes(q);
           const show = classMatch && textMatch;
           el.hidden = !show;
-          if (show) visible++;
+          if (show) visible += 1;
         });
 
         if (searchStatus) {
           searchStatus.hidden = !q && activeClass === 'all';
-          searchStatus.textContent = `${visible}টি তথ্য দেখানো হচ্ছে।`;
+          searchStatus.textContent = `${toBengaliDigits(visible)}টি তথ্য দেখানো হচ্ছে।`;
         }
       }
 
       chips.forEach((chip) => {
         chip.addEventListener('click', () => {
-          chips.forEach((c) => c.classList.remove('active'));
+          chips.forEach((c) => {
+            c.classList.remove('active');
+            c.setAttribute('aria-pressed', 'false');
+          });
           chip.classList.add('active');
-          activeClass = chip.dataset.class;
+          chip.setAttribute('aria-pressed', 'true');
+          activeClass = chip.dataset.class || 'all';
           filterItems();
         });
       });
 
-      input?.addEventListener('input', filterItems);
-      clearBtn?.addEventListener('click', () => {
-        input.value = '';
-        filterItems();
-        input.focus();
-      });
+      function bindNavbarSearch() {
+        const input = document.getElementById('searchInput');
+        if (!input || input.dataset.studentSearchBound) return Boolean(input);
 
-      const track = document.getElementById('noticeTrack');
-      if (track && !track.dataset.cloned) {
-        track.dataset.cloned = 'true';
-        track.innerHTML += track.innerHTML;
+        input.dataset.studentSearchBound = 'true';
+        input.placeholder = 'শিক্ষার্থী পাতা খুঁজুন...';
+        searchInput = input;
+        clearBtn = document.getElementById('clearSearchBtn');
+        const searchBtn = document.getElementById('searchBtn');
+
+        input.addEventListener('input', filterItems);
+        input.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            filterItems();
+          }
+        });
+        searchBtn?.addEventListener('click', filterItems);
+        clearBtn?.addEventListener('click', () => {
+          input.value = '';
+          filterItems();
+          input.focus();
+        });
+        return true;
       }
+
+      if (!bindNavbarSearch()) {
+        const observer = new MutationObserver(() => {
+          if (bindNavbarSearch()) observer.disconnect();
+        });
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
+
+      filterItems();
     })();
   </script>
 </body>

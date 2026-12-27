@@ -287,6 +287,9 @@
       gap: 12px;
       margin-top: 12px;
     }
+    .lightbox-title {
+      font-weight: 700;
+    }
     .lightbox-close {
       background: #dc2626;
       color: #fff;
@@ -362,71 +365,74 @@
 
   <!-- ===== শেয়ার্ড অংশ (build-partials দিয়ে বসবে) ===== -->
   <!-- include: school-site/partials/header.html -->
-<div class="header_container">
-  <header>
-    <div class="left_text"></div>
-    <div class="header-content">
-      <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
-      <div class="text-content">
-        <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
-        <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+  <div class="header_container">
+    <header>
+      <div class="left_text"></div>
+      <div class="header-content">
+        <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+        <div class="text-content">
+          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
+          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+        </div>
       </div>
-    </div>
-    <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
-  </header>
-</div>
+      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
+    </header>
+  </div>
   <!-- /include: school-site/partials/header.html -->
-  <!-- include: school-site/partials/nav.html -->
-<nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-  <div class="nav-links" id="navLinks">
-    <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
-    <a href="teachers.html">শিক্ষক</a>
-    <a href="students.html">শিক্ষার্থী</a>
-    <a href="results.html">ফলাফল</a>
-    <a href="notices.html">নোটিশ বোর্ড</a>
-    <a href="gallery.html">গ্যালারি</a>
-    <a href="admission.html">ভর্তি</a>
-    <a href="advice.html">পরামর্শ</a>
 
-    <div class="dropdown" id="dropdown">
-      <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-      <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-        <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-        <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-        <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+  <!-- include: school-site/partials/nav.html -->
+  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">হোম</a>
+      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
+      <a href="teachers.html">শিক্ষক</a>
+      <a href="students.html">শিক্ষার্থী</a>
+      <a href="results.html">ফলাফল</a>
+      <a href="notices.html">নোটিশ বোর্ড</a>
+      <a href="gallery.html" class="active" aria-current="page">গ্যালারি</a>
+      <a href="admission.html">ভর্তি</a>
+      <a href="advice.html">পরামর্শ</a>
+
+      <div class="dropdown" id="dropdown">
+        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
+        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
+          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
+          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
+          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+        </div>
+      </div>
+      <a href="contact.html">যোগাযোগ</a>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" autocomplete="off" />
+      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+    </div>
+
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </nav>
+  <!-- /include: school-site/partials/nav.html -->
+
+  <!-- include: school-site/partials/marquee.html -->
+  <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
+    <div class="notice-label">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <span class="atlast">সর্বশেষ</span>
+    </div>
+    <div class="notice-viewport">
+      <div class="notice-track" id="noticeTrack">
+        <span class="notice-item">📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।</span>
+        <span class="notice-item">📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।</span>
+        <span class="notice-item">📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।</span>
+        <span class="notice-item">📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।</span>
+        <span class="notice-item">📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।</span>
+        <span class="notice-item">📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।</span>
+        <span class="notice-item">📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।</span>
+        <span class="notice-item">📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।</span>
+        <span class="notice-item">📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।</span>
       </div>
     </div>
-    <a href="contact.html">যোগাযোগ</a>
   </div>
-
-  <div class="search-box">
-    <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" autocomplete="off" />
-    <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
-  </div>
-
-  <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
-</nav>
-  <!-- /include: school-site/partials/nav.html -->
-  <!-- include: school-site/partials/marquee.html -->
-<div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
-  <div class="notice-label">
-    <span class="pulse-dot" aria-hidden="true"></span>
-    <span class="atlast">সর্বশেষ</span>
-  </div>
-  <div class="notice-viewport">
-    <div class="notice-track" id="noticeTrack">
-      <span class="notice-item">📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।</span>
-      <span class="notice-item">📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।</span>
-      <span class="notice-item">📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।</span>
-      <span class="notice-item">📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।</span>
-      <span class="notice-item">📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।</span>
-      <span class="notice-item">📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।</span>
-      <span class="notice-item">📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।</span>
-      <span class="notice-item">📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।</span>
-      <span class="notice-item">📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।</span>
-    </div>
-  </div>
-</div>
   <!-- /include: school-site/partials/marquee.html -->
 
   <!-- ===== মূল লেআউট ===== -->
@@ -560,52 +566,51 @@
     </main>
 
     <!-- ===== ডান সাইডবার (শেয়ার্ড) ===== -->
-    <!-- include: school-site/partials/sidebar.html -->
-<aside class="right-sidebar">
+    <aside class="right-sidebar">
 
-  <div class="sidebar-box sidebar-schedule">
-    <div class="datetime-banner" id="datetimeBanner"></div>
-    <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
-    <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
-    <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
-    <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
-    <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
-  </div>
+      <div class="sidebar-box sidebar-schedule">
+        <div class="datetime-banner" id="datetimeBanner"></div>
+        <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
+        <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
+        <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
+        <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
+        <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
+      </div>
 
-  <div class="sidebar-box sidebar-dates">
-    <h3>📅 ২০২৭ সালের পরীক্ষার সম্ভাব্য তারিখ</h3>
+      <div class="sidebar-box sidebar-dates">
+        <h3>📅 ২০২৭ সালের পরীক্ষার সম্ভাব্য তারিখ</h3>
 
-    <h4>পরীক্ষা</h4>
-    <ul class="sidebar-dates-list">
-      <li><span class="date">২৫ মে</span> <span class="event">প্রথম প্রান্তিক পরীক্ষা</span></li>
-      <li><span class="date">২০ আগস্ট</span> <span class="event">দ্বিতীয় প্রান্তিক পরীক্ষা</span></li>
-      <li><span class="date">০১ ডিসেম্বর</span> <span class="event">তৃতীয় প্রান্তিক পরীক্ষা</span></li>
-      <li><span class="date">২০ ডিসেম্বর</span> <span class="event">৫ম শ্রেণির বৃত্তি পরীক্ষা শুরু</span></li>
-    </ul>
-  </div>
+        <h4>পরীক্ষা</h4>
+        <ul class="sidebar-dates-list">
+          <li><span class="date">২৫ মে</span> <span class="event">প্রথম প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">২০ আগস্ট</span> <span class="event">দ্বিতীয় প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">০১ ডিসেম্বর</span> <span class="event">তৃতীয় প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">২০ ডিসেম্বর</span> <span class="event">৫ম শ্রেণির বৃত্তি পরীক্ষা শুরু</span></li>
+        </ul>
+      </div>
 
-  <div class="sidebar-box sidebar-links">
-    <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
-    <ul>
-      <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-      <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-      <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
-      <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
-      <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
-    </ul>
-  </div>
+      <div class="sidebar-box sidebar-links">
+        <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
+        <ul>
+          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
+          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
+          <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
+          <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
+          <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
+        </ul>
+      </div>
 
-  <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
-</aside>
+      <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
+    </aside>
     <!-- /include: school-site/partials/sidebar.html -->
   </div>
 
   <!-- ===== লাইটবক্স ===== -->
-  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
     <div class="lightbox-box">
       <img class="lightbox-media" id="lightboxImg" src="" alt="" />
       <div class="lightbox-footer">
-        <span id="lightboxTitle" style="font-weight: 700;"></span>
+        <span id="lightboxTitle" class="lightbox-title"></span>
         <button type="button" class="lightbox-close" id="closeLightbox">বন্ধ করুন</button>
       </div>
     </div>
@@ -614,128 +619,128 @@
   <!-- ===== ফুটার (শেয়ার্ড, ব্যাক-টু-টপ ও মতামত ফর্মসহ) ===== -->
   <footer class="site-footer" aria-label="ফুটার">
 
-  <div class="footer-grid">
+    <div class="footer-grid">
 
-    <!-- ১. ব্র্যান্ড -->
-    <div class="footer-col footer-brand">
-      <div class="footer-brand-head">
-        <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
-        <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-      </div>
-
-      <p class="footer-desc">
-        শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-      </p>
-
-      <p class="footer-address">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-        <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
-      </p>
-
-      <div class="footer-actions">
-        <a class="act-call" href="tel:+8801716651946">
-          <i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন
-        </a>
-        <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
-        </a>
-        <a class="act-mail" href="mailto:ggps1929@gmail.com">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল
-        </a>
-      </div>
-    </div>
-
-    <!-- ২. দ্রুত লিংক -->
-    <div class="footer-col">
-      <h4>দ্রুত লিংক</h4>
-      <ul class="footer-links">
-        <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-        <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-        <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-        <li><a href="results.html">ফলাফল</a></li>
-        <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-        <li><a href="admission.html">ভর্তি তথ্য</a></li>
-      </ul>
-    </div>
-
-    <!-- ৩. যোগাযোগ ও পোর্টাল -->
-    <div class="footer-col">
-      <h4>যোগাযোগ ও পোর্টাল</h4>
-      <ul class="footer-contact">
-        <li>
-          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span>
-        </li>
-        <li>
-          <i class="fa-solid fa-phone" aria-hidden="true"></i>
-          <a href="tel:+8801716651946">+8801716651946</a>
-        </li>
-        <li>
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-          <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a>
-        </li>
-      </ul>
-
-      <p class="footer-sub">সরকারি পোর্টাল</p>
-      <ul class="footer-contact">
-        <li>
-          <i class="fa-solid fa-globe" aria-hidden="true"></i>
-          <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
-            IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
-          </a>
-        </li>
-        <li>
-          <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
-          <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
-            প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- ৪. ডিজাইনার ও ডেভেলপার -->
-    <div class="footer-col">
-      <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
-
-      <div class="dev-card">
-        <div class="dev-top">
-          <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
-          <div class="dev-info">
-            <strong>Md. Rasheduzzaman</strong>
-            <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
-          </div>
+      <!-- ১. ব্র্যান্ড -->
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+          <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
         </div>
 
-        <p class="dev-school">
-          গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
         </p>
 
-        <a class="dev-btn"
-           href="https://www.facebook.com/md.rasheduzzaman.rashed.227094"
-           target="_blank" rel="noopener">
-          ফেসবুকে যোগাযোগ করুন
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
+        <p class="footer-address">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+        </p>
+
+        <div class="footer-actions">
+          <a class="act-call" href="tel:+8801716651946">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন
+          </a>
+          <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+          </a>
+          <a class="act-mail" href="mailto:ggps1929@gmail.com">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল
+          </a>
+        </div>
       </div>
+
+      <!-- ২. দ্রুত লিংক -->
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul class="footer-links">
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <!-- ৩. যোগাযোগ ও পোর্টাল -->
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <a href="tel:+8801716651946">+8801716651946</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a>
+          </li>
+        </ul>
+
+        <p class="footer-sub">সরকারি পোর্টাল</p>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+              IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+            <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+              প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ৪. ডিজাইনার ও ডেভেলপার -->
+      <div class="footer-col">
+        <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+
+        <div class="dev-card">
+          <div class="dev-top">
+            <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+            <div class="dev-info">
+              <strong>Md. Rasheduzzaman</strong>
+              <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+            </div>
+          </div>
+
+          <p class="dev-school">
+            গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ
+          </p>
+
+          <a class="dev-btn"
+             href="https://www.facebook.com/md.rasheduzzaman.rashed.227094"
+             target="_blank" rel="noopener">
+            ফেসবুকে যোগাযোগ করুন
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
     </div>
 
-  </div>
+    <!-- নিচের অংশ -->
+    <div class="footer-bottom">
 
-  <!-- নিচের অংশ -->
-  <div class="footer-bottom">
+      <div class="footer-updated">
+        🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span>
+      </div>
 
-    <div class="footer-updated">
-      🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span>
+      <div class="footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
+      </div>
+
     </div>
 
-    <div class="footer-bottom-inner">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
-    </div>
-
-  </div>
-
-</footer>
+  </footer>
 
   <script src="school-site/js/components.js"></script>
   <script>
@@ -819,11 +824,13 @@
 
       /* ---------- লাইটবক্স ---------- */
       function openLightbox(src, title) {
+        if (!src) return;
         lastFocused = document.activeElement;
         lbImg.src = src;
         lbImg.alt = title;
         lbTitle.textContent = title;
         lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
         closeLb.focus();
       }
@@ -831,6 +838,7 @@
       function closeLightbox() {
         if (!lightbox.classList.contains('open')) return;
         lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
         lbImg.removeAttribute('src');
         lbImg.alt = '';
         lbTitle.textContent = '';
@@ -860,46 +868,81 @@
       applyFilter();
     })();
   </script>
+
   <script>
-     (function () {
-    // components.js-এ BUILD_INFO_SRC যে পথ ব্যবহার করে, এখানে সেই একই পথ দিন
-    var BUILD_INFO_SRC = 'school-site/js/build-info.js';
+    (function () {
+      const banner = document.getElementById('datetimeBanner');
+      if (!banner) return;
 
-    var el = document.getElementById('lastUpdated');
-    if (!el) return;
+      function renderDateTime() {
+        const now = new Date();
+        const dateText = new Intl.DateTimeFormat('bn-BD', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'Asia/Dhaka'
+        }).format(now);
 
-    function formatDhaka(iso) {
-      var d = new Date(iso);
-      if (isNaN(d.getTime())) return null;
+        const timeText = new Intl.DateTimeFormat('bn-BD', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23',
+          timeZone: 'Asia/Dhaka'
+        }).format(now);
 
-      var datePart = new Intl.DateTimeFormat('bn-BD', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-        timeZone: 'Asia/Dhaka'
-      }).format(d);
+        banner.textContent = `আজ ${dateText} • সময়: ${timeText}`;
+      }
 
-      var timePart = new Intl.DateTimeFormat('bn-BD', {
-        hour: '2-digit', minute: '2-digit', second: '2-digit',
-        hourCycle: 'h23', timeZone: 'Asia/Dhaka'
-      }).format(d);
+      renderDateTime();
+      setInterval(renderDateTime, 1000);
+    })();
+  </script>
 
-      return datePart + ' এ ' + timePart;
-    }
+  <script>
+    (function () {
+      // components.js-এ BUILD_INFO_SRC যে পথ ব্যবহার করে, এখানে সেই একই পথ দিন
+      var BUILD_INFO_SRC = 'school-site/js/build-info.js';
 
-    var s = document.createElement('script');
-    // প্রতিবার নতুন URL, যাতে ব্রাউজার ও CDN পুরোনো ফাইল না দেখায়
-    s.src = BUILD_INFO_SRC + '?v=' + Date.now();
+      var el = document.getElementById('lastUpdated');
+      var yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+      if (!el) return;
 
-    s.onload = function () {
-      var text = formatDhaka(window.SITE_LAST_UPDATED);
-      el.textContent = text || 'তথ্য পাওয়া যায়নি';
-    };
+      function formatDhaka(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return null;
 
-    s.onerror = function () {
-      el.textContent = 'তথ্য পাওয়া যায়নি';
-    };
+        var datePart = new Intl.DateTimeFormat('bn-BD', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+          timeZone: 'Asia/Dhaka'
+        }).format(d);
 
-    document.body.appendChild(s);
-  })();
+        var timePart = new Intl.DateTimeFormat('bn-BD', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hourCycle: 'h23', timeZone: 'Asia/Dhaka'
+        }).format(d);
+
+        return datePart + ' এ ' + timePart;
+      }
+
+      var s = document.createElement('script');
+      s.src = BUILD_INFO_SRC + '?v=' + Date.now();
+
+      s.onload = function () {
+        var text = formatDhaka(window.SITE_LAST_UPDATED);
+        el.textContent = text || 'তথ্য পাওয়া যায়নি';
+      };
+
+      s.onerror = function () {
+        el.textContent = 'তথ্য পাওয়া যায়নি';
+      };
+
+      document.body.appendChild(s);
+    })();
   </script>
 </body>
 </html>

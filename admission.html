@@ -59,6 +59,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
+      margin-top: 18px;
       margin-bottom: 20px;
     }
     .admission-card {
@@ -101,6 +102,9 @@
       flex-direction: column;
       gap: 6px;
     }
+    .form-field.remarks-field {
+      margin-top: 12px;
+    }
     .form-field label {
       font-size: 14px;
       font-weight: 700;
@@ -131,6 +135,12 @@
       color: #0f172a;
       font-size: 14px;
       line-height: 1.75;
+      white-space: pre-line;
+    }
+    .preview-title {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
     }
 
     /* Stylish Bottom Action Buttons */
@@ -175,9 +185,22 @@
       box-shadow: 0 10px 22px rgba(25, 135, 84, 0.36);
     }
 
+    .lightbox-title {
+      font-weight: 700;
+    }
+
     @media print {
-      .nav_bar, .right-sidebar, .admission-buttons, .form-actions,
-      .bottom-actions, #feedbackBtn, #backToTop, .feedback-form, .footer {
+      .nav_bar,
+      .notice-marquee,
+      .right-sidebar,
+      .admission-buttons,
+      .form-actions,
+      .bottom-actions,
+      #feedbackBtn,
+      #backToTop,
+      .feedback-form,
+      .site-footer,
+      .footer {
         display: none !important;
       }
       .main-container {
@@ -270,7 +293,7 @@
             <a href="../admission-form.pdf" target="_blank" rel="noopener">⬇️ ভর্তি ফরম ডাউনলোড</a>
           </div>
 
-          <div class="admission-grid" id="admissionInfoGrid" style="margin-top: 18px;">
+          <div class="admission-grid" id="admissionInfoGrid">
             <article class="admission-card">
               <h3>🎒 ভর্তির শ্রেণিসমূহ</h3>
               <ul>
@@ -339,7 +362,7 @@
                 </div>
               </div>
 
-              <div class="form-field" style="margin-top: 12px;">
+              <div class="form-field remarks-field">
                 <label for="remarks">অতিরিক্ত মন্তব্য</label>
                 <textarea id="remarks" rows="2" placeholder="পূর্বের বিদ্যালয় বা বিশেষ কোনো তথ্য থাকলে লিখুন"></textarea>
               </div>
@@ -370,8 +393,9 @@
 
     </main>
 
-    <!-- ===== Right Sidebar ===== -->
+    <!-- ===== ডান সাইডবার (শেয়ার্ড) ===== -->
     <aside class="right-sidebar">
+
       <div class="sidebar-box sidebar-schedule">
         <div class="datetime-banner" id="datetimeBanner"></div>
         <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
@@ -381,15 +405,16 @@
         <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
       </div>
 
-      <div class="sidebar-box sidebar-contact">
-        <h3>📞 যোগাযোগের তথ্য</h3>
-        <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
-        <p><strong>মোবাইল:</strong> +8801716651946</p>
-        <div class="contact-actions">
-          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone"></i> কল</a>
-          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope"></i> ই-মেইল</a>
-          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-        </div>
+      <div class="sidebar-box sidebar-dates">
+        <h3>📅 ২০২৭ সালের পরীক্ষার সম্ভাব্য তারিখ</h3>
+
+        <h4>পরীক্ষা</h4>
+        <ul class="sidebar-dates-list">
+          <li><span class="date">২৫ মে</span> <span class="event">প্রথম প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">২০ আগস্ট</span> <span class="event">দ্বিতীয় প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">০১ ডিসেম্বর</span> <span class="event">তৃতীয় প্রান্তিক পরীক্ষা</span></li>
+          <li><span class="date">২০ ডিসেম্বর</span> <span class="event">৫ম শ্রেণির বৃত্তি পরীক্ষা শুরু</span></li>
+        </ul>
       </div>
 
       <div class="sidebar-box sidebar-links">
@@ -403,148 +428,146 @@
         </ul>
       </div>
 
-      <button id="feedbackBtn">💬 মতামত দিন</button>
+      <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
     </aside>
   </div>
 
-  <!-- ===== Back to Top & Feedback Modal ===== -->
-  <button id="backToTop" aria-label="উপরে যান">↑</button>
-  <div class="feedback-form" id="feedbackForm">
-    <h3>আপনার মতামত দিন</h3>
-    <form>
-      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
-      <div class="feedback-actions">
-        <input type="submit" value="জমা দিন" />
-        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
+  <!-- ===== লাইটবক্স ===== -->
+  <div class="lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-hidden="true">
+    <div class="lightbox-box">
+      <img class="lightbox-media" id="lightboxImg" src="" alt="" />
+      <div class="lightbox-footer">
+        <span id="lightboxTitle" class="lightbox-title"></span>
+        <button type="button" class="lightbox-close" id="closeLightbox">বন্ধ করুন</button>
       </div>
-    </form>
+    </div>
   </div>
 
-  <!-- ===== Footer ===== -->
+  <!-- ===== ফুটার ===== -->
   <footer class="site-footer" aria-label="ফুটার">
 
-  <div class="footer-grid">
+    <div class="footer-grid">
 
-    <!-- ১. ব্র্যান্ড -->
-    <div class="footer-col footer-brand">
-      <div class="footer-brand-head">
-        <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
-        <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-      </div>
-
-      <p class="footer-desc">
-        শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-      </p>
-
-      <p class="footer-address">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-        <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
-      </p>
-
-      <div class="footer-actions">
-        <a class="act-call" href="tel:+8801716651946">
-          <i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন
-        </a>
-        <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
-        </a>
-        <a class="act-mail" href="mailto:ggps1929@gmail.com">
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল
-        </a>
-      </div>
-    </div>
-
-    <!-- ২. দ্রুত লিংক -->
-    <div class="footer-col">
-      <h4>দ্রুত লিংক</h4>
-      <ul class="footer-links">
-        <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-        <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-        <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-        <li><a href="results.html">ফলাফল</a></li>
-        <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-        <li><a href="admission.html">ভর্তি তথ্য</a></li>
-      </ul>
-    </div>
-
-    <!-- ৩. যোগাযোগ ও পোর্টাল -->
-    <div class="footer-col">
-      <h4>যোগাযোগ ও পোর্টাল</h4>
-      <ul class="footer-contact">
-        <li>
-          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span>
-        </li>
-        <li>
-          <i class="fa-solid fa-phone" aria-hidden="true"></i>
-          <a href="tel:+8801716651946">+8801716651946</a>
-        </li>
-        <li>
-          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-          <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a>
-        </li>
-      </ul>
-
-      <p class="footer-sub">সরকারি পোর্টাল</p>
-      <ul class="footer-contact">
-        <li>
-          <i class="fa-solid fa-globe" aria-hidden="true"></i>
-          <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
-            IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
-          </a>
-        </li>
-        <li>
-          <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
-          <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
-            প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
-          </a>
-        </li>
-      </ul>
-    </div>
-
-    <!-- ৪. ডিজাইনার ও ডেভেলপার -->
-    <div class="footer-col">
-      <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
-
-      <div class="dev-card">
-        <div class="dev-top">
-          <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
-          <div class="dev-info">
-            <strong>Md. Rasheduzzaman</strong>
-            <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
-          </div>
+      <!-- ১. ব্র্যান্ড -->
+      <div class="footer-col footer-brand">
+        <div class="footer-brand-head">
+          <img class="footer-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+          <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
         </div>
 
-        <p class="dev-school">
-          গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ
+        <p class="footer-desc">
+          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
         </p>
 
-        <a class="dev-btn"
-           href="https://www.facebook.com/md.rasheduzzaman.rashed.227094"
-           target="_blank" rel="noopener">
-          ফেসবুকে যোগাযোগ করুন
-          <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-        </a>
+        <p class="footer-address">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</span>
+        </p>
+
+        <div class="footer-actions">
+          <a class="act-call" href="tel:+8801716651946">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i> কল করুন
+          </a>
+          <a class="act-wa" href="https://wa.me/8801716651946" target="_blank" rel="noopener">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+          </a>
+          <a class="act-mail" href="mailto:ggps1929@gmail.com">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল
+          </a>
+        </div>
       </div>
+
+      <!-- ২. দ্রুত লিংক -->
+      <div class="footer-col">
+        <h4>দ্রুত লিংক</h4>
+        <ul class="footer-links">
+          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
+          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
+          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
+          <li><a href="results.html">ফলাফল</a></li>
+          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
+          <li><a href="admission.html">ভর্তি তথ্য</a></li>
+        </ul>
+      </div>
+
+      <!-- ৩. যোগাযোগ ও পোর্টাল -->
+      <div class="footer-col">
+        <h4>যোগাযোগ ও পোর্টাল</h4>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+            <span>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</span>
+          </li>
+          <li>
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <a href="tel:+8801716651946">+8801716651946</a>
+          </li>
+          <li>
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a>
+          </li>
+        </ul>
+
+        <p class="footer-sub">সরকারি পোর্টাল</p>
+        <ul class="footer-contact">
+          <li>
+            <i class="fa-solid fa-globe" aria-hidden="true"></i>
+            <a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">
+              IPEMIS পোর্টাল <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+          <li>
+            <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i>
+            <a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">
+              প্রাথমিক উপবৃত্তি <i class="fa-solid fa-arrow-up-right-from-square footer-ext" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- ৪. ডিজাইনার ও ডেভেলপার -->
+      <div class="footer-col">
+        <h4><span class="dev-sparkle" aria-hidden="true">✦</span> ডিজাইনার ও ডেভেলপার</h4>
+
+        <div class="dev-card">
+          <div class="dev-top">
+            <img class="dev-avatar" src="teachers-staff/rashed.jpg" alt="Md. Rasheduzzaman" />
+            <div class="dev-info">
+              <strong>Md. Rasheduzzaman</strong>
+              <span class="dev-title">প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+            </div>
+          </div>
+
+          <p class="dev-school">
+            গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়, উল্লাপাড়া, সিরাজগঞ্জ
+          </p>
+
+          <a class="dev-btn"
+             href="https://www.facebook.com/md.rasheduzzaman.rashed.227094"
+             target="_blank" rel="noopener">
+            ফেসবুকে যোগাযোগ করুন
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
     </div>
 
-  </div>
+    <!-- নিচের অংশ -->
+    <div class="footer-bottom">
 
-  <!-- নিচের অংশ -->
-  <div class="footer-bottom">
+      <div class="footer-updated">
+        🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span>
+      </div>
 
-    <div class="footer-updated">
-      🕒 সাইটটি শেষ হাল-নাগাদ করা হয়েছে: <span id="lastUpdated">—</span>
+      <div class="footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
+        <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
+      </div>
+
     </div>
 
-    <div class="footer-bottom-inner">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-motto">🌹 প্রাথমিক বিদ্যালয়ের সাথে সংশ্লিষ্ট সবার জন্য নিবেদিত 🌹</p>
-    </div>
-
-  </div>
-
-</footer>
+  </footer>
 
   <script type="module" src="js/index.js"></script>
   <script>
@@ -605,6 +628,7 @@
       });
 
       const searchInput = document.getElementById('searchInput');
+      const searchBtn = document.getElementById('searchBtn');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
       const searchStatus = document.getElementById('searchStatus');
       const cards = document.querySelectorAll('#admissionInfoGrid .admission-card');
@@ -621,16 +645,19 @@
         cards.forEach((card) => {
           const match = !q || card.textContent.toLowerCase().includes(q);
           card.hidden = !match;
-          if (match) visible++;
+          if (match) visible += 1;
         });
 
         if (searchStatus) {
           searchStatus.hidden = !q;
-          searchStatus.textContent = q ? `"${searchInput.value.trim()}" এর জন্য ${toBengaliDigits(visible)}টি তথ্য কার্ড মিলেছে।` : '';
+          searchStatus.textContent = q
+            ? `"${searchInput.value.trim()}" এর জন্য ${toBengaliDigits(visible)}টি তথ্য কার্ড মিলেছে।`
+            : '';
         }
       }
 
       searchInput?.addEventListener('input', filterAdmissionCards);
+      searchBtn?.addEventListener('click', filterAdmissionCards);
       clearSearchBtn?.addEventListener('click', () => {
         searchInput.value = '';
         filterAdmissionCards();
@@ -643,6 +670,19 @@
       const printBtn = document.getElementById('printDraftBtn');
       let latestSummary = '';
 
+      function renderDraftPreview(titleText, lines) {
+        if (!preview) return;
+        preview.replaceChildren();
+
+        const heading = document.createElement('strong');
+        heading.className = 'preview-title';
+        heading.textContent = titleText;
+        preview.appendChild(heading);
+
+        preview.appendChild(document.createTextNode(lines.join('\n')));
+        preview.hidden = false;
+      }
+
       form?.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('studentName').value.trim();
@@ -653,8 +693,8 @@
         const addr = document.getElementById('address').value.trim() || 'উল্লেখ নেই';
         const remarks = document.getElementById('remarks').value.trim() || 'নেই';
 
-        latestSummary = [
-          'ভর্তি আবেদন খসড়া — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়',
+        const titleText = 'ভর্তি আবেদন খসড়া — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়';
+        const lines = [
           `শিক্ষার্থীর নাম: ${name}`,
           `শ্রেণি: ${cls}`,
           `অভিভাবক: ${guardian}`,
@@ -662,25 +702,24 @@
           `জন্ম নিবন্ধন: ${birth}`,
           `ঠিকানা: ${addr}`,
           `মন্তব্য: ${remarks}`
-        ].join('\n');
+        ];
 
-        preview.innerHTML = latestSummary
-          .split('\n')
-          .map((line, idx) => idx === 0 ? `<strong>${line}</strong>` : line)
-          .join('<br />');
-        preview.hidden = false;
-        copyBtn.disabled = false;
+        latestSummary = `${titleText}\n${lines.join('\n')}`;
+        renderDraftPreview(titleText, lines);
+        if (copyBtn) copyBtn.disabled = false;
       });
 
       form?.addEventListener('reset', () => {
         latestSummary = '';
-        preview.hidden = true;
-        preview.innerHTML = '';
-        copyBtn.disabled = true;
+        if (preview) {
+          preview.hidden = true;
+          preview.replaceChildren();
+        }
+        if (copyBtn) copyBtn.disabled = true;
       });
 
       copyBtn?.addEventListener('click', async () => {
-        if (!latestSummary) return;
+        if (!latestSummary || !copyBtn) return;
         try {
           await navigator.clipboard.writeText(latestSummary);
           copyBtn.textContent = 'কপি হয়েছে';
@@ -697,51 +736,89 @@
       const track = document.getElementById('noticeTrack');
       if (track && !track.dataset.cloned) {
         track.dataset.cloned = 'true';
-        track.innerHTML += track.innerHTML;
+        const items = Array.from(track.children);
+        items.forEach((item) => {
+          track.appendChild(item.cloneNode(true));
+        });
       }
     })();
   </script>
 
   <script>
- (function () {
-    // components.js-এ BUILD_INFO_SRC যে পথ ব্যবহার করে, এখানে সেই একই পথ দিন
-    var BUILD_INFO_SRC = 'school-site/js/build-info.js';
+    (function () {
+      const banner = document.getElementById('datetimeBanner');
+      if (!banner) return;
 
-    var el = document.getElementById('lastUpdated');
-    if (!el) return;
+      function renderDateTime() {
+        const now = new Date();
+        const dateText = new Intl.DateTimeFormat('bn-BD', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'Asia/Dhaka'
+        }).format(now);
 
-    function formatDhaka(iso) {
-      var d = new Date(iso);
-      if (isNaN(d.getTime())) return null;
+        const timeText = new Intl.DateTimeFormat('bn-BD', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hourCycle: 'h23',
+          timeZone: 'Asia/Dhaka'
+        }).format(now);
 
-      var datePart = new Intl.DateTimeFormat('bn-BD', {
-        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
-        timeZone: 'Asia/Dhaka'
-      }).format(d);
+        banner.textContent = `আজ ${dateText} • সময়: ${timeText}`;
+      }
 
-      var timePart = new Intl.DateTimeFormat('bn-BD', {
-        hour: '2-digit', minute: '2-digit', second: '2-digit',
-        hourCycle: 'h23', timeZone: 'Asia/Dhaka'
-      }).format(d);
+      renderDateTime();
+      setInterval(renderDateTime, 1000);
+    })();
+  </script>
 
-      return datePart + ' এ ' + timePart;
-    }
+  <script>
+    (function () {
+      // components.js-এ BUILD_INFO_SRC যে পথ ব্যবহার করে, এখানে সেই একই পথ দিন
+      var BUILD_INFO_SRC = 'school-site/js/build-info.js';
 
-    var s = document.createElement('script');
-    // প্রতিবার নতুন URL, যাতে ব্রাউজার ও CDN পুরোনো ফাইল না দেখায়
-    s.src = BUILD_INFO_SRC + '?v=' + Date.now();
+      var el = document.getElementById('lastUpdated');
+      var yearEl = document.getElementById('currentYear');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+      if (!el) return;
 
-    s.onload = function () {
-      var text = formatDhaka(window.SITE_LAST_UPDATED);
-      el.textContent = text || 'তথ্য পাওয়া যায়নি';
-    };
+      function formatDhaka(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return null;
 
-    s.onerror = function () {
-      el.textContent = 'তথ্য পাওয়া যায়নি';
-    };
+        var datePart = new Intl.DateTimeFormat('bn-BD', {
+          weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+          timeZone: 'Asia/Dhaka'
+        }).format(d);
 
-    document.body.appendChild(s);
-  })();
-</script>
+        var timePart = new Intl.DateTimeFormat('bn-BD', {
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hourCycle: 'h23', timeZone: 'Asia/Dhaka'
+        }).format(d);
+
+        return datePart + ' এ ' + timePart;
+      }
+
+      var s = document.createElement('script');
+      // প্রতিবার নতুন URL, যাতে ব্রাউজার ও CDN পুরোনো ফাইল না দেখায়
+      s.src = BUILD_INFO_SRC + '?v=' + Date.now();
+
+      s.onload = function () {
+        var text = formatDhaka(window.SITE_LAST_UPDATED);
+        el.textContent = text || 'তথ্য পাওয়া যায়নি';
+      };
+
+      s.onerror = function () {
+        el.textContent = 'তথ্য পাওয়া যায়নি';
+      };
+
+      document.body.appendChild(s);
+    })();
+  </script>
 </body>
 </html>
