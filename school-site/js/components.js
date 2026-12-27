@@ -1,8 +1,10 @@
 (function () {
   'use strict';
 
+
   const BUILD_INFO_SRC = 'school-site/js/build-info.js';
   const INDEX_JS_SRC = 'school-site/js/index.js';
+
 
   /* ---------- Script লোডার ---------- */
   function loadScript(src) {
@@ -18,9 +20,11 @@
     });
   }
 
+
   /* ---------- Partial (data-include) লোডার ---------- */
   async function loadPartials() {
     const placeholders = Array.from(document.querySelectorAll('[data-include]'));
+
 
     await Promise.all(
       placeholders.map(async (el) => {
@@ -37,9 +41,11 @@
     );
   }
 
+
   /* ---------- বর্তমান পেজের লিংক হাইলাইট ---------- */
   function highlightActiveLink() {
     const current = location.pathname.split('/').pop() || 'index.html';
+
 
     document
       .querySelectorAll('.nav-links a[href], .footer-links a[href]')
@@ -49,6 +55,7 @@
       });
   }
 
+
   /* ---------- মোবাইল হ্যামবার্গার মেনু ও ড্রপডাউন ---------- */
   function initNavbar() {
     const navbar = document.getElementById('navbar');
@@ -57,7 +64,9 @@
     const dropdown = document.getElementById('dropdown');
     const othersMenu = document.getElementById('othersMenu');
 
+
     if (!navbar || !menuToggle) return;
+
 
     function setMenuState(open) {
       navbar.classList.toggle('active', open);
@@ -66,10 +75,12 @@
       menuToggle.textContent = open ? '✕' : '☰';
     }
 
+
     function closeDropdown() {
       if (dropdown) dropdown.classList.remove('active', 'open');
       if (othersMenu) othersMenu.setAttribute('aria-expanded', 'false');
     }
+
 
     menuToggle.addEventListener('click', (e) => {
       e.preventDefault();
@@ -77,6 +88,7 @@
       e.stopImmediatePropagation();
       setMenuState(!navbar.classList.contains('active'));
     });
+
 
     if (navLinks) {
       navLinks.addEventListener('click', (e) => {
@@ -87,6 +99,7 @@
         }
       });
     }
+
 
     if (othersMenu) {
       othersMenu.addEventListener('click', (e) => {
@@ -101,6 +114,7 @@
         othersMenu.setAttribute('aria-expanded', String(isOpen));
       });
 
+
       othersMenu.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -109,6 +123,7 @@
       });
     }
 
+
     document.addEventListener('click', (e) => {
       if (!navbar.contains(e.target)) {
         setMenuState(false);
@@ -116,12 +131,14 @@
       }
     });
 
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         setMenuState(false);
         closeDropdown();
       }
     });
+
 
     window.addEventListener('resize', () => {
       if (window.innerWidth > 768) {
@@ -131,16 +148,19 @@
     });
   }
 
+
   /* ---------- ফুটারের সময় ও কপিরাইট বছর ---------- */
   function renderLastUpdated() {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
 
     const el = document.getElementById('lastUpdated');
     if (!el) {
       console.warn('#lastUpdated পাওয়া যায়নি। footer.html চেক করুন।');
       return;
     }
+
 
     const raw = window.SITE_LAST_UPDATED;
     if (!raw) {
@@ -149,12 +169,14 @@
       return;
     }
 
+
     const date = new Date(raw);
     if (isNaN(date.getTime())) {
       el.textContent = 'তারিখের ফরম্যাট ভুল';
       console.warn('SITE_LAST_UPDATED বৈধ তারিখ নয়:', raw);
       return;
     }
+
 
     const datePart = new Intl.DateTimeFormat('bn-BD', {
       timeZone: 'Asia/Dhaka',
@@ -164,6 +186,7 @@
       year: 'numeric'
     }).format(date);
 
+
     const timePart = new Intl.DateTimeFormat('bn-BD', {
       timeZone: 'Asia/Dhaka',
       hour: '2-digit',
@@ -172,8 +195,24 @@
       hourCycle: 'h23'
     }).format(date);
 
+
     el.textContent = `${datePart} এ ${timePart}`;
   }
+
+
+  /* ---------- build-info লোড (সবসময় তাজা) ---------- */
+  async function loadBuildInfo() {
+    // আগের মান মুছে ফেলা হয়, যাতে ক্যাশ বা পুরোনো স্ক্রিপ্টের মান না থাকে
+    window.SITE_LAST_UPDATED = undefined;
+
+    try {
+      // প্রতিবার নতুন URL, তাই ব্রাউজার ও CDN ক্যাশ এড়ানো যায়
+      await loadScript(BUILD_INFO_SRC + '?v=' + Date.now());
+    } catch (e) {
+      /* loadScript নিজেই warning দেবে */
+    }
+  }
+
 
   /* ---------- মূল ক্রম ---------- */
   async function init() {
@@ -181,18 +220,12 @@
     highlightActiveLink();
     initNavbar();
 
-    if (typeof window.SITE_LAST_UPDATED === 'undefined') {
-      try {
-        await loadScript(BUILD_INFO_SRC);
-      } catch (e) {
-        /* loadScript নিজেই warning দেবে */
-      }
-    }
-
+    await loadBuildInfo();
     renderLastUpdated();
 
     loadScript(INDEX_JS_SRC).catch(() => {});
   }
+
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
