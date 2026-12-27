@@ -2,573 +2,628 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
+  <base href="../" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon" />
-  <title>মোঃ রাশেদুজ্জামান — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
+  <title>মোঃ রাশেদুজ্জামান | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+
+  <!-- Fonts & Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="style.css?v=5" />
-  <link rel="stylesheet" href="../school-site/css/sections.css" />
+
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
 
   <style>
-    :root{
-      --border:#94a3b8;
-      --primary:#00695c;
-      --muted:#475569;
+    :root {
+      --primary: #00695c;
+      --border: #94a3b8;
+      --text: #113D43;
+      --muted: #475569;
     }
 
-    *{margin:0;padding:0;box-sizing:border-box}
-
-    body{
-      font-family:'Noto Sans Bengali',sans-serif;
-      background:linear-gradient(135deg,#F0F2BD 0%,#B8CFCE 100%);
-      min-height:100vh;
-      line-height:1.55;
-      color:#113D43;
-      word-break:keep-all;
-      hyphens:none;
+    /* ===== Page Wrapper ===== */
+    .main-container {
+      min-width: 0;
     }
 
-    button{
-      border:0;
-      border-radius:9px;
-      padding:10px 14px;
-      font-family:inherit;
-      font-weight:700;
-      cursor:pointer;
+    .content-main {
+      min-width: 0;
+      width: 100%;
     }
 
-    /* ===== NAVBAR ===== */
-    .nav_bar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
-      padding:8px 20px;
-      position:sticky;
-      top:0;
-      z-index:1000;
-      box-shadow:0 4px 15px rgba(0,0,0,.1);
-      backdrop-filter:blur(10px);
-    }
-    .nav_bar.scrolled{background:rgba(221,246,210,.96)}
-
-    .nav-links{
-      display:flex;
-      align-items:center;
-      gap:6px;
-      flex-wrap:wrap;
-      justify-content:flex-start;
-      flex:1 1 auto;
-      min-width:0;
+    .profile-page {
+      width: 100%;
+      min-width: 0;
     }
 
-    .nav_bar a{
-      color:#113D43;
-      font-size:15px;
-      font-weight:600;
-      padding:9px 12px;
-      text-decoration:none;
-      transition:all .25s ease;
-      white-space:nowrap;
-      border-radius:8px;
-      position:relative;
-      overflow:hidden;
+    /* ===== Print/PDF-এর সময় দেখানো হেডার (স্ক্রিনে লুকানো) ===== */
+    .header {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+    .header .title { text-align: center; }
+    .header h1 { margin: 0; font-size: 22px; color: var(--primary); }
+    .header p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* ===== Cards ===== */
+    .profile,
+    .routine {
+      background: #fff;
+      padding: 22px;
+      border-radius: 14px;
+      box-shadow: 0 7px 22px rgba(0, 0, 0, 0.12);
+      margin-bottom: 20px;
+      width: 100%;
+      min-width: 0;
     }
 
-    .nav_bar a:hover,
-    .nav_bar a.active{
-      background:linear-gradient(135deg,#4CAF50,#45a049);
-      color:#fff;
-      box-shadow:0 4px 12px rgba(76,175,80,.25);
+    /* ===== Profile ===== */
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      align-items: flex-start;
     }
 
-    /* Search Box */
-    .search-box{
-      display:flex;
-      align-items:center;
-      background:#fff;
-      border:1px solid #cbd5e1;
-      border-radius:999px;
-      overflow:hidden;
-      flex:0 0 230px;
-      max-width:260px;
-      box-shadow:0 2px 6px rgba(0,0,0,.06);
+    .profile > img {
+      width: 180px;
+      height: 180px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      object-fit: cover;
+      flex-shrink: 0;
     }
 
-    .search-box input{
-      flex:1 1 auto;
-      min-width:0;
-      width:100%;
-      border:0;
-      outline:none;
-      padding:8px 12px;
-      font-size:13px;
-      background:transparent;
-      font-family:inherit;
+    .profile .info {
+      flex: 1 1 280px;
+      min-width: 0;
     }
 
-    #clearSearchBtn{
-      background:transparent;
-      color:#64748b;
-      padding:6px 8px;
-      font-size:15px;
-      line-height:1;
-      border-radius:0;
+    .profile .info .item {
+      display: flex;
+      align-items: flex-start;
+      margin: 6px 0;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.6;
     }
 
-    #clearSearchBtn:hover{
-      color:#0f172a;
-      background:#f1f5f9;
+    .key {
+      flex: 0 0 205px;
+      font-weight: 700;
+      padding-right: 4px;
     }
 
-    .search-box button[type="button"]:last-child{
-      background:#ff9800;
-      color:#fff;
-      font-size:13px;
-      padding:8px 13px;
-      border-radius:0;
-      flex-shrink:0;
+    .actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .menu-toggle{
-      display:none;
-      background:#113D43;
-      color:#fff;
-      font-size:18px;
-      line-height:1;
-      padding:8px 12px;
-      border-radius:8px;
-      flex-shrink:0;
+    .btn {
+      padding: 8px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+    .btn.print { background: #2563eb; }
+    .btn.download { background: #16a34a; }
+    .btn.call { background: #0ea5e9; }
+    .btn.email { background: #6b7280; }
+    .btn.whatsapp { background: #25D366; }
+
+    /* ===== Routine ===== */
+    .routine h2 {
+      text-align: center;
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-size: 20px;
+      font-weight: 800;
     }
 
-    /* Dropdown Menu */
-    .dropdown{position:relative}
-
-    .dropdown-content{
-      display:none;
-      position:absolute;
-      top:calc(100% + 6px);
-      left:0;
-      min-width:225px;
-      background:#ffffff;
-      box-shadow:0 8px 20px rgba(0,0,0,.14);
-      border-radius:10px;
-      padding:6px;
-      z-index:2000;
+    .scroll-hint {
+      display: none;
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      margin: 0 0 10px;
     }
 
-    .dropdown-content a{
-      display:block;
-      padding:10px 12px;
-      font-size:14px;
+    /* টেবিলের স্ক্রল-বাক্স: ছোট স্ক্রিনে ডানে-বামে স্ক্রল হবে */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
     }
 
-    .dropdown:hover .dropdown-content,
-    .dropdown.open .dropdown-content,
-    .dropdown.active .dropdown-content,
-    .dropdown:focus-within .dropdown-content{
-      display:block;
+    .routine table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 14px;
     }
 
-    #othersMenu{cursor:pointer}
-
-    /* ===== CONTENT ===== */
-    .container{
-      width:min(1040px,94%);
-      margin:24px auto;
-      padding:0;
-      overflow-x:hidden;
+    .routine th,
+    .routine td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: center;
+      white-space: nowrap;
     }
 
-    /* Header: স্ক্রিনে লুকানো, প্রিন্ট/PDF-এ দৃশ্যমান */
-    .header{display:none;align-items:center;justify-content:center;gap:15px;margin-bottom:20px}
-    .header img{width:70px;height:70px;border-radius:50%;object-fit:contain}
-    .header .title{text-align:center}
-    .header h1{margin:0;font-size:22px;color:var(--primary)}
-    .header p{margin:0;font-size:14px;color:#475569}
-
-    .profile,.routine{
-      background:#fff;
-      padding:22px;
-      border-radius:14px;
-      box-shadow:0 7px 22px #0002;
-      margin-bottom:20px;
-      width:100%;
-      overflow:hidden;
-    }
-    .profile{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
-    .profile img{width:180px;height:180px;border-radius:12px;border:2px solid #cbd5e1;object-fit:cover;flex-shrink:0}
-    .profile .info{flex:1;min-width:280px}
-    .profile .info .item{margin:5px 0;font-size:15px}
-    .key{font-weight:700;display:inline-block;width:205px}
-    .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-    .btn{padding:8px 13px;border-radius:8px;cursor:pointer;text-decoration:none;font-size:14px;font-weight:700;border:none;color:#fff;display:inline-flex;align-items:center;gap:6px}
-    .btn.print{background:#2563eb}
-    .btn.download{background:#16a34a}
-    .btn.call{background:#0ea5e9}
-    .btn.email{background:#6b7280}
-    .btn.whatsapp{background:#25D366}
-
-    .routine h2{text-align:center;color:var(--primary);margin-bottom:15px;font-size:20px;font-weight:800}
-    .routine{overflow-x:auto;-webkit-overflow-scrolling:touch}
-
-    table{width:100%;border-collapse:collapse;font-size:14px;min-width:680px}
-    th,td{border:1px solid var(--border);padding:8px;text-align:center}
-    th{background:var(--primary);color:#fff}
-    tr:nth-child(even){background:#f8fafc}
-
-    /* ===== RESPONSIVE ===== */
-    @media(max-width:1080px){
-      .nav_bar{flex-wrap:wrap;padding:8px 14px}
-      .nav-links{order:1;width:100%;justify-content:center}
-      .search-box{order:2;flex:1 1 100%;max-width:420px;margin:4px auto 0}
+    .routine th {
+      background: var(--primary);
+      color: #fff;
     }
 
-    @media(max-width:768px){
-      .nav_bar{flex-wrap:wrap;gap:8px;padding:8px 12px}
+    .routine tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
 
-      .menu-toggle{
-        display:inline-flex !important;
-        align-items:center;
-        justify-content:center;
-        order:1;
+    .routine tbody td {
+      background: #fff;
+    }
+
+    /* প্রথম কলাম (বার) স্ক্রলের সময়ও দেখা যাবে */
+    .routine th:first-child,
+    .routine td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      font-weight: 700;
+    }
+
+    .routine th:first-child {
+      background: var(--primary);
+      z-index: 2;
+    }
+
+    .routine tbody td:first-child {
+      background: #eef7f6;
+    }
+
+    .routine tbody tr:nth-child(even) td:first-child {
+      background: #e2f1ef;
+    }
+
+    /* ===== হোম বাটন ===== */
+    .back-home {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 22px;
+      text-decoration: none;
+      background: #4caf50;
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(76, 175, 80, 0.28);
+      z-index: 900;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .profile > img {
+        width: 160px;
+        height: 160px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .profile {
+        flex-direction: column;
+        align-items: center;
       }
 
-      .search-box{
-        order:2;
-        flex:1 1 auto;
-        max-width:none;
-        margin:0;
+      .profile > img {
+        width: 150px;
+        height: 150px;
       }
 
-      .search-box input{padding:7px 10px;font-size:13px}
-
-      .nav-links{
-        display:none;
-        order:3;
-        flex-direction:column;
-        align-items:stretch;
-        gap:4px;
-        width:100%;
-        background:#f1f8e9;
-        border:1px solid #c8e6c9;
-        border-radius:10px;
-        padding:8px;
-        margin-top:4px;
+      .profile .info {
+        flex: 1 1 auto;
+        width: 100%;
       }
 
-      .nav-links.open{display:flex}
-
-      .nav_bar a{font-size:14px;padding:10px 12px;white-space:normal}
-
-      .dropdown-content{
-        position:static;
-        box-shadow:none;
-        background:#e8f5e9;
-        border-radius:8px;
-        margin-top:4px;
-        padding:4px 8px;
+      .key {
+        flex: 0 0 165px;
       }
 
-      .profile{flex-direction:column;align-items:center}
-      .profile img{width:150px;height:150px}
-      .key{width:175px}
-      .actions{justify-content:center}
+      .actions {
+        justify-content: center;
+      }
+
+      .scroll-hint {
+        display: block;
+      }
+
+      .routine table {
+        font-size: 13px;
+      }
+
+      /* নিচের হোম বাটন যেন কন্টেন্ট ঢেকে না ফেলে */
+      .content-main {
+        padding-bottom: 70px;
+      }
     }
 
-    @media(max-width:480px){
-      .container{width:96%;margin:14px auto}
-      .profile,.routine{padding:14px}
-      .profile .info .item,.key{font-size:13.5px}
-      .key{width:150px}
-      .btn{font-size:12px;padding:7px 10px}
-      table{font-size:12px;min-width:580px}
-      th,td{padding:5px}
+    @media (max-width: 480px) {
+      .profile,
+      .routine {
+        padding: 14px;
+        border-radius: 12px;
+      }
+
+      .profile .info .item {
+        font-size: 13.5px;
+        margin: 5px 0;
+      }
+
+      .key {
+        flex: 0 0 130px;
+      }
+
+      .btn {
+        font-size: 12px;
+        padding: 7px 10px;
+      }
+
+      .routine h2 {
+        font-size: 18px;
+      }
+
+      .routine table {
+        font-size: 12px;
+        min-width: 600px;
+      }
+
+      .routine th,
+      .routine td {
+        padding: 6px 5px;
+      }
+
+      .back-home {
+        font-size: 13px;
+        padding: 8px 11px;
+        left: 12px;
+        bottom: 12px;
+      }
     }
 
-    @media print{
-      @page{size:A4;margin:0.3in}
-      body{background:#fff !important}
-      .btn,.nav_bar,.menu-toggle,.search-box,.back-home{display:none !important}
-      .profile,.routine{page-break-inside:avoid;box-shadow:none}
-      .header{display:flex !important}
-      .routine{overflow-x:visible}
-      table{min-width:100%;font-size:12px}
+    @media (max-width: 360px) {
+      .key {
+        flex: 0 0 115px;
+      }
     }
 
-    .pdf-mode .header{display:flex !important}
-    .pdf-mode .btn,.pdf-mode .nav_bar,.pdf-mode .menu-toggle,.pdf-mode .search-box,.pdf-mode .back-home{display:none !important}
-    .pdf-mode .container{padding:10px;width:100%}
-    .pdf-mode .profile,.pdf-mode .routine{box-shadow:none;padding:14px;margin-bottom:12px}
-    .pdf-mode .profile img{width:140px;height:140px}
-    .pdf-mode .header img{width:60px;height:60px}
-    .pdf-mode table{font-size:13px;min-width:100%}
-    .pdf-mode th,.pdf-mode td{padding:6px}
+    /* ===== Print: স্ক্রিনের অপ্রয়োজনীয় অংশ লুকানো ===== */
+    @media print {
+      @page { size: A4; margin: 0.3in; }
 
-    .back-home{
-      position:fixed;right:16px;bottom:16px;
-      display:inline-flex;align-items:center;gap:8px;
-      padding:9px 13px;border-radius:22px;text-decoration:none;
-      background:#4caf50;color:#fff;font-weight:700;
-      box-shadow:0 6px 18px rgba(76,175,80,.28);z-index:1200;
+      body { background: #fff !important; }
+
+      .main-container,
+      .content-main {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .header_container,
+      .nav_bar,
+      .notice-marquee,
+      .site-footer,
+      .back-home,
+      .btn,
+      .scroll-hint,
+      #backToTop,
+      #feedbackForm,
+      .menu-toggle,
+      .search-box {
+        display: none !important;
+      }
+    }
+
+    /*
+      একপাতা লেআউট: print ও PDF-এর সময় body বা PDF-স্টেজে .print-fit ক্লাস থাকে।
+      এই নিয়মগুলো শুধু তখনই কাজ করে, তাই স্ক্রিনের ডিজাইনে প্রভাব পড়ে না।
+    */
+    .print-fit .header {
+      display: flex !important;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .print-fit .header img { width: 56px; height: 56px; }
+    .print-fit .header h1 { font-size: 18px; }
+    .print-fit .header p { font-size: 12px; }
+
+    .print-fit .profile-page {
+      width: 100%;
+      page-break-inside: avoid;
+    }
+
+    .print-fit .profile,
+    .print-fit .routine {
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      box-shadow: none;
+      border: 1px solid #e2e8f0;
+    }
+
+    .print-fit .profile {
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: flex-start;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .print-fit .profile > img {
+      width: 130px;
+      height: 150px;
+      flex: 0 0 130px;
+    }
+
+    .print-fit .profile .info {
+      flex: 1 1 auto;
+      width: auto;
+      min-width: 0;
+    }
+
+    .print-fit .profile .info .item {
+      font-size: 12.5px;
+      margin: 3px 0;
+      line-height: 1.5;
+    }
+
+    .print-fit .key {
+      flex: 0 0 170px;
+      padding-right: 4px;
+    }
+
+    .print-fit .actions {
+      display: none !important;
+    }
+
+    .print-fit .routine h2 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .print-fit .scroll-hint {
+      display: none !important;
+    }
+
+    .print-fit .table-wrap {
+      overflow: visible;
+      border: none;
+      border-radius: 0;
+    }
+
+    .print-fit .routine table {
+      min-width: 0 !important;
+      width: 100%;
+      font-size: 11px;
+    }
+
+    .print-fit .routine th,
+    .print-fit .routine td {
+      padding: 4px 3px;
+      white-space: normal;
+      line-height: 1.35;
+    }
+
+    .print-fit .routine th:first-child,
+    .print-fit .routine td:first-child {
+      position: static;
+    }
+
+    /* PDF তৈরির অস্থায়ী স্টেজ (স্ক্রিনের বাইরে) */
+    .pdf-stage {
+      position: absolute;
+      left: -10000px;
+      top: 0;
+      width: 736px;
+      background: #fff;
+      padding: 0;
+      margin: 0;
     }
   </style>
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-    <div class="nav-links" id="navLinks">
-      <a href="../index.html">হোম</a>
-      <a href="../school-info.html">বিদ্যালয়ের তথ্য</a>
-      <a href="../teachers.html">শিক্ষক</a>
-      <a href="../students.html">শিক্ষার্থী</a>
-      <a href="../results.html">ফলাফল</a>
-      <a href="../notices.html">নোটিশ বোর্ড</a>
-      <a href="../gallery.html">গ্যালারি</a>
-      <a href="../admission.html">ভর্তি</a>
-      <a href="../advice.html">পরামর্শ</a>
+  <!-- Header, Navigation (সব পেজে একই) -->
+  <div data-include="school-site/partials/header.html"></div>
+  <div data-include="school-site/partials/nav.html"></div>
 
-      <div class="dropdown" id="dropdown">
-        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="../headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-        </div>
-      </div>
+  <!-- Main Layout: শুধু মূল কন্টেন্ট, সাইডবার নেই -->
+  <div class="main-container">
+    <main class="content-main">
 
-      <a href="../contact.html">যোগাযোগ</a>
-    </div>
+      <div class="profile-page" id="page-content">
 
-    <div class="search-box">
-      <input type="text" placeholder="তথ্য খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-      <button type="button" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>×</button>
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন"><i class="fa-solid fa-magnifying-glass"></i></button>
-    </div>
-
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
-  </nav>
-
-  <div class="container" id="page-content">
-    <div class="header" aria-hidden="true">
-      <img src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো">
-      <div class="title">
-        <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
-        <p>ঠিকানা: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
-      </div>
-    </div>
-
-    <section class="profile">
-      <img src="../teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান এর ছবি">
-      <div class="info">
-        <div class="item"><span class="key">নাম</span>: মোঃ রাশেদুজ্জামান</div>
-        <div class="item"><span class="key">পদবী</span>: প্রধান শিক্ষক (ভারপ্রাপ্ত)</div>
-        <div class="item"><span class="key">সর্বোচ্চ শিক্ষাগত যোগ্যতা</span>: বি.এ.; সি.ইন.এড.</div>
-        <div class="item"><span class="key">জন্ম তারিখ</span>: ২৫-১০-১৯৭৮</div>
-        <div class="item"><span class="key">শিক্ষকতায় প্রথম যোগদান</span>: ৩০-১২-২০০৪</div>
-        <div class="item"><span class="key">বর্তমান পদে যোগদান</span>: ৩০-১২-২০০৪</div>
-        <div class="item"><span class="key">বর্তমান বিদ্যালয়ে যোগদান</span>: ১৪-০৮-২০১১</div>
-        <div class="item"><span class="key">অবসর গ্রহণের তারিখ</span>: ২৫-১০-২০৩৭</div>
-        <div class="item"><span class="key">মোবাইল</span>: ০১৭১৬৬৫১৯৪৬</div>
-        <div class="item"><span class="key">ই-মেইল</span>: rashedzaman1978@gmail.com</div>
-        <div class="actions">
-          <button type="button" class="btn print" onclick="window.print()"><i class="fas fa-print"></i> প্রিন্ট</button>
-          <button type="button" class="btn download" onclick="downloadPDF()"><i class="fas fa-download"></i> ডাউনলোড</button>
-          <a class="btn call" href="tel:01716651946"><i class="fas fa-phone"></i> কল করুন</a>
-          <a class="btn email" href="mailto:rashedzaman1978@gmail.com"><i class="fas fa-envelope"></i> ই-মেইল</a>
-          <a class="btn whatsapp" href="https://wa.me/8801716651946?text=গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয় সম্পর্কে জানতে চাই" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="routine">
-      <h2>ক্লাস রুটিন</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>বার</th>
-            <th>১ম পিরিয়ড<br>১২:০০-১২:৪০</th>
-            <th>২য় পিরিয়ড<br>১২:৪৫-১:২৫</th>
-            <th>৩য় পিরিয়ড<br>১:৩০-২:১০</th>
-            <th>৪র্থ পিরিয়ড<br>২:১৫-২:৫৫</th>
-            <th>৫ম পিরিয়ড<br>৩:০০-৩:৪০</th>
-            <th>৬ষ্ঠ পিরিয়ড<br>৩:৪৫-৪:২৫</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>রবিবার</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>বিজ্ঞান</td><td>সামাজিক</td><td>শারীরিক</td></tr>
-          <tr><td>সোমবার</td><td>ইংরেজি</td><td>গণিত</td><td>বাংলা</td><td>বিজ্ঞান</td><td>ধর্ম</td><td>শারীরিক</td></tr>
-          <tr><td>মঙ্গলবার</td><td>বাংলা</td><td>ইংরেজি</td><td>গণিত</td><td>ধর্ম</td><td>বিজ্ঞান</td><td>শারীরিক</td></tr>
-          <tr><td>বুধবার</td><td>বিজ্ঞান</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>ধর্ম</td><td>শারীরিক</td></tr>
-          <tr><td>বৃহস্পতিবার</td><td>ধর্ম</td><td>বিজ্ঞান</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>শারীরিক</td></tr>
-        </tbody>
-      </table>
-    </section>
-  </div>
-
-  <a href="../staff-gallery.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
-
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+        <div class="header" aria-hidden="true">
+          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
+          <div class="title">
+            <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+            <p>ঠিকানা: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
           </div>
         </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-        </p>
+
+        <section class="profile">
+          <img src="teachers-staff/rashed.jpg" alt="মোঃ রাশেদুজ্জামান এর ছবি" />
+          <div class="info">
+            <div class="item"><span class="key">নাম</span>: মোঃ রাশেদুজ্জামান</div>
+            <div class="item"><span class="key">পদবী</span>: প্রধান শিক্ষক (ভারপ্রাপ্ত)</div>
+            <div class="item"><span class="key">সর্বোচ্চ শিক্ষাগত যোগ্যতা</span>: বি.এ.; সি.ইন.এড.</div>
+            <div class="item"><span class="key">জন্ম তারিখ</span>: ২৫-১০-১৯৭৮</div>
+            <div class="item"><span class="key">শিক্ষকতায় প্রথম যোগদান</span>: ৩০-১২-২০০৪</div>
+            <div class="item"><span class="key">বর্তমান পদে যোগদান</span>: ৩০-১২-২০০৪</div>
+            <div class="item"><span class="key">বর্তমান বিদ্যালয়ে যোগদান</span>: ১৪-০৮-২০১১</div>
+            <div class="item"><span class="key">অবসর গ্রহণের তারিখ</span>: ২৫-১০-২০৩৭</div>
+            <div class="item"><span class="key">মোবাইল</span>: ০১৭১৬৬৫১৯৪৬</div>
+            <div class="item"><span class="key">ই-মেইল</span>: rashedzaman1978@gmail.com</div>
+
+            <div class="actions">
+              <button type="button" class="btn print" onclick="window.print()"><i class="fas fa-print"></i> প্রিন্ট</button>
+              <button type="button" class="btn download" onclick="downloadPDF()"><i class="fas fa-download"></i> ডাউনলোড</button>
+              <a class="btn call" href="tel:01716651946"><i class="fas fa-phone"></i> কল করুন</a>
+              <a class="btn email" href="mailto:rashedzaman1978@gmail.com"><i class="fas fa-envelope"></i> ই-মেইল</a>
+              <a class="btn whatsapp" href="https://wa.me/8801716651946?text=গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয় সম্পর্কে জানতে চাই" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="routine">
+          <h2>ক্লাস রুটিন</h2>
+          <p class="scroll-hint">← ডানে-বামে সরিয়ে পুরো রুটিন দেখুন →</p>
+          <div class="table-wrap" tabindex="0" aria-label="ক্লাস রুটিন টেবিল, অনুভূমিকভাবে স্ক্রল করা যাবে">
+            <table>
+              <thead>
+                <tr>
+                  <th>বার</th>
+                  <th>১ম পিরিয়ড<br>১২:০০-১২:৪০</th>
+                  <th>২য় পিরিয়ড<br>১২:৪৫-১:২৫</th>
+                  <th>৩য় পিরিয়ড<br>১:৩০-২:১০</th>
+                  <th>৪র্থ পিরিয়ড<br>২:১৫-২:৫৫</th>
+                  <th>৫ম পিরিয়ড<br>৩:০০-৩:৪০</th>
+                  <th>৬ষ্ঠ পিরিয়ড<br>৩:৪৫-৪:২৫</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>রবিবার</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>বিজ্ঞান</td><td>সামাজিক</td><td>শারীরিক</td></tr>
+                <tr><td>সোমবার</td><td>ইংরেজি</td><td>গণিত</td><td>বাংলা</td><td>বিজ্ঞান</td><td>ধর্ম</td><td>শারীরিক</td></tr>
+                <tr><td>মঙ্গলবার</td><td>বাংলা</td><td>ইংরেজি</td><td>গণিত</td><td>ধর্ম</td><td>বিজ্ঞান</td><td>শারীরিক</td></tr>
+                <tr><td>বুধবার</td><td>বিজ্ঞান</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>ধর্ম</td><td>শারীরিক</td></tr>
+                <tr><td>বৃহস্পতিবার</td><td>ধর্ম</td><td>বিজ্ঞান</td><td>গণিত</td><td>বাংলা</td><td>ইংরেজি</td><td>শারীরিক</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
       </div>
+    </main>
+  </div>
 
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
+  <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
 
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
-      </div>
-    </div>
+  <!-- Footer ও Widgets (সব পেজে একই) -->
+  <div data-include="school-site/partials/footer.html"></div>
+  <div data-include="school-site/partials/widgets.html"></div>
 
-    <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
-    </div>
-  </footer>
-
+  <!-- html2pdf -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Partial লোডার, build-info ও মোবাইল মেনু -->
+  <script src="school-site/js/build-info.js"></script>
+  <script src="school-site/js/components.js"></script>
+
+  <!-- এই পেজের নিজস্ব স্ক্রিপ্ট: সার্চ, প্রিন্ট ও PDF -->
   <script>
     "use strict";
 
-    const $ = id => document.getElementById(id);
-
-    document.addEventListener("DOMContentLoaded", () => {
-      const navbar = $("navbar");
-      const menuToggle = $("menuToggle");
-      const navLinks = $("navLinks");
-      const dropdown = $("dropdown");
-      const othersMenu = $("othersMenu");
-      const searchInput = $("searchInput");
-      const clearSearchBtn = $("clearSearchBtn");
-      const searchBtn = $("searchBtn");
-
-      function closeNavMenu() {
-        navLinks?.classList.remove("open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-        if (menuToggle) menuToggle.textContent = "☰";
-        dropdown?.classList.remove("open", "active");
-        othersMenu?.setAttribute("aria-expanded", "false");
-      }
-
-      menuToggle?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const isOpen = navLinks.classList.toggle("open");
-        menuToggle.setAttribute("aria-expanded", String(isOpen));
-        menuToggle.textContent = isOpen ? "✕" : "☰";
-      });
-
-      othersMenu?.addEventListener("click", (e) => {
-        if (window.innerWidth <= 768) {
-          e.preventDefault();
-          e.stopPropagation();
-          const willOpen = !dropdown.classList.contains("open");
-          dropdown.classList.toggle("open", willOpen);
-          dropdown.classList.toggle("active", willOpen);
-          othersMenu.setAttribute("aria-expanded", String(willOpen));
-        }
-      });
-
-      document.addEventListener("click", (e) => {
-        if (!navbar?.contains(e.target)) closeNavMenu();
-      });
-
-      window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) closeNavMenu();
-        navbar?.classList.toggle("scrolled", window.scrollY > 50);
-      });
-
-      window.addEventListener("scroll", () => {
-        navbar?.classList.toggle("scrolled", window.scrollY > 50);
-      });
-
-      function syncClearSearchBtn() {
-        if (!searchInput || !clearSearchBtn) return;
-        clearSearchBtn.hidden = searchInput.value.trim().length === 0;
-      }
-
-      function runNavSearch() {
-        const q = (searchInput?.value ?? "").trim();
-        if (!q) {
-          searchInput?.focus();
-          return;
-        }
-        window.location.href = `../admission.html?q=${encodeURIComponent(q)}`;
-      }
-
-      searchInput?.addEventListener("input", syncClearSearchBtn);
-      searchInput?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          runNavSearch();
-        }
-      });
-      clearSearchBtn?.addEventListener("click", () => {
-        searchInput.value = "";
-        syncClearSearchBtn();
-        searchInput.focus();
-      });
-      searchBtn?.addEventListener("click", runNavSearch);
+    /* ---------- প্রিন্ট: একপাতা লেআউট চালু/বন্ধ ---------- */
+    window.addEventListener("beforeprint", () => {
+      document.body.classList.add("print-fit");
+    });
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("print-fit");
     });
 
+    /* ---------- সার্চ ---------- */
+    /* nav.html পরে লোড হয়, তাই event delegation ব্যবহার করা হয়েছে */
+    function syncClearSearchBtn() {
+      const input = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      if (!input || !clearBtn) return;
+      clearBtn.hidden = input.value.trim().length === 0;
+    }
+
+    function runNavSearch() {
+      const input = document.getElementById("searchInput");
+      const q = (input?.value ?? "").trim();
+      if (!q) {
+        input?.focus();
+        return;
+      }
+      window.location.href = "admission.html?q=" + encodeURIComponent(q);
+    }
+
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#searchBtn")) {
+        runNavSearch();
+        return;
+      }
+      if (e.target.closest("#clearSearchBtn")) {
+        const input = document.getElementById("searchInput");
+        if (input) {
+          input.value = "";
+          syncClearSearchBtn();
+          input.focus();
+        }
+      }
+    });
+
+    document.addEventListener("input", (e) => {
+      if (e.target.id === "searchInput") syncClearSearchBtn();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.id === "searchInput" && e.key === "Enter") {
+        e.preventDefault();
+        runNavSearch();
+      }
+    });
+
+    /* ---------- PDF ডাউনলোড (একপাতা) ---------- */
     function downloadPDF() {
-      const element = $("page-content");
-      if (!element || !window.html2pdf) {
+      const source = document.getElementById("page-content");
+      if (!source || !window.html2pdf) {
         alert("PDF ডাউনলোডের লাইব্রেরি পাওয়া যায়নি।");
         return;
       }
 
-      document.body.classList.add("pdf-mode");
+      /* স্ক্রিনের প্রস্থ যাই হোক, A4-এর ছাপার প্রস্থের সমান একটি কপি বানানো হয় */
+      const stage = document.createElement("div");
+      stage.className = "pdf-stage print-fit";
 
-      const A4_HEIGHT_PX = 1122;
-      const SAFE_PADDING = 40;
-      const rect = element.getBoundingClientRect();
-      const available = A4_HEIGHT_PX - SAFE_PADDING;
-      const scale = Math.max(0.72, Math.min(1, available / rect.height));
-
-      if (scale < 1) {
-        element.style.transform = `scale(${scale})`;
-        element.style.transformOrigin = "top left";
-      }
+      const clone = source.cloneNode(true);
+      clone.removeAttribute("id");
+      stage.appendChild(clone);
+      document.body.appendChild(stage);
 
       const cleanup = () => {
-        element.style.transform = "";
-        element.style.transformOrigin = "";
-        document.body.classList.remove("pdf-mode");
+        stage.remove();
       };
 
       setTimeout(() => {
@@ -577,14 +632,17 @@
             margin: 0.3,
             filename: "school-profile.pdf",
             image: { type: "jpeg", quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true },
+            html2canvas: { scale: 2, useCORS: true, scrollX: 0, scrollY: 0 },
             jsPDF: { unit: "in", format: "a4", orientation: "portrait" },
-            pagebreak: { mode: ["avoid-all"] }
+            pagebreak: { mode: ["avoid-all", "css"] }
           })
-          .from(element)
+          .from(clone)
           .save()
           .then(cleanup)
-          .catch(cleanup);
+          .catch((err) => {
+            console.error("PDF তৈরি ব্যর্থ:", err);
+            cleanup();
+          });
       }, 50);
     }
   </script>

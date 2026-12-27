@@ -1,1148 +1,372 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="shortcut icon" href="school_image/school_logo.jpg" type="image/x-icon">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
   <title>বিদ্যালয়ের পরীক্ষার ফলাফল | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Shared Stylesheets -->
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
   <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
 
   <style>
-    :root {
-      --bg-start: #eef5ea;
-      --bg-end: #d6e9e6;
-      --surface: #ffffffeb;
-      --surface-strong: #ffffff;
+    /* ভ্যারিয়েবল শুধু এই পেজের অংশে, যাতে হেডার/ফুটারে প্রভাব না পড়ে */
+    .main-section, .back-home {
       --ink: #0f3a3f;
       --muted: #3c696d;
       --accent: #1f8a5b;
       --accent-dark: #156b46;
       --accent-soft: #e4f6ec;
-      --border: rgba(15, 58, 63, .12);
-      --ring: rgba(31, 138, 91, .35);
-      --shadow-sm: 0 6px 18px rgba(15, 58, 63, .07);
-      --shadow-md: 0 14px 32px rgba(15, 58, 63, .13);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 12px;
-      --speed: .24s;
+      --line: rgba(15, 58, 63, .12);
+      --shadow: 0 6px 18px rgba(15, 58, 63, .07);
     }
 
-    *, *::before, *::after {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    .main-section, .main-section * { box-sizing: border-box; }
 
-    body {
-      font-family: "Noto Sans Bengali", "SutonnyMJ", "Kalpurush", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 12% 8%, rgba(31, 138, 91, .13), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(14, 165, 233, .12), transparent 38%),
-        linear-gradient(145deg, var(--bg-start) 0%, var(--bg-end) 100%);
-      min-height: 100vh;
-      line-height: 1.6;
-      color: var(--ink);
-      word-break: keep-all;
-      hyphens: none;
-    }
-
-    /* ===== NAVBAR ===== */
-    .nav_bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      background: rgba(232, 247, 236, .92);
-      padding: 8px 22px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(15, 58, 63, .08);
-      backdrop-filter: blur(14px);
-      transition: background var(--speed) ease, box-shadow var(--speed) ease;
-      animation: fadeInUp .55s ease-out;
-    }
-
-    .nav_bar.scrolled {
-      background: rgba(221, 246, 210, .97);
-      box-shadow: 0 10px 28px rgba(15, 58, 63, .14);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
-      justify-content: flex-start;
-      flex: 1 1 auto;
-      min-width: 0;
-    }
-
-    .nav_bar a {
-      color: var(--ink);
-      font-size: 15.5px;
-      font-weight: 600;
-      padding: 8px 12px;
-      text-decoration: none;
-      transition: all var(--speed) ease;
-      white-space: nowrap;
-      border-radius: 10px;
-    }
-
-    .nav_bar a:hover,
-    .nav_bar a.active {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(31, 138, 91, .22);
-    }
-
-    .nav_bar a:focus-visible,
-    .menu-toggle:focus-visible,
-    .search-box button:focus-visible,
-    .search-box input:focus-visible,
-    .btn:focus-visible,
-    .year-head:focus-visible,
-    .back-home:focus-visible {
-      outline: 3px solid var(--ring);
-      outline-offset: 2px;
-    }
-
-    /* Dropdown */
-    .dropdown {
-      position: relative;
-      display: inline-block;
-    }
-
-    .dropdown > a {
-      cursor: pointer;
-    }
-
-    .dropdown-content {
-      display: none;
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      min-width: 225px;
-      box-shadow: var(--shadow-md);
-      border-radius: 12px;
-      z-index: 1001;
-      overflow: hidden;
-      transform: translateY(8px);
-      opacity: 0;
-      transition: all var(--speed) ease;
-    }
-
-    .dropdown-content a {
-      display: block;
-      padding: 11px 16px;
-      font-size: 15px;
-      color: var(--ink);
-      text-decoration: none;
-      border-radius: 0;
-      box-shadow: none;
-    }
-
-    .dropdown-content a:hover {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-    }
-
-    @media (min-width: 769px) {
-      .dropdown:hover .dropdown-content,
-      .dropdown.active .dropdown-content {
-        display: block;
-        transform: translateY(0);
-        opacity: 1;
-      }
-
-      .nav_bar a {
-        display: inline-flex;
-        align-items: center;
-        height: 40px;
-      }
-    }
-
-    /* Search Box */
-    .search-box {
-      display: flex;
-      align-items: center;
-      background: var(--surface-strong);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      box-shadow: var(--shadow-sm);
-      transition: all var(--speed) ease;
-      flex: 0 0 auto;
-    }
-
-    .search-box:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 8px 22px rgba(31, 138, 91, .16);
-    }
-
-    .search-box input {
-      padding: 7px 12px 7px 14px;
-      border: none;
-      font-size: 14.5px;
-      outline: none;
-      background: transparent;
-      width: 175px;
-      font-family: inherit;
-      color: var(--ink);
-    }
-
-    .search-box input::placeholder {
-      color: #7a989b;
-    }
-
-    .clear-search-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 16px;
-      line-height: 1;
-      padding: 0 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .clear-search-btn:hover {
-      color: var(--ink);
-    }
-
-    .search-box button:last-child {
-      padding: 7px 13px;
-      border: none;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      color: #fff;
-      cursor: pointer;
-      font-size: 14.5px;
-      transition: filter .2s ease;
-    }
-
-    .search-box button:last-child:hover {
-      filter: brightness(1.06);
-    }
-
-    /* Hamburger & Styled Menu Label */
-    .menu-toggle {
-      display: none;
-      font-size: 15px;
-      font-weight: 700;
-      font-family: inherit;
-      color: var(--ink);
-      cursor: pointer;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #ffffff, var(--accent-soft));
-      border: 1.5px solid rgba(31, 138, 91, .35);
-      box-shadow: 0 4px 12px rgba(15, 58, 63, .12);
-      gap: 8px;
-      align-items: center;
-      transition: all var(--speed) ease;
-    }
-
-    .menu-toggle:hover {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      border-color: transparent;
-      transform: translateY(-1px);
-    }
-
-    .menu-toggle-label {
-      letter-spacing: .02em;
-      line-height: 1.2;
-    }
-
-    .menu-toggle-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: rgba(31, 138, 91, .14);
-      color: var(--accent-dark);
-      font-size: 13px;
-      transition: all var(--speed) ease;
-    }
-
-    .menu-toggle:hover .menu-toggle-icon,
-    .nav_bar.active .menu-toggle-icon {
-      background: rgba(255, 255, 255, .25);
-      color: #fff;
-    }
-
-    .nav_bar.active .menu-toggle {
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      border-color: transparent;
-    }
-
-    @media (max-width: 1180px) {
-      .nav_bar {
-        flex-wrap: wrap;
-        justify-content: center;
-        padding: 10px 16px;
-      }
-
-      .nav-links {
-        justify-content: center;
-        flex: 1 1 100%;
-      }
-
-      .search-box {
-        margin-top: 6px;
-      }
-
-      .search-box input {
-        width: 200px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      .nav_bar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 12px 16px;
-        gap: 0;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        align-self: flex-end;
-        margin-bottom: 6px;
-      }
-
-      .nav-links {
-        flex-direction: column;
-        width: 100%;
-        max-height: 0;
-        overflow: hidden;
-        transition: max-height .4s ease-out;
-        align-items: center;
-        gap: 4px;
-      }
-
-      .nav_bar.active .nav-links {
-        max-height: 900px;
-        padding: 6px 0 10px;
-      }
-
-      .nav_bar a {
-        display: block;
-        width: 92%;
-        text-align: center;
-        padding: 9px 12px;
-        border-radius: 10px;
-        background: rgba(255, 255, 255, .78);
-      }
-
-      .dropdown {
-        width: 92%;
-      }
-
-      .dropdown-content {
-        position: static;
-        display: none;
-        width: 100%;
-        box-shadow: none;
-        background: rgba(255, 255, 255, .65);
-        margin: 4px 0;
-        border-radius: 10px;
-        transform: none;
-        opacity: 1;
-      }
-
-      .dropdown.active .dropdown-content {
-        display: block;
-      }
-
-      .dropdown-content a {
-        padding: 9px 14px;
-        text-align: center;
-        font-size: 14.5px;
-        width: 100%;
-      }
-
-      .search-box {
-        display: none;
-        width: 92%;
-        margin: 6px auto 4px;
-      }
-
-      .nav_bar.active .search-box {
-        display: flex;
-      }
-
-      .search-box input {
-        flex: 1;
-        width: auto;
-      }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(16px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ===== MAIN SECTION ===== */
     .main-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px 32px;
-      box-shadow: var(--shadow-md);
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      margin: 32px auto 72px;
       max-width: 1200px;
+      margin: 32px auto 72px;
+      padding: 28px 32px;
+      background: #ffffffeb;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 14px 32px rgba(15, 58, 63, .13);
+      color: var(--ink);
+      line-height: 1.6;
     }
 
-    .section-box {
+    .main-section .section-box {
       border-left: 5px solid var(--accent);
       padding-left: 20px;
       border-radius: 10px 0 0 10px;
     }
 
-    .section-main-header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 700;
-      color: var(--ink);
-      border-bottom: 2px solid rgba(31, 138, 91, .22);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      background: linear-gradient(to right, #eaf6ff, #ffffff);
-      border-radius: 10px;
+    .main-section .section-main-header {
+      margin: 0 0 12px;
+      padding: 0 8px 12px;
       text-align: center;
+      font-size: clamp(22px, 3vw, 30px);
+      border-bottom: 2px solid rgba(31, 138, 91, .22);
+      border-radius: 10px;
+      background: linear-gradient(to right, #eaf6ff, #fff);
     }
 
-    .div-container {
+    .main-section .div-container {
       max-width: 980px;
       margin: 24px auto 12px;
       padding: 14px;
-      background: rgba(255, 255, 255, .62);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
     }
 
-    #exam-results-wrapper {
-      max-width: 100%;
-      margin: 0 auto;
-    }
-
-    /* Grid */
-    .grid {
+    .main-section .grid {
       display: grid;
       gap: 14px;
       grid-template-columns: 2fr 1fr;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Cards */
-    .card {
-      background: linear-gradient(135deg, rgba(221, 246, 210, .85), rgba(200, 230, 201, .85));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
+    .main-section .card,
+    .main-section .extra-action {
+      margin: 0;
       padding: 14px;
-      color: var(--ink);
+      background: linear-gradient(135deg, #ddf6d2, #c8e6c9);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
     }
 
-    .card-title {
-      margin: 0 0 10px;
-      font-size: 17.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .main-section .card-title { margin: 0 0 10px; font-size: 17.5px; }
 
-    /* Main Button */
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-strong);
-      border-radius: var(--radius-sm);
-      padding: 10px 13px;
-      font-weight: 700;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--ink);
+    .main-section .btn,
+    .main-section .year-head {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      box-shadow: 0 6px 14px rgba(15, 58, 63, .06);
-      cursor: pointer;
-      transition: all var(--speed);
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: rgba(31, 138, 91, .35);
-    }
-
-    .chev {
-      font-weight: 700;
-      transition: transform var(--speed);
-    }
-
-    .rot {
-      transform: rotate(90deg);
-    }
-
-    .panel {
-      display: none;
-      margin-top: 10px;
-    }
-
-    .panel.show {
-      display: block;
-      animation: fadeIn var(--speed) ease both;
-    }
-
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* Year */
-    .year {
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-      background: var(--surface-strong);
-      margin-bottom: 8px;
-    }
-
-    .year:last-child {
-      margin-bottom: 0;
-    }
-
-    .year-head {
-      width: 100%;
-      background: transparent;
-      border: 0;
       padding: 10px 13px;
+      border: 0;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
       text-align: left;
       cursor: pointer;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 15.5px;
     }
 
-    .year-head:hover {
-      background: var(--accent-soft);
+    .main-section .btn { border: 1px solid var(--line); border-radius: 12px; }
+    .main-section .year-head:hover { background: var(--accent-soft); }
+
+    .main-section .chev { transition: transform .24s; }
+    .main-section .rot { transform: rotate(90deg); }
+
+    .main-section .panel,
+    .main-section .year-body { display: none; }
+
+    .main-section .panel.show,
+    .main-section .year-body.show { display: block; }
+
+    .main-section .panel { margin-top: 10px; }
+
+    .main-section .year {
+      margin-bottom: 8px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
     }
 
-    .year-body {
-      display: none;
-      border-top: 1px dashed var(--border);
-      background: #ffffff;
-    }
+    .main-section .year-body { border-top: 1px dashed var(--line); }
 
-    .year-body.show {
-      display: block;
-    }
-
-    /* Class List */
-    .class-list {
-      padding: 10px;
+    .main-section .class-list {
       display: grid;
       gap: 8px;
       grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+      padding: 10px;
     }
 
-    .class-list a {
-      text-decoration: none;
-      color: var(--ink);
-      font-weight: 700;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      background: #ffffff;
+    .main-section .class-list a {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: all var(--speed);
-      box-shadow: 0 4px 10px rgba(15, 58, 63, .05);
-    }
-
-    .class-list a:hover {
-      transform: translateY(-1px);
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-    }
-
-    .badge {
-      font-size: 11.5px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
       font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      text-decoration: none;
+    }
+
+    .main-section .class-list a:hover { background: var(--accent); color: #fff; }
+
+    .main-section .badge {
       padding: 2px 7px;
       border-radius: 999px;
+      background: var(--accent-dark);
+      color: #fff;
+      font-size: 11.5px;
     }
 
-    .empty-note {
-      grid-column: 1 / -1;
-      color: var(--muted);
-      font-size: 14.5px;
-      padding: 4px;
-    }
+    .main-section .empty-note,
+    .main-section .result-unpublished { grid-column: 1 / -1; }
 
-    /* ===== ২০২৬ সালের ফলাফল প্রকাশের অপেক্ষার বার্তা ===== */
-    .result-unpublished {
-      grid-column: 1 / -1;
-      width: 100%;
+    .main-section .empty-note { margin: 0; padding: 4px; color: var(--muted); }
+
+    .main-section .result-unpublished {
       padding: 24px 18px;
       text-align: center;
-      background: linear-gradient(135deg, #fff8e1, #e8f5e9);
-      border: 1px solid rgba(31, 138, 91, .25);
+      background: #fff8e1;
       border-radius: 12px;
-      color: var(--ink);
-      line-height: 1.8;
     }
 
-    .result-unpublished .notice-icon {
-      font-size: 34px;
-      margin-bottom: 8px;
-    }
+    .main-section .result-unpublished h3 { color: #c2410c; }
 
-    .result-unpublished h3 {
-      color: #c2410c;
-      margin-bottom: 8px;
-      font-size: 19px;
-    }
+    .main-section .scholar-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .main-section .scholar-text { margin: 0; color: var(--muted); }
 
-    .result-unpublished p {
-      margin: 4px 0;
-      font-size: 15px;
-    }
-
-    /* Rules Card */
-    .scholar-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .scholar-text {
-      margin: 0;
-      color: var(--muted);
-      line-height: 1.55;
-      font-size: 15px;
-    }
-
-    .scholar-btn {
-      text-decoration: none;
-      color: #fff;
-      font-weight: 700;
-      text-align: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      padding: 10px 14px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 18px rgba(31, 138, 91, .24);
-      transition: transform var(--speed);
-    }
-
-    .scholar-btn:hover {
-      transform: translateY(-1px);
-    }
-
-    /* Result Checker */
-    .extra-action {
-      margin-top: 14px;
-      padding: 16px;
-      background: linear-gradient(135deg, rgba(221, 246, 210, .85), rgba(200, 230, 201, .85));
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-      color: var(--ink);
-      text-align: center;
-    }
-
-    .extra-action p {
-      margin: 0 0 12px;
-      font-weight: 700;
-      color: var(--muted);
-    }
-
-    .check-btn {
+    .main-section .scholar-btn,
+    .main-section .check-btn {
       display: inline-block;
-      text-decoration: none;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
-      font-weight: 700;
       padding: 10px 20px;
       border-radius: 999px;
-      box-shadow: 0 10px 24px rgba(31, 138, 91, .24);
-      transition: transform var(--speed);
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
     }
 
-    .check-btn:hover {
-      transform: translateY(-1px);
+    .main-section .extra-action { margin-top: 14px; padding: 16px; text-align: center; }
+    .main-section .extra-action p { margin: 0 0 12px; font-weight: 700; color: var(--muted); }
+
+    .main-section :focus-visible,
+    .back-home:focus-visible {
+      outline: 3px solid rgba(31, 138, 91, .45);
+      outline-offset: 2px;
     }
 
-    /* Back Home */
     .back-home {
       position: fixed;
       right: 18px;
       bottom: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      z-index: 900;
       padding: 11px 16px;
       border-radius: 999px;
-      text-decoration: none;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #fff;
       font-weight: 700;
-      box-shadow: 0 10px 24px rgba(31, 138, 91, .32);
-      z-index: 3500;
-      transition: transform var(--speed);
+      text-decoration: none;
     }
 
-    .back-home:hover {
-      transform: translateY(-2px);
+    @media (max-width: 900px) {
+      .main-section .grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 600px) {
-      .main-section {
-        padding: 18px 12px;
-        margin: 20px 10px 76px;
-      }
-
-      .section-box {
-        padding-left: 12px;
-      }
-
-      .div-container {
-        margin: 16px auto;
-        padding: 10px;
-      }
+      .main-section { margin: 20px 10px 76px; padding: 18px 12px; }
+      .main-section .section-box { padding-left: 12px; }
+      .main-section .div-container { margin: 16px auto; padding: 10px; }
     }
   </style>
 </head>
-
 <body>
 
-  <!-- ===== NAVBAR ===== -->
-  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু নির্বাচন করুন" aria-expanded="false" aria-controls="navLinks">
-      <span class="menu-toggle-label">মেনু নির্বাচন করুন</span>
-      <span class="menu-toggle-icon" aria-hidden="true">☰</span>
-    </button>
+  <div data-include="school-site/partials/header.html"></div>
+  <div data-include="school-site/partials/nav.html"></div>
 
-    <div class="nav-links" id="navLinks">
-      <a href="index.html">হোম</a>
-      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
-      <a href="teachers.html">শিক্ষক</a>
-      <a href="students.html">শিক্ষার্থী</a>
-      <a href="results.html" class="active" aria-current="page">ফলাফল</a>
-      <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="gallery.html">গ্যালারি</a>
-      <a href="admission.html">ভর্তি</a>
-      <a href="advice.html">পরামর্শ</a>
-
-      <div class="dropdown" id="dropdown">
-        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="../headteachers-list.html" role="menuitem" class="active" aria-current="page">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-        </div>
-      </div>
-      <a href="contact.html">যোগাযোগ</a>
-    </div>
-
-    <div class="search-box">
-      <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-      <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
-    </div>
-  </nav>
-
-  <!-- ===== RESULT SECTION ===== -->
-  <section class="main-section" id="results">
+  <main class="main-section" id="results">
     <div class="section-box">
       <h1 class="section-main-header">📊 পরীক্ষার ফলাফল</h1>
 
       <div class="div-container">
-        <div id="exam-results-wrapper">
-          <div class="grid">
+        <div class="grid">
 
-            <!-- Left: Results Menu -->
-            <div class="card" id="results-menu">
-              <h2 class="card-title">📊 বিভিন্ন সালের পরীক্ষার ফলাফল</h2>
+          <div class="card" id="results-menu">
+            <h2 class="card-title">📊 বিভিন্ন সালের পরীক্ষার ফলাফল</h2>
 
-              <button id="mainTrigger" class="btn"
-                      aria-controls="mainPanel"
-                      aria-expanded="false"
-                      type="button">
-                <span>সাল ও শ্রেণি বাছাই করুন</span>
-                <span class="chev">▸</span>
-              </button>
+            <button type="button" id="mainTrigger" class="btn" aria-controls="mainPanel" aria-expanded="false">
+              <span>সাল ও শ্রেণি বাছাই করুন</span><span class="chev">▸</span>
+            </button>
 
-              <div id="mainPanel" class="panel" aria-hidden="true">
+            <div id="mainPanel" class="panel">
 
-                <!-- ===== ২০২৪ সালের ফলাফল ===== -->
-                <div class="year">
-                  <button class="year-head" type="button"
-                          aria-controls="y2024" aria-expanded="false">
-                    <span>২০২৪ সালের ফলাফল</span>
-                    <span class="chev">▸</span>
-                  </button>
-
-                  <div id="y2024" class="year-body" aria-hidden="true">
-                    <div class="class-list">
-                      <p class="empty-note">২০২৪ সালের ফলাফল আপলোড করা হয়নি।</p>
-                    </div>
+              <div class="year">
+                <button type="button" class="year-head" aria-controls="y2024" aria-expanded="false">
+                  <span>২০২৪ সালের ফলাফল</span><span class="chev">▸</span>
+                </button>
+                <div id="y2024" class="year-body">
+                  <div class="class-list">
+                    <p class="empty-note">২০২৪ সালের ফলাফল আপলোড করা হয়নি।</p>
                   </div>
                 </div>
-
-                <!-- ===== ২০২৫ সালের ফলাফল ===== -->
-                <div class="year">
-                  <button class="year-head" type="button"
-                          aria-controls="y2025" aria-expanded="false">
-                    <span>২০২৫ সালের ফলাফল</span>
-                    <span class="chev">▸</span>
-                  </button>
-
-                  <div id="y2025" class="year-body" aria-hidden="true">
-                    <div class="class-list">
-                      <a href="../results-pdf/Class One Final 2025.pdf" target="_blank" rel="noopener">
-                        <span class="badge">১ম</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class Two Final 2025.pdf" target="_blank" rel="noopener">
-                        <span class="badge">২য়</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class Three Final 2025.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৩য়</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class four Final 2025.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৪র্থ</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class Five Final 2025.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৫ম</span> শ্রেণি
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- ===== ২০২৬ সালের ফলাফল ===== -->
-                <div class="year">
-                  <button class="year-head" type="button"
-                          aria-controls="y2026" aria-expanded="false">
-                    <span>২০২৬ সালের ফলাফল</span>
-                    <span class="chev">▸</span>
-                  </button>
-
-                  <div id="y2026" class="year-body" aria-hidden="true">
-                    <div class="class-list">
-                      <a href="../results-pdf/Class 1 Result 2026.pdf" target="_blank" rel="noopener">
-                        <span class="badge">১ম</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class 2 Result 2026.pdf" target="_blank" rel="noopener">
-                        <span class="badge">২য়</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class 3 Result 2026.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৩য়</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class 4 Result 2026.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৪র্থ</span> শ্রেণি
-                      </a>
-                      <a href="../results-pdf/Class 5 Result 2026.pdf" target="_blank" rel="noopener">
-                        <span class="badge">৫ম</span> শ্রেণি
-                      </a>
-                    </div>
-                  </div>
-                </div>
-
               </div>
-            </div>
 
-            <!-- Right: Result Instructions -->
-            <div class="card scholar-wrap" id="scholar-card">
-              <h2 class="card-title">ফলাফল চেক করার নিয়মাবলি</h2>
-              <p class="scholar-text">এখানে ক্লিক করে ফলাফল চেক করার নিয়মাবলি দেখুন।</p>
-              <a class="scholar-btn" href="result-check-pdf.html" target="_blank" rel="noopener">
-                ফলাফল চেক করার নিয়মাবলি দেখুন
-              </a>
-            </div>
+              <div class="year">
+                <button type="button" class="year-head" aria-controls="y2025" aria-expanded="false">
+                  <span>২০২৫ সালের ফলাফল</span><span class="chev">▸</span>
+                </button>
+                <div id="y2025" class="year-body">
+                  <div class="class-list">
+                    <a href="results-pdf/Class%20One%20Final%202025.pdf" target="_blank" rel="noopener"><span class="badge">১ম</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%20Two%20Final%202025.pdf" target="_blank" rel="noopener"><span class="badge">২য়</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%20Three%20Final%202025.pdf" target="_blank" rel="noopener"><span class="badge">৩য়</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%20four%20Final%202025.pdf" target="_blank" rel="noopener"><span class="badge">৪র্থ</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%20Five%20Final%202025.pdf" target="_blank" rel="noopener"><span class="badge">৫ম</span> শ্রেণি</a>
+                  </div>
+                </div>
+              </div>
 
+              <div class="year">
+                <button type="button" class="year-head" aria-controls="y2026" aria-expanded="false">
+                  <span>২০২৬ সালের ফলাফল</span><span class="chev">▸</span>
+                </button>
+                <div id="y2026" class="year-body">
+                  <div class="class-list">
+                    <a href="results-pdf/Class%201%20Result%202026.pdf" target="_blank" rel="noopener"><span class="badge">১ম</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%202%20Result%202026.pdf" target="_blank" rel="noopener"><span class="badge">২য়</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%203%20Result%202026.pdf" target="_blank" rel="noopener"><span class="badge">৩য়</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%204%20Result%202026.pdf" target="_blank" rel="noopener"><span class="badge">৪র্থ</span> শ্রেণি</a>
+                    <a href="results-pdf/Class%205%20Result%202026.pdf" target="_blank" rel="noopener"><span class="badge">৫ম</span> শ্রেণি</a>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
 
-          <!-- Online Result Checker -->
-          <div class="extra-action">
-            <p>শ্রেণি, রোল, শাখা ও শিক্ষাবর্ষ দিয়ে মার্কশীটসহ ফলাফল চেক করুন।</p>
-            <a href="results/results-checker.html" class="check-btn">ফলাফল চেক করুন</a>
+          <div class="card scholar-wrap">
+            <h2 class="card-title">ফলাফল চেক করার নিয়মাবলি</h2>
+            <p class="scholar-text">এখানে ক্লিক করে ফলাফল চেক করার নিয়মাবলি দেখুন।</p>
+            <a class="scholar-btn" href="result-check-pdf.html" target="_blank" rel="noopener">নিয়মাবলি দেখুন</a>
           </div>
 
         </div>
+
+        <div class="extra-action">
+          <p>শ্রেণি, রোল, শাখা ও শিক্ষাবর্ষ দিয়ে মার্কশীটসহ ফলাফল চেক করুন।</p>
+          <a href="results/results-checker.html" class="check-btn">ফলাফল চেক করুন</a>
+        </div>
       </div>
     </div>
-  </section>
+  </main>
 
-  <!-- Back to Home -->
   <a href="index.html" class="back-home" aria-label="হোমে ফিরে যান">🏠 হোম</a>
 
-  <!-- ===== Footer ===== -->
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
-          </div>
-        </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-        </p>
-      </div>
+  <div data-include="school-site/partials/footer.html"></div>
+  <div data-include="school-site/partials/widgets.html"></div>
 
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
+  <script src="school-site/js/build-info.js"></script>
+  <script src="school-site/js/components.js"></script>
 
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
-    </div>
-  </footer>
-
-  <!-- ===== JAVASCRIPT ===== -->
   <script>
+    "use strict";
+
     (function () {
-      /* ===== ২০২৬ সালের ফলাফল প্রকাশ নিয়ন্ত্রণ ===== */
-      // ফলাফল প্রকাশিত হলে false পরিবর্তন করে true করুন।
+      /* ২০২৬ সালের ফলাফল: প্রকাশ না হলে false, প্রকাশ হলে true */
       const RESULT_2026_PUBLISHED = true;
 
-      const year2026Body = document.getElementById('y2026');
-      const year2026ClassList = year2026Body && year2026Body.querySelector('.class-list');
-
-      if (!RESULT_2026_PUBLISHED && year2026ClassList) {
-        year2026ClassList.innerHTML = `
+      if (!RESULT_2026_PUBLISHED) {
+        document.querySelector("#y2026 .class-list").innerHTML = `
           <div class="result-unpublished">
-            <div class="notice-icon" aria-hidden="true">📢</div>
-            <h3>২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
+            <h3>📢 ২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
             <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
-            <p>ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</p>
-            <p>ধন্যবাদান্তে</p>
-            <p><strong>মোঃ রাশেদুজ্জামান</strong></p>
-            <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
-            <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
-          </div>
-        `;
+            <p><strong>মোঃ রাশেদুজ্জামান</strong><br>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
+          </div>`;
       }
 
-      /* ===== Navbar ===== */
-      const navbar = document.getElementById('navbar');
-      const menuToggle = document.getElementById('menuToggle');
-      const menuToggleIcon = menuToggle ? menuToggle.querySelector('.menu-toggle-icon') : null;
-      const dropdown = document.getElementById('dropdown');
-      const othersMenu = document.getElementById('othersMenu');
-      const navLinksContainer = document.getElementById('navLinks');
-      const searchInput = document.getElementById('searchInput');
-      const clearSearchBtn = document.getElementById('clearSearchBtn');
-      const searchBtn = document.getElementById('searchBtn');
-
-      function setMenuIcon(isOpen) {
-        if (menuToggleIcon) {
-          menuToggleIcon.textContent = isOpen ? '✖' : '☰';
-        }
-      }
-
-      function closeMenu() {
-        navbar.classList.remove('active');
-        setMenuIcon(false);
-        menuToggle.setAttribute('aria-expanded', 'false');
-        dropdown.classList.remove('active');
-        othersMenu.setAttribute('aria-expanded', 'false');
-      }
-
-      function toggleMenu() {
-        const isOpen = navbar.classList.toggle('active');
-        setMenuIcon(isOpen);
-        menuToggle.setAttribute('aria-expanded', String(isOpen));
-      }
-
-      menuToggle.addEventListener('click', function (e) {
-        e.stopPropagation();
-        toggleMenu();
+      /* ফলাফল মেনু */
+      document.getElementById("results-menu").addEventListener("click", (e) => {
+        const btn = e.target.closest("#mainTrigger, .year-head");
+        if (!btn) return;
+        const body = document.getElementById(btn.getAttribute("aria-controls"));
+        const open = body.classList.toggle("show");
+        btn.setAttribute("aria-expanded", String(open));
+        btn.querySelector(".chev").classList.toggle("rot", open);
       });
 
-      function toggleDropdown(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        const willBeActive = !dropdown.classList.contains('active');
-        dropdown.classList.toggle('active', willBeActive);
-        othersMenu.setAttribute('aria-expanded', String(willBeActive));
-      }
-
-      othersMenu.addEventListener('click', toggleDropdown);
-      othersMenu.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') toggleDropdown(e);
-      });
-
-      navLinksContainer.querySelectorAll('a[href]').forEach((link) => {
-        link.addEventListener('click', function () {
-          if (window.innerWidth <= 768) {
-            setTimeout(closeMenu, 250);
-          }
-        });
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!navbar.contains(e.target)) closeMenu();
-      });
-
-      function syncClearBtn() {
-        if (!clearSearchBtn || !searchInput) return;
-        clearSearchBtn.hidden = !searchInput.value.trim();
-      }
-
-      if (searchInput && clearSearchBtn) {
-        searchInput.addEventListener('input', syncClearBtn);
-        clearSearchBtn.addEventListener('click', function () {
-          searchInput.value = '';
-          syncClearBtn();
-          searchInput.focus();
-        });
-      }
-
-      function handleSearch() {
-        const query = searchInput.value.trim();
-        if (query) {
-          alert(`অনুসন্ধান: "${query}"\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`);
-        } else {
-          alert('অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।');
-        }
-      }
-
-      searchBtn.addEventListener('click', handleSearch);
-      searchInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') handleSearch();
-      });
-
-      function onScroll() {
-        navbar.classList.toggle('scrolled', window.scrollY > 50);
-      }
-
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', function () {
-        onScroll();
-        if (window.innerWidth > 768) closeMenu();
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeMenu();
-      });
-
-      /* ===== RESULTS MENU ===== */
-      const resultsMenu = document.getElementById('results-menu');
-
-      function rotChevron(el, on) {
-        const icon = el.querySelector('.chev');
-        if (icon) icon.classList.toggle('rot', !!on);
-      }
-
-      resultsMenu.addEventListener('click', function (e) {
-        const mainBtn = e.target.closest('#mainTrigger');
-        const yearHead = e.target.closest('.year-head');
-
-        if (mainBtn) {
-          const panel = document.getElementById('mainPanel');
-          const open = !panel.classList.contains('show');
-          panel.classList.toggle('show', open);
-          mainBtn.setAttribute('aria-expanded', String(open));
-          panel.setAttribute('aria-hidden', String(!open));
-          rotChevron(mainBtn, open);
+      /* সার্চ: nav.html পরে লোড হয়, তাই event delegation */
+      function runSearch() {
+        const input = document.getElementById("searchInput");
+        const q = (input?.value ?? "").trim();
+        if (!q) {
+          input?.focus();
           return;
         }
+        window.location.href = "admission.html?q=" + encodeURIComponent(q);
+      }
 
-        if (yearHead) {
-          const body = document.getElementById(yearHead.getAttribute('aria-controls'));
-          const open = !body.classList.contains('show');
-          body.classList.toggle('show', open);
-          yearHead.setAttribute('aria-expanded', String(open));
-          body.setAttribute('aria-hidden', String(!open));
-          rotChevron(yearHead, open);
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("#searchBtn")) runSearch();
+        if (e.target.closest("#clearSearchBtn")) {
+          const input = document.getElementById("searchInput");
+          input.value = "";
+          e.target.closest("#clearSearchBtn").hidden = true;
+          input.focus();
         }
       });
 
-      syncClearBtn();
-      onScroll();
+      document.addEventListener("input", (e) => {
+        if (e.target.id !== "searchInput") return;
+        const clearBtn = document.getElementById("clearSearchBtn");
+        if (clearBtn) clearBtn.hidden = !e.target.value.trim();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.target.id === "searchInput" && e.key === "Enter") runSearch();
+      });
     })();
   </script>
-
 </body>
 </html>

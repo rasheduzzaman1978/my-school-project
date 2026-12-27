@@ -14,291 +14,38 @@
   <link rel="stylesheet" href="school-site/css/base.css" />
   <link rel="stylesheet" href="school-site/css/layout.css" />
   <link rel="stylesheet" href="school-site/css/sections.css" />
-
-  <style>
-    /* ছোট স্ক্রিনে স্লাইডার ছবির উপর লোগো + নাম */
-    .mobile-school-badge {
-      display: none;
-    }
-
-    @media (max-width: 768px) {
-      .slider {
-        position: relative;
-        overflow: hidden;
-      }
-
-      .mobile-school-badge {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        position: absolute;
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        z-index: 5;
-        border-radius: 10px;
-        padding: 6px 10px;
-        pointer-events: none;
-      }
-
-      .mobile-school-badge img {
-        width: 44px;
-        height: 44px;
-        flex: 0 0 auto;
-        object-fit: contain;
-        background: #fff;
-        border-radius: 50%;
-        padding: 2px;
-      }
-
-      .mobile-school-badge span {
-        flex: 1 1 auto;
-        min-width: 0;
-        color: #fff;
-        font-weight: 700;
-        font-size: 16px;
-        line-height: 1.35;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
-      }
-    }
-
-    @media (max-width: 400px) {
-      .mobile-school-badge span {
-        font-size: 14px;
-      }
-
-      .mobile-school-badge img {
-        width: 38px;
-        height: 38px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="school-site/css/footer.css" />
 </head>
 <body>
 
-  <!-- Header -->
-  <div class="header_container">
-    <header>
-      <div class="left_text"></div>
-      <div class="header-content">
-        <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" />
-        <div class="text-content">
-          <p>পড়! তোমার প্রভুর নামে, যিনি তোমাকে সৃষ্টি করেছেন- আল-কুরআন।</p>
-          <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
-        </div>
-      </div>
-      <div class="right_text">🌹সেবার জন্য বেরিয়ে যাও🌹</div>
-    </header>
-  </div>
+  <!-- Header, Navigation, Notice -->
+  <div data-include="school-site/partials/header.html"></div>
+  <div data-include="school-site/partials/nav.html"></div>
+  <div data-include="school-site/partials/marquee.html"></div>
 
-  <!-- Navigation -->
-  <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-    <div class="nav-links" id="navLinks">
-      <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
-      <a href="teachers.html">শিক্ষক</a>
-      <a href="students.html">শিক্ষার্থী</a>
-      <a href="results.html">ফলাফল</a>
-      <a href="notices.html">নোটিশ বোর্ড</a>
-      <a href="gallery.html">গ্যালারি</a>
-      <a href="admission.html">ভর্তি</a>
-      <a href="advice.html">পরামর্শ</a>
-
-      <div class="dropdown" id="dropdown">
-        <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-        <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-          <a href="headteachers-list.html" role="menuitem">প্রধান শিক্ষকদের তালিকা</a>
-          <a href="smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-          <a href="cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
-        </div>
-      </div>
-      <a href="contact.html">যোগাযোগ</a>
-    </div>
-
-    <div class="search-box">
-      <input type="text" placeholder="অনুসন্ধান করুন..." id="searchInput" aria-label="সার্চ" autocomplete="off" />
-      <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
-    </div>
-
-    <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
-  </nav>
-
-  <!-- Notice Marquee -->
-  <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
-    <div class="notice-label">
-      <span class="pulse-dot" aria-hidden="true"></span>
-      <span class="atlast">সর্বশেষ</span>
-    </div>
-    <div class="notice-viewport">
-      <div class="notice-track" id="noticeTrack">
-        <span class="notice-item">
-          📢 এতদ্বারা গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ের সম্মানিত সকল অভিভাবক ও শিক্ষার্থীদের অবগতির জন্য জানানো যাচ্ছে যে, আগামী ২৪ ডিসেম্বর, ২০২৬ তারিখে বৃহস্পতিবার সকাল ১০ঃ০০ ঘটিকায় তৃতীয় প্রান্তিক মূল্যায়নের (বার্ষিক পরীক্ষা) ফলাফল ঘোষণা এবং ২০২৭ শিক্ষাবর্ষের নতুন বই বিতরণ করা হবে।
-        </span>
-        <span class="notice-item">
-          📢 নতুন শিক্ষাবর্ষে ৪+ থেকে ৫+ বয়সী শিশুদের এবং প্রথম শ্রেণি থেকে ৫ম শ্রেণির শিক্ষার্থীদের ভর্তি কার্যক্রম শুরু হয়েছে। আগ্রহী অভিভাবকদের প্রয়োজনীয় তথ্যের জন্য বিদ্যালয় অফিসে যোগাযোগ করার অনুরোধ করা হলো।
-        </span>
-        <span class="notice-item">
-          📢 সম্মানিত অভিভাবকদের জানানো যাচ্ছে যে, শিক্ষার্থীদের নিয়মিত বিদ্যালয়ে উপস্থিতি নিশ্চিত করতে বিশেষভাবে অনুরোধ করা হলো। শিক্ষার্থীদের পড়াশোনার অগ্রগতিতে অভিভাবকদের সহযোগিতা একান্ত কাম্য।
-        </span>
-        <span class="notice-item">
-          📢 সকল শিক্ষার্থীকে বিদ্যালয়ের নির্ধারিত পোশাক পরিধান করে যথাসময়ে বিদ্যালয়ে উপস্থিত হওয়ার জন্য নির্দেশনা দেওয়া হলো।
-        </span>
-        <span class="notice-item">
-          📢 শিক্ষার্থীদের লেখাপড়ার পাশাপাশি নৈতিক শিক্ষা, শৃঙ্খলা ও পরিচ্ছন্নতার প্রতি বিশেষ গুরুত্ব দেওয়ার জন্য সম্মানিত অভিভাবকদের অনুরোধ জানানো হলো।
-        </span>
-        <span class="notice-item">
-          📢 বিদ্যালয়ের সকল শিক্ষার্থীকে নিয়মিত বাড়ির কাজ সম্পন্ন করে বিদ্যালয়ে আসার জন্য নির্দেশনা দেওয়া হলো।
-        </span>
-        <span class="notice-item">
-          📢 শিক্ষার্থীদের নিরাপত্তার স্বার্থে বিদ্যালয়ে আসা-যাওয়ার সময় অভিভাবকদের প্রয়োজনীয় সতর্কতা অবলম্বন করার জন্য অনুরোধ করা হলো।
-        </span>
-        <span class="notice-item">
-          📢 প্রিয় শিক্ষার্থীরা, নতুন শিক্ষাবর্ষে নতুন উদ্যমে পড়াশোনা শুরু করার প্রস্তুতি গ্রহণ করো। নিয়মিত অধ্যয়ন ও সময়ের সঠিক ব্যবহারই তোমাদের সাফল্যের চাবিকাঠি।
-        </span>
-        <span class="notice-item">
-          📢 বিদ্যালয়ের যাবতীয় তথ্য, বিজ্ঞপ্তি ও গুরুত্বপূর্ণ ঘোষণা জানতে নিয়মিত বিদ্যালয়ের ওয়েবসাইট ভিজিট করুন।
-        </span>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Layout -->
+  <!-- Main Layout: মূল কন্টেন্ট + ডান পাশের সাইডবার -->
   <div class="main-container">
     <main class="content-main">
-      <!-- Slider -->
-      <div class="content-wrap section-gap content-slider">
-        <div class="slider" aria-label="বিদ্যালয়ের ছবির স্লাইডার">
-          <div class="mobile-school-badge" aria-hidden="true">
-            <img src="school_image/school-logo.png" alt="" />
-            <span>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
-          </div>
-          <div class="slides">
-            <img src="school_image/img1.1.jpg" width="1000" height="500" alt="স্লাইড ১" class="active" />
-            <img src="school_image/img6.jpg" width="1000" height="500" alt="স্লাইড ২" />
-            <img src="school_image/img12.jpg" width="1000" height="500" alt="স্লাইড ৩" />
-            <img src="school_image/img15.jpg" width="1000" height="500" alt="স্লাইড ৪" />
-            <img src="school_image/img17.jpg" width="1000" height="500" alt="স্লাইড ৫" />
-            <img src="school_image/img37.jpg" width="1000" height="500" alt="স্লাইড ৬" />
-            <img src="school_image/img39.jpg" width="1000" height="500" alt="স্লাইড ৭" />
-            <img src="school_image/sifat-book.jpg" width="1000" height="500" alt="স্লাইড ৮" />
-          </div>
-        </div>
-      </div>
 
-      <!-- Principal Message -->
-      <div class="sidebar-box sidebar-principal-msg">
-        <div class="principal-message">
-          <div class="principal-image">
-            <img src="teachers-staff/rashed.jpg" alt="প্রধান শিক্ষক (ভারপ্রাপ্ত)" />
-          </div>
-          <div class="principal-text">
-            <h3>📝 প্রধান শিক্ষকের বার্তা</h3>
-            <p class="principal-body">
-              প্রিয় শিক্ষার্থীবৃন্দ, সম্মানিত অভিভাবক ও অতিথিবৃন্দ, গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়ে আপনাদের আন্তরিক স্বাগতম। শিক্ষা কেবল জ্ঞানার্জনের নাম নয়—এটি শৃঙ্খলা, নৈতিকতা ও মানবিকতার মূল চাবিকাঠি। আমাদের লক্ষ্য প্রতিটি শিশুর অন্তর্নিহিত সৃজনশীলতা ও সম্ভাবনার পূর্ণ বিকাশ।
-            </p>
-            <p class="principal-sign">-- মোঃ রাশেদুজ্জামান, প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
-          </div>
-        </div>
-      </div>
+      <!-- স্লাইডার (শুধু হোম পেজে) -->
+      <div data-include="school-site/partials/slider.html"></div>
+
+      <!-- প্রধান শিক্ষকের বার্তা (শুধু হোম পেজে) -->
+      <div data-include="school-site/partials/principal-message.html"></div>
+
     </main>
 
-    <!-- Sidebar (Right) -->
-    <aside class="right-sidebar">
-      <div class="sidebar-box sidebar-schedule">
-        <div class="datetime-banner" id="datetimeBanner"></div>
-        <h3>⏰ বিদ্যালয় চলার সময়সূচী</h3>
-        <p><strong>রবিবার থেকে বৃহস্পতিবার</strong></p>
-        <p><strong>১ম শিফট:</strong> সকাল ০৯ঃ০০ – ১১ঃ৩০</p>
-        <p><strong>২য় শিফট:</strong> বেলা ১১ঃ৩০ – বিকেল ০৪ঃ১৫</p>
-        <p><strong>ছুটি:</strong> শুক্র ও শনিবার</p>
-      </div>
-
-      <div class="sidebar-box sidebar-contact">
-        <h3>📞 যোগাযোগের তথ্য</h3>
-        <p><strong>ঠিকানা:</strong> গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ</p>
-        <p><strong>মোবাইল:</strong> +8801716651946</p>
-        <div class="contact-actions">
-          <a class="action-btn call" href="tel:+8801716651946"><i class="fa-solid fa-phone" aria-hidden="true"></i> কল</a>
-          <a class="action-btn email" href="mailto:ggps1929@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> ই-মেইল</a>
-          <a class="action-btn whatsapp" href="https://wa.me/8801716651946" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-        </div>
-      </div>
-
-      <div class="sidebar-box sidebar-links">
-        <h3>🔗 প্রয়োজনীয় লিংকসমূহ</h3>
-        <ul>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-          <li><a href="https://www.cafopfm.gov.bd/" target="_blank" rel="noopener">প্রভিডেন্ট ফাণ্ড চেক</a></li>
-          <li><a href="https://www.teachers.gov.bd/" target="_blank" rel="noopener">শিক্ষক বাতায়ন</a></li>
-          <li><a href="https://digitalcontent.ictd.gov.bd/" target="_blank" rel="noopener">ডিজিটাল কনটেন্ট</a></li>
-        </ul>
-      </div>
-
-      <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
-    </aside>
+    <!-- সাইডবার (সব পেজে একই) -->
+    <div data-include="school-site/partials/sidebar.html"></div>
   </div>
 
-  <!-- Back to Top & Feedback Modal -->
-  <button type="button" id="backToTop" aria-label="উপরে যান">↑</button>
-  <div class="feedback-form" id="feedbackForm" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
-    <h3 id="feedbackTitle">আপনার মতামত দিন</h3>
-    <form>
-      <textarea placeholder="আপনার মূল্যবান মতামত লিখুন..." required></textarea>
-      <div class="feedback-actions">
-        <input type="submit" value="জমা দিন" />
-        <button type="button" id="closeFeedbackForm">বন্ধ করুন</button>
-      </div>
-    </form>
-  </div>
+  <!-- Footer ও Widgets (সব পেজে একই) -->
+  <div data-include="school-site/partials/footer.html"></div>
+  <div data-include="school-site/partials/widgets.html"></div>
 
-  <!-- Footer -->
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
-          </div>
-        </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
-    </div>
-  </footer>
-
-  <script src="school-site/js/index.js"></script>
+  <!-- Partial লোডার ও index.js (সবশেষে) -->
+  
+<script src="school-site/js/build-info.js"></script>
+<script src="school-site/js/components.js"></script>
 </body>
 </html>

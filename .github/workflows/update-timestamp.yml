@@ -1,0 +1,31 @@
+name: Update last-updated timestamp
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'school-site/js/build-info.js'
+
+permissions:
+  contents: write
+
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Write timestamp (Asia/Dhaka)
+        run: |
+          STAMP=$(TZ=Asia/Dhaka date +"%Y-%m-%dT%H:%M:%S%:z")
+          echo "window.SITE_LAST_UPDATED = \"$STAMP\";" > school-site/js/build-info.js
+          cat school-site/js/build-info.js
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add school-site/js/build-info.js
+          git diff --cached --quiet || git commit -m "chore: update last-updated timestamp [skip ci]"
+          git push

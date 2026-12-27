@@ -1,1439 +1,584 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="shortcut icon" href="../school_image/school-logo.png" type="image/x-icon">
-<title>ফলাফল চেক করুন — গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="stylesheet" href="../school-site/css/sections.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<style>
-:root{
- --border:#94a3b8;
- --primary:#00695c;
- --accent:#ef4444;
- --muted:#475569;
-}
-*{box-sizing:border-box}
-body{
- margin:0;
- padding:0;
- font-family:'Noto Sans Bengali',sans-serif;
- background:linear-gradient(135deg,#f0f2bd 0%,#b8cfce 100%);
- color:#113d43;
- min-height:100vh;
- line-height:1.55;
-}
-button{
- border:0;
- border-radius:9px;
- padding:10px 14px;
- font-family:inherit;
- font-weight:700;
- cursor:pointer;
-}
-.btn{background:#2563eb;color:#fff}
-.btn-secondary{background:#0ea5e9;color:#fff}
-.nav_bar{
- display:flex;
- align-items:center;
- justify-content:center;
- background:linear-gradient(135deg,#DDF6D2 0%,#C8E6C9 100%);
- padding:0 20px;
- position:sticky;
- top:0;
- z-index:1000;
- box-shadow:0 4px 15px rgba(0,0,0,.1);
-}
-.nav-links{
- display:flex;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
- position:relative;
- justify-content:center;
-}
-.nav_bar a{
- color:#113D43;
- font-size:16px;
- font-weight:500;
- padding:12px 16px;
- text-decoration:none;
- white-space:nowrap;
- border-radius:8px;
- position:relative;
- overflow:hidden;
- -webkit-tap-highlight-color:transparent;
- transition:background-color .25s ease,color .25s ease,box-shadow .25s ease;
-}
-.nav_bar a::before{
- content:'';
- position:absolute;
- top:0;
- left:0;
- width:100%;
- height:100%;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);
- transform:translateX(-100%);
- transition:transform .5s ease;
- pointer-events:none;
-}
-.nav_bar a:hover::before{
- transform:translateX(100%);
-}
-.nav_bar a:hover{
- background-color:#4CAF50;
- color:#fff;
- box-shadow:0 4px 12px rgba(76,175,80,.25);
-}
-.menu-toggle{
- display:none;
- align-items:center;
- justify-content:center;
- width:44px;
- height:42px;
- padding:0;
- background:rgba(255,255,255,.8);
- color:#113d43;
- border:1px solid rgba(17,61,67,.2);
- border-radius:10px;
- font-size:22px;
- line-height:1;
-}
-.menu-toggle-icon{
- font-size:22px;
- line-height:1;
-}
-.search-box{
- display:flex;
- font-size:12px;
- align-items:center;
- background:#fff;
- border-radius:20px;
- overflow:hidden;
- margin-left:auto;
-}
-.search-box:focus-within{
- box-shadow:0 0 0 2px #4CAF50;
-}
-.search-box input{
- width:150px;
- border:0;
- padding:8px;
- font-family:inherit;
- outline:none;
- background:transparent;
-}
-.search-box button{
- background:#ff9800;
- color:#fff;
- font-size:13px;
- padding:7px 10px;
- border-radius:0;
-}
-.search-box .clear-search-btn{
- background:transparent;
- color:#64748b;
- font-size:16px;
- padding:4px 6px;
-}
-.container{
- width:min(1120px,94%);
- margin:30px auto;
-}
-.card{
- background:#fff;
- border-radius:14px;
- padding:18px;
- box-shadow:0 7px 22px #0002;
-}
-.title{
- text-align:center;
- font-size:22px;
- font-weight:800;
- margin-bottom:14px;
-}
-.status{
- display:flex;
- align-items:center;
- gap:8px;
- margin-bottom:12px;
- font-size:13px;
-}
-.badge{
- padding:3px 9px;
- border-radius:20px;
- font-weight:700;
-}
-.ok{background:#dcfce7;color:#166534}
-.warn{background:#fef9c3;color:#854d0e}
-.err{background:#fee2e2;color:#991b1b}
-.small,.hint{
- font-size:12px;
- color:var(--muted);
-}
-.year-publication-notice{
- display:block;
- margin:12px 0 16px;
- padding:20px 16px;
- text-align:center;
- background:linear-gradient(135deg,#fff8e1,#e8f5e9);
- border:1px solid #c8e6c9;
- border-radius:12px;
- color:#113d43;
- line-height:1.8;
-}
-.year-publication-notice h3{
- margin:0 0 8px;
- color:#e65100;
- font-size:19px;
-}
-.year-publication-notice p{
- margin:4px 0;
- font-size:14px;
-}
-.year-publication-notice .notice-icon{
- font-size:34px;
- margin-bottom:6px;
-}
-.grid{
- display:grid;
- grid-template-columns:1.2fr .7fr .7fr 1.5fr .9fr auto;
- gap:10px;
-}
-.grid>div{
- display:flex;
- flex-direction:column;
- padding:11px;
- background:#fff;
- border-radius:9px;
- box-shadow:0 2px 8px #00000012;
- min-width:0;
-}
-label{
- font-weight:600;
- margin-bottom:5px;
- font-size:13px;
-}
-input,select{
- width:100%;
- padding:8px;
- border:1px solid #cbd5e1;
- border-radius:7px;
- background:#fff;
- font:inherit;
- font-size:13px;
-}
-select[multiple]{min-height:88px}
-.hint{margin-top:4px}
-.action-box{
- display:flex!important;
- flex-direction:column!important;
- justify-content:center;
- gap:7px;
-}
-.action-box button{width:100%}
-.troubleshoot{
- margin-top:12px;
- font-size:13px;
- color:var(--muted);
-}
-.troubleshoot details{
- border:1px dashed #cbd5e1;
- border-radius:9px;
- padding:9px 12px;
- background:#fff;
-}
-.troubleshoot summary{
- font-weight:700;
- cursor:pointer;
-}
-.sheet{
- width:192mm;
- max-width:100%;
- margin:18px auto 35px;
- background:#fff;
- border:1px solid var(--border);
- border-radius:5px;
- padding:10mm;
- box-shadow:0 5px 18px #00000012;
- box-sizing:border-box;
-}
-.sheet-inner{
- width:100%;
- max-width:180mm;
- margin:0 auto;
-}
-.sheet-header{
- display:grid;
- grid-template-columns:22mm 1fr;
- align-items:center;
- gap:6mm;
- margin-bottom:5mm;
-}
-.logo{
- width:22mm;
- height:22mm;
- object-fit:contain;
- border-radius:4px;
-}
-.school h1{
- margin:0;
- font-size:22pt;
- color:var(--primary);
- text-align:center;
- font-weight:800;
-}
-.school p{
- margin:.5mm 0 0;
- color:#334155;
- text-align:center;
- font-size:12pt;
-}
-#schoolAddr{
- font-size:15pt!important;
-}
-#schoolContact{
- font-size:10pt!important;
-}
-.sheet-title{
- text-align:center;
- margin:2mm 0 4mm;
-}
-.sheet-title .name{
- display:inline-block;
- border:2px solid #00695c;
- padding:1.5mm 6mm;
- border-radius:6px;
- font-size:22px;
- font-weight:800;
- color:#00695c;
-}
-.sheet-title .exam{
- margin-top:2mm;
- color:var(--accent);
- font-size:16px;
- font-weight:800;
-}
-table{
- width:100%;
- border-collapse:collapse;
- table-layout:fixed;
-}
-th,td{
- border:1px solid var(--border);
- padding:2.5mm 3mm;
- font-size:11pt;
- line-height:1.28;
-}
-th{
- background:#f1f5f9;
- font-weight:700;
-}
-.meta-table{
- margin-top:1.5mm;
- margin-bottom:2mm;
-}
-.meta-table th{
- text-align:left;
- width:11%;
-}
-.meta-table td{
- text-align:center;
- font-weight:600;
-}
-.subject-table th,
-.subject-table td{
- text-align:center;
-}
-.subject-table td:first-child,
-.subject-table th:first-child{
- text-align:left;
- width:20%;
-}
-.subject-table tfoot td{font-weight:700}
-.subject-table tfoot tr.grand-total-row td:not(:first-child),
-.subject-table tfoot tr.merit-row td:not(:first-child){
- text-align:center;
-}
-.signatures{
- display:flex;
- justify-content:space-between;
- align-items:flex-start;
- gap:8px;
- margin-top:15mm;
- font-size:12pt;
- color:#334155;
-}
-.signatures .line{
- width:32%;
- text-align:center;
-}
-.signatures .line:before{
- content:"";
- display:block;
- border-top:1px solid #94a3b8;
- margin:10mm 0 2mm;
-}
-.head-signature{
- display:flex;
- flex-direction:column;
- align-items:center;
- line-height:1.5;
- font-size:12pt;
-}
-.head-signature strong{font-weight:800}
-.head-signature span{
- display:block;
- white-space:nowrap;
-}
-.print-footer{display:none}
-.back-home{
- position:fixed;
- right:16px;
- bottom:16px;
- text-decoration:none;
- background:#4caf50;
- color:#fff;
- padding:9px 13px;
- border-radius:22px;
- font-weight:700;
- z-index:1200;
-}
-.hide{display:none!important}
-.dropdown{
- position:relative;
-}
-.dropdown-content{
- display:none;
- position:absolute;
- top:100%;
- left:0;
- min-width:220px;
- background:#ffffff;
- box-shadow:0 5px 15px #0002;
- border-radius:8px;
- padding:6px;
- z-index:2000;
-}
-.dropdown-content a{
- display:block;
- padding:10px 12px;
- white-space:nowrap;
-}
-@media (hover:hover) and (min-width:1025px){
- .dropdown:hover .dropdown-content,
- .dropdown:focus-within .dropdown-content{
-  display:block;
- }
-}
-#othersMenu{
- cursor:pointer;
-}
-@media(max-width:900px){
- .grid{grid-template-columns:repeat(3,1fr)}
-}
-@media(max-width:600px){
- .container{
-  width:96%;
-  margin:14px auto;
- }
- .grid{grid-template-columns:1fr 1fr}
- .grid>div:nth-child(4){grid-column:span 2}
- .action-box{
-  grid-column:span 2;
-  flex-direction:row!important;
- }
- .action-box button{
-  width:auto;
-  flex:1;
- }
- .sheet{padding:8mm 6mm}
- .sheet-header{
-  grid-template-columns:1fr;
-  text-align:center;
-  gap:3mm;
- }
- .logo{margin:0 auto}
- .school h1{font-size:17pt}
- .sheet-title .name{font-size:20px}
- th,td{
-  font-size:9pt;
-  padding:2mm 1.5mm;
- }
- .meta-table th{width:20%}
- .signatures{
-  margin-top:12mm;
-  font-size:9pt;
-  gap:5px;
- }
- .head-signature{font-size:9pt}
-}
-@media (max-width:1024px){
- .nav_bar{
-  flex-wrap:wrap;
-  justify-content:flex-end;
-  padding:8px 12px;
- }
- .menu-toggle{
-  display:inline-flex;
-  order:1;
-  margin-left:auto;
- }
- .nav-links{
-  order:2;
-  display:none;
-  flex-direction:column;
-  align-items:stretch;
-  justify-content:flex-start;
-  gap:2px;
-  width:100%;
-  margin-top:8px;
-  padding-top:8px;
-  border-top:1px solid rgba(17,61,67,.15);
-  max-height:calc(100vh - 140px);
-  overflow-y:auto;
- }
- .search-box{
-  order:3;
-  display:none;
-  width:100%;
-  margin:8px 0 6px;
-  border-radius:12px;
- }
- .nav_bar.menu-open .nav-links,
- .nav_bar.menu-open .search-box{
-  display:flex;
- }
- .search-box input{
-  flex:1 1 auto;
-  width:auto;
-  min-width:0;
-  font-size:14px;
-  padding:10px 12px;
- }
- .search-box button{
-  padding:10px 14px;
-  font-size:14px;
- }
- .nav_bar a{
-  display:block;
-  font-size:15px;
-  padding:11px 14px;
-  white-space:normal;
- }
- .dropdown{
-  width:100%;
- }
- .dropdown-content{
-  position:static;
-  display:none;
-  min-width:0;
-  box-shadow:none;
-  background:transparent;
-  border-radius:0;
-  padding:0 0 0 14px;
- }
- .dropdown.open .dropdown-content{
-  display:block;
- }
- .dropdown-content a{
-  padding:10px 14px;
- }
-}
-@page{
- size:A4 portrait;
- margin:5mm;
-}
-@media print{
- body{
-  background:#fff!important;
-  color:#000;
-  margin:0!important;
-  padding:0!important;
- }
- .nav_bar,
- .controls,
- .back-home{
-  display:none!important;
- }
- .container{
-  width:100%;
-  margin:0!important;
-  padding:0!important;
- }
- .sheet{
-  width:100%;
-  margin:0!important;
-  padding:3mm!important;
-  border:0!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  zoom:1;
-  break-inside:avoid;
-  page-break-inside:avoid;
- }
- .sheet-inner{
-  width:100%;
-  max-width:188mm;
-  margin:0 auto;
- }
- .sheet-header{
-  grid-template-columns:22mm 1fr;
-  gap:5mm;
-  margin-bottom:3mm;
- }
- .logo{
-  width:22mm;
-  height:22mm;
- }
- .school h1{
-  font-size:20pt;
-  margin-top:1mm;
- }
- .school p{margin:.5mm 0 0}
- #schoolAddr{font-size:14pt!important}
- #schoolContact{font-size:9.5pt!important}
- .sheet-title{margin:1mm 0 2mm}
- .sheet-title .name{
-  font-size:21px;
-  padding:1mm 5mm;
- }
- .sheet-title .exam{
-  font-size:14px;
-  margin-top:1mm;
- }
- th,td{
-  font-size:11pt;
-  padding:2.5mm 3mm;
-  line-height:1.18;
-  -webkit-print-color-adjust:exact;
-  print-color-adjust:exact;
- }
- .subject-table td:first-child,
- .subject-table th:first-child{
-  width:20%;
- }
- .signatures{
-  margin-top:35mm!important;
-  font-size:11pt;
-  gap:6px;
-  break-inside:avoid;
-  page-break-inside:avoid;
- }
- .signatures .line:before{
-  margin:6mm 0 2mm;
- }
- .head-signature{font-size:11pt}
- .print-footer{
-  display:block;
-  position:fixed;
-  bottom:2mm;
-  left:5mm;
-  right:5mm;
-  text-align:right;
-  font-size:8pt;
-  color:#475569;
- }
-}
-</style>
+  <meta charset="UTF-8" />
+  <base href="../" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="shortcut icon" href="school_image/school-logo.png" type="image/x-icon" />
+  <title>ফলাফল চেক করুন | গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</title>
+
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+
+  <link rel="stylesheet" href="school-site/css/base.css" />
+  <link rel="stylesheet" href="school-site/css/layout.css" />
+  <link rel="stylesheet" href="school-site/css/sections.css" />
+  <link rel="stylesheet" href="school-site/css/footer.css" />
+
+
+  <style>
+    /* ===== ফর্ম অংশ ===== */
+    .result-page, .result-page * { box-sizing: border-box; }
+    .result-page { width: min(1120px, 94%); margin: 30px auto 70px; color: #113d43; line-height: 1.55; }
+    .result-page .controls { background: #fff; border-radius: 14px; padding: 18px; box-shadow: 0 7px 22px #0002; }
+    .result-page .page-title { margin: 0 0 14px; text-align: center; font-size: 22px; font-weight: 800; }
+    .result-page .status { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 13px; }
+    .result-page .state { padding: 3px 9px; border-radius: 20px; font-weight: 700; }
+    .result-page .ok { background: #dcfce7; color: #166534; }
+    .result-page .warn { background: #fef9c3; color: #854d0e; }
+    .result-page .err { background: #fee2e2; color: #991b1b; }
+    .result-page .form-grid { display: grid; grid-template-columns: 1.2fr .7fr .7fr 1.5fr .9fr auto; gap: 10px; }
+    .result-page .form-grid > div { display: flex; flex-direction: column; min-width: 0; padding: 11px; border-radius: 9px; box-shadow: 0 2px 8px #00000012; }
+    .result-page label { margin-bottom: 5px; font-size: 13px; font-weight: 600; }
+    .result-page input, .result-page select { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 7px; background: #fff; font: inherit; font-size: 13px; }
+    .result-page select[multiple] { min-height: 88px; }
+    .result-page .hint { margin-top: 4px; font-size: 12px; color: #475569; }
+    .result-page .action-box { justify-content: center; gap: 7px; }
+    .result-page .act { border: 0; border-radius: 9px; padding: 10px 14px; background: #0ea5e9; color: #fff; font-family: inherit; font-weight: 700; cursor: pointer; }
+    .result-page .act.primary { background: #2563eb; }
+    .result-page .act:disabled { opacity: .6; cursor: wait; }
+    .result-page .troubleshoot { margin-top: 12px; font-size: 13px; color: #475569; }
+    .result-page .troubleshoot details { padding: 9px 12px; border: 1px dashed #cbd5e1; border-radius: 9px; }
+    .result-page .notice { margin: 12px 0 16px; padding: 20px 16px; text-align: center; background: #fff8e1; border: 1px solid #c8e6c9; border-radius: 12px; }
+    .result-page .notice h3 { margin: 0 0 8px; color: #e65100; }
+    .result-page .hide { display: none !important; }
+
+
+    /* ===== নম্বরপত্র (PDF-এ আলাদা করে কপি হয়, তাই .sheet দিয়ে শুরু) ===== */
+    .sheet, .sheet * { box-sizing: border-box; }
+    .sheet { width: 192mm; max-width: 100%; margin: 18px auto 35px; padding: 10mm; background: #fff; color: #113d43; border: 1px solid #94a3b8; border-radius: 5px; font-family: 'Noto Sans Bengali', sans-serif; line-height: 1.55; }
+    .sheet .sheet-inner { width: 100%; max-width: 180mm; margin: 0 auto; }
+    .sheet .sheet-header { display: grid; grid-template-columns: 22mm 1fr; align-items: center; gap: 6mm; margin-bottom: 5mm; }
+    .sheet .school-logo { width: 22mm; height: 22mm; object-fit: contain; }
+    .sheet .school h1 { margin: 0; text-align: center; font-size: 22pt; font-weight: 800; color: #00695c; }
+    .sheet .school p { margin: .5mm 0 0; text-align: center; color: #334155; }
+    .sheet .school .addr { font-size: 15pt; }
+    .sheet .school .contact { font-size: 10pt; }
+    .sheet .sheet-title { margin: 2mm 0 4mm; text-align: center; }
+    .sheet .sheet-title .name { display: inline-block; padding: 1.5mm 6mm; border: 2px solid #00695c; border-radius: 6px; font-size: 22px; font-weight: 800; color: #00695c; }
+    .sheet .sheet-title .exam { margin-top: 2mm; font-size: 16px; font-weight: 800; color: #ef4444; }
+    .sheet table { width: 100%; min-width: 0; border-collapse: collapse; table-layout: fixed; margin: 0 0 2mm; }
+    .sheet th, .sheet td { padding: 2.5mm 3mm; border: 1px solid #94a3b8; font-size: 11pt; line-height: 1.28; color: #113d43; }
+    .sheet th { background: #f1f5f9; font-weight: 700; }
+    .sheet .meta-table th { width: 11%; text-align: left; }
+    .sheet .meta-table td { text-align: center; font-weight: 600; }
+    .sheet .subject-table th, .sheet .subject-table td { text-align: center; }
+    .sheet .subject-table th:first-child, .sheet .subject-table td:first-child { width: 20%; text-align: left; }
+    .sheet .subject-table tfoot td { font-weight: 700; }
+    .sheet .signatures { display: flex; justify-content: space-between; gap: 8px; margin-top: 14mm; font-size: 12pt; color: #334155; }
+    .sheet .line { width: 32%; text-align: center; }
+    .sheet .line::before { content: ""; display: block; margin: 10mm 0 2mm; border-top: 1px solid #94a3b8; }
+    .sheet .line strong, .sheet .line span { display: block; }
+
+
+    .print-footer { display: none; }
+    .back-home { position: fixed; right: 16px; bottom: 16px; z-index: 900; padding: 9px 13px; border-radius: 22px; background: #4caf50; color: #fff; font-weight: 700; text-decoration: none; }
+
+
+    @media (max-width: 900px) {
+      .result-page .form-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+
+    @media screen and (max-width: 600px) {
+      .result-page { width: 96%; margin-top: 14px; }
+      .result-page .form-grid { grid-template-columns: 1fr 1fr; }
+      .result-page .form-grid > div:nth-child(4), .result-page .action-box { grid-column: span 2; }
+      .sheet { padding: 6mm 3mm; }
+      .sheet .sheet-header { grid-template-columns: 1fr; justify-items: center; gap: 3mm; }
+      .sheet .school h1 { font-size: 16pt; }
+      .sheet .school .addr { font-size: 12pt; }
+      .sheet th, .sheet td { padding: 1.5mm 1mm; font-size: 8.5pt; overflow-wrap: anywhere; }
+      .sheet .signatures { font-size: 8.5pt; }
+    }
+
+
+    @page { size: A4 portrait; margin: 5mm; }
+
+
+    @media print {
+      body { background: #fff !important; }
+      .header_container, .nav_bar, .notice-marquee, .site-footer, .back-home,
+      #backToTop, #feedbackForm, .result-page .controls { display: none !important; }
+      .result-page { width: 100%; margin: 0; }
+      .sheet { width: 100%; margin: 0; padding: 3mm; border: 0; break-inside: avoid; }
+      .sheet .sheet-inner { max-width: 188mm; }
+      .sheet th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .sheet .signatures { margin-top: 28mm; break-inside: avoid; }
+      .print-footer { display: block; position: fixed; right: 5mm; bottom: 2mm; font-size: 8pt; color: #475569; }
+    }
+  </style>
 </head>
 <body>
-<nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
-  <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু খুলুন" aria-expanded="false" aria-controls="navLinks">
-    <span class="menu-toggle-icon" aria-hidden="true">☰</span>
-  </button>
-  <div class="nav-links" id="navLinks">
-    <a href="../index.html">হোম</a>
-    <a href="../school-info.html">বিদ্যালয়ের তথ্য</a>
-    <a href="../teachers.html">শিক্ষক</a>
-    <a href="../students.html">শিক্ষার্থী</a>
-    <a href="../results.html">ফলাফল</a>
-    <a href="../notices.html">নোটিশ বোর্ড</a>
-    <a href="../gallery.html">গ্যালারি</a>
-    <a href="../admission.html">ভর্তি</a>
-    <a href="../advice.html">পরামর্শ</a>
-    <div class="dropdown" id="dropdown">
-      <a id="othersMenu" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false" aria-controls="othersPanel">অন্যান্য ▼</a>
-      <div class="dropdown-content" id="othersPanel" role="menu" aria-label="অন্যান্য">
-        <a href="../headteachers-list.html" role="menuitem" class="active" aria-current="page">প্রধান শিক্ষকদের তালিকা</a>
-        <a href="../smc-chairman-list.html" role="menuitem">সভাপতিদের তালিকা</a>
-        <a href="../cachment-map.html" role="menuitem">ক্যাচমেন্ট এলাকার ম্যাপ</a>
+
+
+  <div data-include="school-site/partials/header.html"></div>
+  <div data-include="school-site/partials/nav.html"></div>
+
+
+  <main class="result-page">
+    <div class="controls">
+      <h1 class="page-title">ফলাফল চেক করুন</h1>
+      <div class="status">
+        <span class="state warn" id="statusBadge">ডেটা লোড হচ্ছে...</span>
+        <span id="statusInfo"></span>
+      </div>
+
+
+      <div id="year2026Notice" class="notice hide" role="status">
+        <h3>📢 ২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
+        <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
+        <p><strong>মোঃ রাশেদুজ্জামান</strong><br>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
+      </div>
+
+
+      <div class="form-grid">
+        <div><label for="roll">রোল</label><input id="roll" type="text" inputmode="numeric" placeholder="রোল লিখুন"></div>
+        <div><label for="class">শ্রেণি</label>
+          <select id="class"><option value="">সব</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select>
+        </div>
+        <div><label for="section">শাখা</label>
+          <select id="section"><option value="">সব</option><option>ক</option><option>খ</option></select>
+        </div>
+        <div><label for="exam">পরীক্ষার নাম</label>
+          <select id="exam" multiple size="3">
+            <option>১ম প্রান্তিক মূল্যায়ন</option>
+            <option>২য় প্রান্তিক মূল্যায়ন</option>
+            <option>চূড়ান্ত মূল্যায়ন</option>
+          </select>
+          <div class="hint">একাধিক বাছাই করতে কম্পিউটারে Ctrl চাপুন।</div>
+        </div>
+        <div><label for="year">শিক্ষাবর্ষ</label>
+          <select id="year"><option value="">সাল নির্বাচন করুন</option><option>২০২৫</option><option>২০২৬</option><option>২০২৭</option></select>
+        </div>
+        <div class="action-box">
+          <button type="button" id="formSearchBtn" class="act primary">সার্চ</button>
+          <button type="button" id="clearBtn" class="act">রিসেট</button>
+          <button type="button" id="downloadBtn" class="act">ডাউনলোড</button>
+        </div>
+      </div>
+
+
+      <div class="troubleshoot">
+        <details>
+          <summary>🔧 অপশন না দেখালে কী করবেন?</summary>
+          <ul>
+            <li><code>results.json</code> ফাইলটি <code>results</code> ফোল্ডারে রাখুন।</li>
+            <li>বিকল্পভাবে JSON ফাইল আপলোড করে ডেটা লোড করুন।</li>
+          </ul>
+          <input type="file" id="jsonFile" accept="application/json">
+          <button type="button" id="loadJsonBtn" class="act">JSON আপলোড করুন</button>
+        </details>
       </div>
     </div>
-    <a href="../contact.html">যোগাযোগ</a>
-  </div>
-  <div class="search-box" id="searchBox">
-    <input type="text" placeholder="তালিকা খুঁজুন..." id="searchInput" aria-label="অনুসন্ধান" autocomplete="off">
-    <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="সার্চ মুছুন" title="মুছুন" hidden>&times;</button>
-    <button type="button" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
-  </div>
-</nav>
-<a href="../index.html" class="back-home">🏠 হোম</a>
-<div class="container">
- <div class="card controls">
-  <div class="title">ফলাফল চেক করুন</div>
-  <div class="status"><span class="badge warn" id="statusBadge">ডেটা লোড হচ্ছে...</span><span class="small" id="statusInfo"></span></div>
-  <div id="year2026Notice" class="year-publication-notice hide" role="status" aria-live="polite">
-   <div class="notice-icon">📢</div>
-   <h3>২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!</h3>
-   <p>২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।</p>
-   <p>ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।</p>
-   <p>ধন্যবাদান্তে</p>
-   <p><strong>মোঃ রাশেদুজ্জামান</strong></p>
-   <p>প্রধান শিক্ষক (ভারপ্রাপ্ত)</p>
-   <p>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</p>
-  </div>
-  <div class="grid">
-   <div><label for="roll">রোল</label><input id="roll" type="text" placeholder="রোল লিখুন"></div>
-   <div><label for="class">শ্রেণি</label><select id="class"><option value="">সব</option><option>১ম</option><option>২য়</option><option>৩য়</option><option>৪র্থ</option><option>৫ম</option></select></div>
-   <div><label for="section">শাখা</label><select id="section"><option value="">সব</option><option>ক</option><option>খ</option></select></div>
-   <div><label for="exam">পরীক্ষার নাম (একাধিক নির্বাচন করুন)</label>
-    <select id="exam" multiple size="3">
-     <option value="১ম প্রান্তিক মূল্যায়ন">১ম প্রান্তিক মূল্যায়ন</option><option value="২য় প্রান্তিক মূল্যায়ন">২য় প্রান্তিক মূল্যায়ন</option><option value="চূড়ান্ত মূল্যায়ন">চূড়ান্ত মূল্যায়ন</option>
-    </select><div class="hint">একাধিক পরীক্ষা বাছাই করতে Ctrl চেপে নির্বাচন করুন।</div>
-   </div>
-   <div><label for="year">শিক্ষাবর্ষ</label><select id="year"><option value="">সাল নির্বাচন করুন</option><option>২০২৫</option><option>২০২৬</option><option>২০২৭</option></select></div>
-   <div class="action-box"><button id="formSearchBtn" class="btn">সার্চ</button><button id="clearBtn" class="btn-secondary" type="button">রিসেট</button><button id="downloadBtn" class="btn-secondary" type="button">ডাউনলোড</button></div>
-  </div>
-  <div class="troubleshoot">
-   <details><summary>🔧 অপশন না দেখালে কী করবেন?</summary>
-    <ul><li>এই HTML ফাইল এবং <code>results.json</code> একই ফোল্ডারে রাখুন।</li><li>GitHub Pages-এ JSON ফাইলের নাম ও পাথ সঠিক আছে কি না দেখুন।</li><li>বিকল্পভাবে JSON ফাইল আপলোড করে ডেটা লোড করুন।</li></ul>
-    <input type="file" id="jsonFile" accept="application/json"><button id="loadJsonBtn" class="btn-secondary" type="button">JSON আপলোড করুন</button>
-   </details>
-  </div>
- </div>
- <div id="sheet" class="sheet hide">
-  <div class="sheet-inner">
-   <div class="sheet-header">
-    <img id="schoolLogo" class="logo" src="../school_image/school-logo.png" alt="বিদ্যালয়ের লোগো">
-    <div class="school">
-     <h1 id="schoolName">গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
-     <p id="schoolAddr">গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
-     <p id="schoolContact">স্থাপিত: ১৯২৯ খ্রিষ্টাব্দ | EMIS Code: 91115010701 | ইমেইল: ggps1929@gmail.com</p>
-    </div>
-   </div>
-   <div class="sheet-title"><div class="name">নম্বরপত্র</div><div class="exam" id="examTitle"></div></div>
-   <table class="meta-table"><tbody>
-    <tr><th>নাম</th><td id="m_name">—</td><th>শ্রেণি</th><td id="m_class">—</td><th>রোল</th><td id="m_roll">—</td><th>শাখা</th><td id="m_section">—</td></tr>
-    <tr><th>পিতার নাম</th><td id="m_father">—</td><th>মাতার নাম</th><td id="m_mother">—</td><th>লিঙ্গ</th><td id="m_gender">—</td><th>উপস্থিতি</th><td id="m_att">—</td></tr>
-   </tbody></table>
-   <table class="subject-table"><thead><tr id="subjectHeadRow"><th>বিষয়সমূহ</th></tr></thead><tbody id="subjectRows"></tbody><tfoot id="subjectFoot"></tfoot></table>
-   <div class="signatures">
-    <div class="line">অভিভাবকের স্বাক্ষর</div>
-    <div class="line">শ্রেণি শিক্ষকের স্বাক্ষর</div>
-    <div class="line head-signature">
-        <strong>মোঃ রাশেদুজ্জামান</strong>
-        <span>প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
-        <span>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
-    </div>
-   </div>
-  </div>
- </div>
-</div>
-<div class="print-footer">মুদ্রণের সময়: <span id="printTime"></span></div>
 
-<!-- ===== Footer ===== -->
-  <footer class="site-footer" aria-label="ফুটার">
-    <div class="footer-grid">
-      <div class="footer-col footer-brand">
-        <div class="footer-brand-head">
-          <img src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো" width="48" height="48" />
-          <div>
-            <h3>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h3>
-            <p>গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+
+    <div id="sheet" class="sheet hide">
+      <div class="sheet-inner">
+        <div class="sheet-header">
+          <img class="school-logo" src="school_image/school-logo.png" alt="বিদ্যালয়ের লোগো">
+          <div class="school">
+            <h1>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</h1>
+            <p class="addr">গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।</p>
+            <p class="contact">স্থাপিত: ১৯২৯ খ্রিষ্টাব্দ | EMIS Code: 91115010701 | ইমেইল: ggps1929@gmail.com</p>
           </div>
         </div>
-        <p class="footer-desc">
-          শৃঙ্খলা, নৈতিকতা ও মানসম্মত প্রাথমিক শিক্ষার অঙ্গীকারে নিবেদিত একটি আদর্শ বিদ্যাপীঠ।
-        </p>
-      </div>
-
-      <div class="footer-col">
-        <h4>দ্রুত লিংক</h4>
-        <ul>
-          <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
-          <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
-          <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
-          <li><a href="results.html">ফলাফল</a></li>
-          <li><a href="notices.html">নোটিশ বোর্ড</a></li>
-          <li><a href="admission.html">ভর্তি তথ্য</a></li>
-        </ul>
-      </div>
-
-      <div class="footer-col">
-        <h4>যোগাযোগ ও পোর্টাল</h4>
-        <ul class="footer-contact">
-          <li><i class="fa-solid fa-phone" aria-hidden="true"></i> <a href="tel:+8801716651946">+8801716651946</a></li>
-          <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:ggps1929@gmail.com">ggps1929@gmail.com</a></li>
-          <li><a href="https://login.ipemis.dpe.gov.bd/" target="_blank" rel="noopener">IPEMIS</a></li>
-          <li><a href="https://pesp.finance.gov.bd/pesp/login/" target="_blank" rel="noopener">প্রাথমিক উপবৃত্তি</a></li>
-        </ul>
+        <div class="sheet-title"><div class="name">নম্বরপত্র</div><div class="exam" id="examTitle"></div></div>
+        <table class="meta-table"><tbody>
+          <tr><th>নাম</th><td id="m_name"></td><th>শ্রেণি</th><td id="m_class"></td><th>রোল</th><td id="m_roll"></td><th>শাখা</th><td id="m_section"></td></tr>
+          <tr><th>পিতার নাম</th><td id="m_father"></td><th>মাতার নাম</th><td id="m_mother"></td><th>লিঙ্গ</th><td id="m_gender"></td><th>উপস্থিতি</th><td id="m_att"></td></tr>
+        </tbody></table>
+        <table class="subject-table">
+          <thead><tr id="subjectHeadRow"></tr></thead>
+          <tbody id="subjectRows"></tbody>
+          <tfoot id="subjectFoot"></tfoot>
+        </table>
+        <div class="signatures">
+          <div class="line">অভিভাবকের স্বাক্ষর</div>
+          <div class="line">শ্রেণি শিক্ষকের স্বাক্ষর</div>
+          <div class="line">
+            <strong>মোঃ রাশেদুজ্জামান</strong>
+            <span>প্রধান শিক্ষক (ভারপ্রাপ্ত)</span>
+            <span>গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়</span>
+          </div>
+        </div>
       </div>
     </div>
+  </main>
 
-    <div class="footer-bottom">
-      <p>&copy; <span id="currentYear"></span> Goyhatta MGPS. সর্বস্বত্ব সংরক্ষিত।</p>
-      <p class="footer-dev">
-        ডেভেলপার: <strong>Md. Rasheduzzaman</strong>
-        <span>(প্রধান শিক্ষক, ভারপ্রাপ্ত)</span>
-      </p>
-    </div>
-  </footer>
-  
-<script>
-"use strict";
-// false থাকলে ২০২৬ সালের সার্চ বন্ধ থাকবে, true করলে চালু হবে
-const RESULT_2026_PUBLISHED = true;
-const $=id=>document.getElementById(id);
-const SCHOOL_NAME="গয়হাট্টা মডেল সরকারি প্রাথমিক বিদ্যালয়";
-const SCHOOL_ADDR="গ্রাম: পারকুল, ডাকঘর: গয়হাট্টা-৬৭৬২, উল্লাপাড়া, সিরাজগঞ্জ।";
-const SCHOOL_CONTACT="স্থাপিত: ১৯২৯ খ্রিষ্টাব্দ | EMIS Code: 91115010701 | ইমেইল: ggps1929@gmail.com";
-const LOGO_URL="../school_image/school-logo.png";
-const DATA_CANDIDATES=["results.json"];
-let records=[];
-const examSelect=$("exam");
-const bnToEnMap={
- "০":"0","১":"1","২":"2","৩":"3","৪":"4",
- "৫":"5","৬":"6","৭":"7","৮":"8","৯":"9"
-};
-const enToBnMap={
- "0":"০","1":"১","2":"২","3":"৩","4":"৪",
- "5":"৫","6":"৬","7":"৭","8":"৮","9":"৯"
-};
-function bnToEn(v){
- return String(v??"").replace(/[০-৯]/g,d=>bnToEnMap[d]);
-}
-function toBnDigits(v){
- return String(v??"").replace(/[0-9]/g,d=>enToBnMap[d]);
-}
-function normalize(v){
- return String(v??"")
-  .normalize("NFC")
-  .replace(/[\u200B-\u200D\u2060\uFEFF]/g,"")
-  .replace(/\u00A0/g," ")
-  .replace(/\s+/g," ")
-  .trim();
-}
-function yearKey(v){
- return bnToEn(normalize(v));
-}
-function rollKey(v){
- return bnToEn(normalize(v)).replace(/^0+(?=\d)/,"");
-}
-function canonicalClass(v){
- const s=bnToEn(normalize(v)).replace(/\s+/g,"");
- const m=s.match(/^\D*?([1-5])(?!\d)/);
- if(m){
-  return {"1":"১ম","2":"২য়","3":"৩য়","4":"৪র্থ","5":"৫ম"}[m[1]];
- }
- if(/প্রথম/.test(s))return "১ম";
- if(/দ্বি/.test(s))return "২য়";
- if(/তৃ/.test(s))return "৩য়";
- if(/চতু/.test(s))return "৪র্থ";
- if(/পঞ্চম/.test(s))return "৫ম";
- return s;
-}
-function safeNumber(v){
- if(v===null||v===undefined||v==="")return 0;
- const n=Number(
-  bnToEn(String(v)).replace(/[,٬\s]/g,"")
- );
- return Number.isFinite(n)?n:0;
-}
-function calcMeritRank(totals,myTotal){
- const unique=[...new Set(totals)].sort((a,b)=>b-a);
- return unique.indexOf(myTotal)+1;
-}
-const EXAM_TO_CODE=Object.fromEntries(
- Object.entries({
-  "১ম প্রান্তিক মূল্যায়ন":"s1",
-  "২য় প্রান্তিক মূল্যায়ন":"s2",
-  "চূড়ান্ত মূল্যায়ন":"sf"
- }).map(([k,v])=>[normalize(k),v])
-);
-function getSelectedExams(){
- return [...examSelect.selectedOptions].map(o=>normalize(o.value));
-}
-function getRecordExam(record){
- return normalize(record["পরীক্ষার নাম"]??record["পরীক্ষা"]??"");
-}
-function setStatus(type,msg,info=""){
- $("statusBadge").className="badge "+type;
- $("statusBadge").textContent=msg;
- $("statusInfo").textContent=info;
-}
-function updatePrintTime(){
- const d=new Date();
- $("printTime").textContent=d.toLocaleString("bn-BD");
-}
-function is2026Blocked(yearVal){
- return yearKey(yearVal)==="2026" && !RESULT_2026_PUBLISHED;
-}
-function show2026Blocked(){
- clearRenderedResult();
- $("year2026Notice").classList.remove("hide");
- setStatus(
-  "warn",
-  "২০২৬ সালের ফলাফল ২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।",
-  "ফলাফল প্রকাশ না হওয়া পর্যন্ত অনুগ্রহ করে অপেক্ষা করুন।"
- );
- try{$("year2026Notice").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}
-}
-const navbar=$("navbar");
-const menuToggle=$("menuToggle");
-const navLinks=$("navLinks");
-const dropdown=$("dropdown");
-const othersMenu=$("othersMenu");
-const MOBILE_MQ=window.matchMedia("(max-width:1024px)");
-function setMenuOpen(open){
- navbar.classList.toggle("menu-open",open);
- menuToggle.setAttribute("aria-expanded",String(open));
- menuToggle.setAttribute("aria-label",open?"মেনু বন্ধ করুন":"মেনু খুলুন");
- menuToggle.querySelector(".menu-toggle-icon").textContent=open?"✕":"☰";
- if(!open)setDropdownOpen(false);
-}
-function setDropdownOpen(open){
- dropdown.classList.toggle("open",open);
- othersMenu.setAttribute("aria-expanded",String(open));
-}
-menuToggle.addEventListener("click",()=>{
- setMenuOpen(!navbar.classList.contains("menu-open"));
-});
-othersMenu.addEventListener("click",e=>{
- if(MOBILE_MQ.matches){
-  e.preventDefault();
-  setDropdownOpen(!dropdown.classList.contains("open"));
- }
-});
-othersMenu.addEventListener("keydown",e=>{
- if(e.key==="Enter"||e.key===" "){
-  e.preventDefault();
-  othersMenu.click();
- }
-});
-navLinks.addEventListener("click",e=>{
- const a=e.target.closest("a");
- if(!a||a===othersMenu)return;
- if(MOBILE_MQ.matches)setMenuOpen(false);
-});
-document.addEventListener("click",e=>{
- if(
-  MOBILE_MQ.matches&&
-  navbar.classList.contains("menu-open")&&
-  !navbar.contains(e.target)
- ){
-  setMenuOpen(false);
- }
-});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")setMenuOpen(false);
-});
-MOBILE_MQ.addEventListener("change",()=>{
- if(!MOBILE_MQ.matches)setMenuOpen(false);
-});
-const searchInput=$("searchInput");
-const clearSearchBtn=$("clearSearchBtn");
-function syncClearBtn(){
- clearSearchBtn.hidden=!searchInput.value;
-}
-searchInput.addEventListener("input",syncClearBtn);
-clearSearchBtn.addEventListener("click",()=>{
- searchInput.value="";
- syncClearBtn();
- searchInput.focus();
-});
-$("searchBtn").addEventListener("click",()=>{
- const q=searchInput.value.trim();
- alert(
-  q?
-  `অনুসন্ধান: ${q}\nএই বৈশিষ্ট্যটি শীঘ্রই যোগ করা হবে।`:
-  "অনুগ্রহ করে অনুসন্ধানের জন্য কিছু লিখুন।"
- );
-});
-searchInput.addEventListener("keydown",e=>{
- if(e.key==="Enter")$("searchBtn").click();
-});
-async function loadData(){
- for(const url of DATA_CANDIDATES){
-  try{
-   const res=await fetch(url);
-   if(!res.ok)throw Error("HTTP "+res.status);
-   const data=await res.json();
-   records=Array.isArray(data)?data:(data.records||[]);
-   setStatus(
-    "ok",
-    "ডেটা লোড হয়েছে",
-    "রেকর্ড: "+toBnDigits(records.length)
-   );
-   updateYear2026Notice();
-   return;
-  }catch(err){
-   console.warn("ডেটা লোড ব্যর্থ:",url,err);
-  }
- }
- setStatus(
-  "err",
-  "ডেটা লোড হয়নি",
-  "results.json পাথ পরীক্ষা করুন অথবা JSON আপলোড করুন।"
- );
-}
-loadData();
-function updateYear2026Notice(){
- const is2026 = yearKey($("year").value)==="2026";
- const notice = $("year2026Notice");
- if(is2026 && !RESULT_2026_PUBLISHED){
-  notice.classList.remove("hide");
-  clearRenderedResult();
-  setStatus(
-   "warn",
-   "২০২৬ সালের ফলাফল প্রকাশিত হয়নি",
-   "ফলাফল প্রকাশের জন্য অনুগ্রহ করে অপেক্ষা করুন।"
-  );
- }else{
-  notice.classList.add("hide");
-  if(records.length){
-   setStatus("ok","ডেটা লোড হয়েছে","রেকর্ড: "+toBnDigits(records.length));
-  }
- }
-}
-$("year").addEventListener("change",()=>{
- clearRenderedResult();
- updateYear2026Notice();
-});
-function clearRenderedResult(){
- $("subjectRows").replaceChildren();
- $("subjectFoot").replaceChildren();
- $("subjectHeadRow").innerHTML="<th>বিষয়সমূহ</th>";
- $("sheet").classList.add("hide");
-}
-function getRecordTotal(record){
- if(
-  record["মোট"]!==undefined&&
-  record["মোট"]!==null&&
-  record["মোট"]!==""
- ){
-  return safeNumber(record["মোট"]);
- }
- const excluded=new Set([
-  "রোল","নাম","শ্রেণি","শাখা","লিঙ্গ",
-  "উপস্থিত/অনুপস্থিত","পরীক্ষা","পরীক্ষার নাম",
-  "শিক্ষাবর্ষ","পিতার নাম","মাতার নাম",
-  "বর্তমান অবস্থান","সর্বমোট","মেধাক্রম"
- ]);
- return Object.entries(record).reduce((sum,[key,value])=>{
-  if(excluded.has(key)||key.trim()==="মোট")return sum;
-  if(
-   typeof value==="number"||
-   /^[০-৯0-9,.\s]+$/.test(String(value??""))
-  ){
-   return sum+safeNumber(value);
-  }
-  return sum;
- },0);
-}
-function onSearch(){
- clearRenderedResult();
- const roll=rollKey($("roll").value);
- const klass=canonicalClass($("class").value);
- const section=normalize($("section").value);
- const exams=getSelectedExams();
- const year=normalize($("year").value);
- if(!records.length){
-  alert("ডেটা লোড হয়নি। results.json ঠিক আছে কি না দেখুন।");
-  return;
- }
- if(!roll){
-  alert("অনুগ্রহ করে রোল প্রদান করুন।");
-  $("roll").focus();
-  return;
- }
- if(!year){
-  alert("অনুগ্রহ করে শিক্ষাবর্ষ নির্বাচন করুন।");
-  $("year").focus();
-  return;
- }
- // ২০২৬ ব্লক: ফলাফল না দেখিয়ে নোটিশ দেখাবে
- if(is2026Blocked(year)){
-  show2026Blocked();
-  alert("২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!\n২৪ ডিসেম্বর, ২০২৬ সকাল ১০:০০ টায় প্রকাশিত হবে।");
-  return;
- }
- if(!exams.length){
-  alert("কমপক্ষে একটি পরীক্ষার মূল্যায়ন নির্বাচন করুন।");
-  examSelect.focus();
-  return;
- }
- const group=records.filter(r=>
-  rollKey(r["রোল"])===roll&&
-  (!klass||canonicalClass(r["শ্রেণি"])===klass)&&
-  (!section||normalize(r["শাখা"])===section)&&
-  yearKey(r["শিক্ষাবর্ষ"])===yearKey(year)&&
-  exams.includes(getRecordExam(r))
- );
- if(!group.length){
-  alert("নির্বাচিত শিক্ষাবর্ষ ও পরীক্ষার জন্য কোনো রেকর্ড পাওয়া যায়নি।");
-  return;
- }
- const selectedRecords=exams
-  .map(ex=>group.find(r=>getRecordExam(r)===ex))
-  .filter(Boolean);
- const merged={...group[0]};
- const fixed=[
-  "রোল","নাম","শ্রেণি","শাখা","লিঙ্গ","শিক্ষাবর্ষ",
-  "পিতার নাম","মাতার নাম","উপস্থিত/অনুপস্থিত"
- ];
- selectedRecords.forEach(record=>{
-  const examName=getRecordExam(record);
-  Object.entries(record).forEach(([key,value])=>{
-   if(fixed.includes(key))return;
-   merged[`${key} (${examName})`]=value;
-  });
- });
- renderSheet(merged,{
-  klass,
-  section,
-  exams,
-  year,
-  group:selectedRecords
- });
-}
-$("formSearchBtn").addEventListener("click",onSearch);
-$("roll").addEventListener("keydown",e=>{
- if(e.key==="Enter")onSearch();
-});
-function renderSheet(rec,selection){
- const {klass,section,exams,year,group}=selection;
- if(is2026Blocked(year)){
-  show2026Blocked();
-  return;
- }
- $("schoolName").textContent=SCHOOL_NAME;
- $("schoolAddr").textContent=SCHOOL_ADDR;
- $("schoolContact").textContent=SCHOOL_CONTACT;
- $("schoolLogo").src=LOGO_URL;
- $("examTitle").textContent=`${exams.join(" + ")} • ${year}`;
- $("m_name").textContent=rec["নাম"]||"—";
- $("m_class").textContent=klass||rec["শ্রেণি"]||"—";
- $("m_roll").textContent=toBnDigits(rec["রোল"]||"—");
- $("m_section").textContent=section||rec["শাখা"]||"—";
- $("m_father").textContent=rec["পিতার নাম"]||"—";
- $("m_mother").textContent=rec["মাতার নাম"]||"—";
- $("m_gender").textContent=rec["লিঙ্গ"]||"—";
- $("m_att").textContent=rec["উপস্থিত/অনুপস্থিত"]||"—";
- function detectCode(key){
-  const k=normalize(key);
-  const e=bnToEn(k);
-  if(/চূড়|চুড়|চূড়|সমাপনী|ফাইনাল|final/i.test(k))return "sf";
-  if(/১ম|প্রথম|1st|first/i.test(k))return "s1";
-  if(/২য়|২য়|দ্বিতীয়|দ্বিতীয়|2nd|second/i.test(k))return "s2";
-  if(/প্রান্তিক/.test(k)){
-   if(/[১1]/.test(e))return "s1";
-   if(/[২2]/.test(e))return "s2";
-  }
-  return null;
- }
- function stripExamSuffix(key){
-  return normalize(key).replace(/\s*\([^)]*\)\s*$/,"").trim();
- }
- const map={};
- Object.entries(rec).forEach(([key,value])=>{
-  if([
-   "রোল","নাম","শ্রেণি","শাখা","লিঙ্গ",
-   "উপস্থিত/অনুপস্থিত","পরীক্ষা","পরীক্ষার নাম",
-   "শিক্ষাবর্ষ","পিতার নাম","মাতার নাম"
-  ].includes(key))return;
-  if(value===null||value===undefined||value==="")return;
-  const base=stripExamSuffix(key);
-  const code=detectCode(key);
-  if(!code)return;
-  if(!map[base]){
-   map[base]={s1:"",s2:"",sf:""};
-  }
-  map[base][code]=value;
- });
- function getTotal(code){
-  const stored=map["মোট"]?.[code];
-  if(stored!==""&&stored!==undefined&&stored!==null){
-   return safeNumber(stored);
-  }
-  return Object.keys(map).reduce((sum,subject)=>{
-   if([
-    "মোট","বর্তমান অবস্থান","সর্বমোট","মেধাক্রম"
-   ].includes(subject))return sum;
-   return sum+safeNumber(map[subject]?.[code]);
-  },0);
- }
- function positionForExam(examName,code,total){
-  const saved=map["বর্তমান অবস্থান"]?.[code];
-  if(saved!==""&&saved!==undefined&&saved!==null){
-   return safeNumber(saved);
-  }
-  const peers=records.filter(r=>
-   canonicalClass(r["শ্রেণি"])===klass&&
-   normalize(r["শাখা"])===section&&
-   yearKey(r["শিক্ষাবর্ষ"])===yearKey(year)&&
-   getRecordExam(r)===examName
-  ).map(getRecordTotal);
-  return peers.length?calcMeritRank(peers,total):"";
- }
- const subjectOrder=(["১ম","২য়"].includes(klass))?
-  [
-   "বাংলা","ইংরেজি","গণিত",
-   "পরিবেশ পরিচিতি","ধর্ম","অন্যান্য"
-  ]:
-  [
-   "বাংলা","ইংরেজি","গণিত","বিজ্ঞান",
-   "বাংলাদেশ ও বিশ্বপরিচয়","বাওবি",
-   "পরিবেশ পরিচিতি","ধর্ম","অন্যান্য"
-  ];
- const subjects=subjectOrder.filter(subject=>map[subject]);
- const head=$("subjectHeadRow");
- head.innerHTML="<th>বিষয়সমূহ</th>"+
-  exams.map(ex=>`<th>${ex}</th>`).join("");
- const tbody=$("subjectRows");
- tbody.replaceChildren();
- subjects.forEach(subject=>{
-  const tr=document.createElement("tr");
-  const first=document.createElement("td");
-  first.textContent=subject;
-  tr.appendChild(first);
-  exams.forEach(ex=>{
-   const td=document.createElement("td");
-   const code=EXAM_TO_CODE[ex];
-   td.textContent=toBnDigits(map[subject]?.[code]??"");
-   tr.appendChild(td);
-  });
-  tbody.appendChild(tr);
- });
- const totals=exams.map(ex=>({
-  exam:ex,
-  code:EXAM_TO_CODE[ex],
-  total:getTotal(EXAM_TO_CODE[ex])
- }));
- const foot=$("subjectFoot");
- foot.replaceChildren();
- const allThree=
-  exams.length===3&&
-  Object.keys(EXAM_TO_CODE).every(ex=>exams.includes(ex));
- if(allThree){
-  const grand=totals.reduce((sum,item)=>sum+item.total,0);
-  const combineSections = true;
-  const perStudent = new Map();
-  records.forEach(r=>{
-   if(
-    canonicalClass(r["শ্রেণি"])!==klass||
-    (!combineSections && normalize(r["শাখা"])!==section)||
-    yearKey(r["শিক্ষাবর্ষ"])!==yearKey(year)||
-    !exams.includes(getRecordExam(r))
-   )return;
-   const studentRoll=rollKey(r["রোল"]);
-   const studentSection=normalize(r["শাখা"]);
-   if(!studentRoll)return;
-   const studentKey=combineSections
-    ? `${studentSection}-${studentRoll}`
-    : studentRoll;
-   if(!perStudent.has(studentKey)){
-    perStudent.set(studentKey,{});
-   }
-   const student=perStudent.get(studentKey);
-   const examName=getRecordExam(r);
-   if(student[examName]===undefined){
-    student[examName]=getRecordTotal(r);
-   }
-  });
-  const combinedTotals=[...perStudent.values()]
-   .filter(student=>exams.every(ex=>student[ex]!==undefined))
-   .map(student=>
-    exams.reduce((sum,ex)=>sum+student[ex],0)
-   );
-  const merit=combinedTotals.length
-   ? calcMeritRank(combinedTotals,grand)
-   : "";
-  const examTotalRow=document.createElement("tr");
-  examTotalRow.innerHTML=
-   "<td><strong>মোট</strong></td>"+
-   totals.map(x=>
-    `<td><strong>${toBnDigits(x.total)}</strong></td>`
-   ).join("");
-  const examPositionRow=document.createElement("tr");
-  examPositionRow.innerHTML=
-   "<td><strong>বর্তমান অবস্থান</strong></td>"+
-   totals.map(x=>{
-    const pos=positionForExam(x.exam,x.code,x.total);
-    return `<td><strong>${pos===""?"—":toBnDigits(pos)}</strong></td>`;
-   }).join("");
-  const totalRow=document.createElement("tr");
-  totalRow.className="grand-total-row";
-  totalRow.innerHTML=
-   `<td><strong>সর্বমোট</strong></td>`+
-   `<td colspan="${exams.length}"><strong>${toBnDigits(grand)}</strong></td>`;
-  const meritRow=document.createElement("tr");
-  meritRow.className="merit-row";
-  meritRow.innerHTML=
-   `<td><strong>তিন পরীক্ষার সম্মিলিত মেধাক্রম</strong></td>`+
-   `<td colspan="${exams.length}"><strong>${merit===""?"—":toBnDigits(merit)}</strong></td>`;
-  foot.append(
-   examTotalRow,
-   examPositionRow,
-   totalRow,
-   meritRow
-  );
- }else{
-  const totalRow=document.createElement("tr");
-  totalRow.innerHTML=
-   "<td><strong>মোট</strong></td>"+
-   totals.map(x=>
-    `<td><strong>${toBnDigits(x.total)}</strong></td>`
-   ).join("");
-  const positionRow=document.createElement("tr");
-  positionRow.innerHTML=
-   "<td><strong>বর্তমান অবস্থান</strong></td>"+
-   totals.map(x=>{
-    const pos=positionForExam(x.exam,x.code,x.total);
-    return `<td><strong>${pos===""?"—":toBnDigits(pos)}</strong></td>`;
-   }).join("");
-  foot.append(totalRow,positionRow);
- }
- $("sheet").classList.remove("hide");
- updatePrintTime();
-}
-$("clearBtn").addEventListener("click",()=>{
- $("roll").value="";
- $("class").value="";
- $("section").value="";
- $("year").value="";
- $("year2026Notice").classList.add("hide");
- [...examSelect.options].forEach(o=>o.selected=false);
- clearRenderedResult();
- setStatus("warn","রিসেট করা হয়েছে","");
-});
-$("downloadBtn").addEventListener("click",async()=>{
- const sheet=$("sheet");
- if(is2026Blocked($("year").value)){
-  show2026Blocked();
-  return;
- }
- if(sheet.classList.contains("hide")){
-  alert("ডাউনলোডের আগে ফলাফল সার্চ করুন।");
-  return;
- }
- if(!window.html2pdf){
-  alert("PDF ডাউনলোডের লাইব্রেরি পাওয়া যায়নি।");
-  return;
- }
- updatePrintTime();
- const options={
-  margin:[1,5,2,5],
-  filename:"result_sheet.pdf",
-  image:{
-   type:"jpeg",
-   quality:0.98
-  },
-  html2canvas:{
-   scale:2,
-   useCORS:true,
-   scrollY:0,
-   backgroundColor:"#ffffff",
-   onclone:function(clonedDoc){
-    const clonedSheet=clonedDoc.getElementById("sheet");
-    if(!clonedSheet)return;
-    clonedSheet.style.width="190mm";
-    clonedSheet.style.maxWidth="190mm";
-    clonedSheet.style.margin="0 auto";
-    clonedSheet.style.padding="1mm";
-    clonedSheet.style.border="0";
-    clonedSheet.style.boxShadow="none";
-    clonedSheet.style.borderRadius="0";
-    clonedSheet.style.zoom="0.90";
-    const inner=clonedSheet.querySelector(".sheet-inner");
-    if(inner){
-     inner.style.width="100%";
-     inner.style.maxWidth="188mm";
-     inner.style.margin="0 auto";
+
+  <div class="print-footer">মুদ্রণের সময়: <span id="printTime"></span></div>
+  <a href="index.html" class="back-home">🏠 হোম</a>
+
+
+  <div data-include="school-site/partials/footer.html"></div>
+  <div data-include="school-site/partials/widgets.html"></div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="school-site/js/build-info.js"></script>
+  <script src="school-site/js/components.js"></script>
+
+
+  <script>
+  "use strict";
+  (function () {
+    // false থাকলে ২০২৬ সালের সার্চ বন্ধ থাকবে
+    const RESULT_2026_PUBLISHED = true;
+    const DATA_URL = "results/results.json";
+
+
+    const $ = id => document.getElementById(id);
+    const examSelect = $("exam");
+    let records = [];
+
+
+    const toEn = v => String(v ?? "").replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+    const toBn = v => String(v ?? "").replace(/[0-9]/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+    const normalize = v => String(v ?? "")
+      .normalize("NFC")
+      .replace(/[\u200B-\u200D\u2060\uFEFF]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const yearKey = v => toEn(normalize(v));
+    const rollKey = v => toEn(normalize(v)).replace(/^0+(?=\d)/, "");
+    const getExam = r => normalize(r["পরীক্ষার নাম"] ?? r["পরীক্ষা"]);
+
+
+    function classKey(v) {
+      const s = toEn(normalize(v)).replace(/\s+/g, "");
+      const m = s.match(/^\D*?([1-5])(?!\d)/);
+      if (m) return ["১ম", "২য়", "৩য়", "৪র্থ", "৫ম"][m[1] - 1].normalize("NFC");
+      const words = [/প্রথম/, /দ্বি/, /তৃ/, /চতু/, /পঞ্চম/];
+      const i = words.findIndex(re => re.test(s));
+      return i < 0 ? s : ["১ম", "২য়", "৩য়", "৪র্থ", "৫ম"][i].normalize("NFC");
     }
-    const header=clonedSheet.querySelector(".sheet-header");
-    if(header){
-     header.style.marginBottom="2mm";
-     header.style.gap="4mm";
+
+
+    function toNumber(v) {
+      const n = Number(toEn(v ?? "").replace(/[,\s]/g, ""));
+      return Number.isFinite(n) ? n : 0;
     }
-    const title=clonedSheet.querySelector(".sheet-title");
-    if(title){
-     title.style.margin="1mm 0 2mm";
+
+
+    const NON_SUBJECTS = new Set([
+      "রোল", "নাম", "শ্রেণি", "শাখা", "লিঙ্গ", "উপস্থিত/অনুপস্থিত", "পরীক্ষা",
+      "পরীক্ষার নাম", "শিক্ষাবর্ষ", "পিতার নাম", "মাতার নাম",
+      "বর্তমান অবস্থান", "সর্বমোট", "মেধাক্রম", "মোট"
+    ].map(normalize));
+
+
+    // ডেটার ঘরের নাম একই রূপে আনা হয়
+    const clean = r => Object.fromEntries(Object.entries(r).map(([k, v]) => [normalize(k), v]));
+    const field = (r, name) => r[normalize(name)];
+    const hasValue = v => v !== undefined && v !== null && v !== "";
+
+
+    function totalOf(r) {
+      if (hasValue(field(r, "মোট"))) return toNumber(field(r, "মোট"));
+      return Object.entries(r).reduce(
+        (sum, [k, v]) => NON_SUBJECTS.has(k) ? sum : sum + toNumber(v), 0);
     }
-    clonedSheet.querySelectorAll("th,td").forEach(cell=>{
-     cell.style.padding="1.3mm 1.8mm";
-     cell.style.fontSize="10.5pt";
-     cell.style.lineHeight="1.15";
+
+
+    const rankOf = (totals, mine) =>
+      [...new Set(totals)].sort((a, b) => b - a).indexOf(mine) + 1;
+
+
+    function setStatus(type, message, info = "") {
+      $("statusBadge").className = "state " + type;
+      $("statusBadge").textContent = message;
+      $("statusInfo").textContent = info;
+    }
+
+
+    const isBlocked = year => yearKey(year) === "2026" && !RESULT_2026_PUBLISHED;
+
+
+    function clearResult() {
+      ["subjectHeadRow", "subjectRows", "subjectFoot"].forEach(id => $(id).replaceChildren());
+      $("sheet").classList.add("hide");
+    }
+
+
+    function updateNotice() {
+      const blocked = isBlocked($("year").value);
+      $("year2026Notice").classList.toggle("hide", !blocked);
+      if (blocked) {
+        clearResult();
+        setStatus("warn", "২০২৬ সালের ফলাফল প্রকাশিত হয়নি");
+      } else if (records.length) {
+        setStatus("ok", "ডেটা লোড হয়েছে", "রেকর্ড: " + toBn(records.length));
+      }
+    }
+
+
+    function useData(data) {
+      const list = Array.isArray(data) ? data : (data.records || []);
+      records = list.map(clean);
+      updateNotice();
+    }
+
+
+    async function loadData() {
+      try {
+        const res = await fetch(DATA_URL);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        useData(await res.json());
+      } catch (err) {
+        console.warn("ডেটা লোড ব্যর্থ:", err);
+        setStatus("err", "ডেটা লোড হয়নি", "results.json পরীক্ষা করুন অথবা JSON আপলোড করুন।");
+      }
+    }
+
+
+    function makeRow(label, values, spanAll) {
+      const tr = document.createElement("tr");
+      const first = document.createElement("td");
+      first.textContent = label;
+      tr.appendChild(first);
+      values.forEach(value => {
+        const td = document.createElement("td");
+        td.textContent = hasValue(value) ? toBn(value) : "—";
+        if (spanAll) td.colSpan = spanAll;
+        tr.appendChild(td);
+      });
+      return tr;
+    }
+
+
+    function onSearch() {
+      clearResult();
+      const roll = rollKey($("roll").value);
+      const klass = $("class").value ? classKey($("class").value) : "";
+      const section = normalize($("section").value);
+      const year = $("year").value;
+      const exams = [...examSelect.selectedOptions].map(o => normalize(o.value));
+
+
+      if (!records.length) return alert("ডেটা লোড হয়নি।");
+      if (!roll) return alert("অনুগ্রহ করে রোল প্রদান করুন।");
+      if (!year) return alert("অনুগ্রহ করে শিক্ষাবর্ষ নির্বাচন করুন।");
+      if (isBlocked(year)) {
+        updateNotice();
+        return alert("২০২৬ সালের ফলাফল এখনও প্রকাশিত হয়নি!");
+      }
+      if (!exams.length) return alert("কমপক্ষে একটি পরীক্ষা নির্বাচন করুন।");
+
+
+      const matches = records.filter(r =>
+        rollKey(field(r, "রোল")) === roll &&
+        (!klass || classKey(field(r, "শ্রেণি")) === klass) &&
+        (!section || normalize(field(r, "শাখা")) === section) &&
+        yearKey(field(r, "শিক্ষাবর্ষ")) === yearKey(year) &&
+        exams.includes(getExam(r)));
+
+
+      if (!matches.length) return alert("কোনো রেকর্ড পাওয়া যায়নি।");
+
+
+      // একই রোলের একাধিক শিক্ষার্থীর নম্বর যেন মিশে না যায়
+      const students = new Set(matches.map(r =>
+        classKey(field(r, "শ্রেণি")) + "|" + normalize(field(r, "শাখা"))));
+      if (students.size > 1) return alert("এই রোলে একাধিক শিক্ষার্থী আছে। শ্রেণি ও শাখা নির্বাচন করুন।");
+
+
+      renderSheet(exams, exams.map(ex => matches.find(r => getExam(r) === ex)), year);
+    }
+
+
+    function renderSheet(exams, chosen, year) {
+      const student = chosen.find(Boolean);
+      const klass = classKey(field(student, "শ্রেণি"));
+      const section = normalize(field(student, "শাখা"));
+      const sameClassYear = r =>
+        classKey(field(r, "শ্রেণি")) === klass &&
+        yearKey(field(r, "শিক্ষাবর্ষ")) === yearKey(year);
+
+
+      const info = {
+        m_name: "নাম", m_father: "পিতার নাম", m_mother: "মাতার নাম",
+        m_gender: "লিঙ্গ", m_att: "উপস্থিত/অনুপস্থিত"
+      };
+      Object.entries(info).forEach(([id, key]) => $(id).textContent = field(student, key) || "—");
+      $("m_class").textContent = klass;
+      $("m_section").textContent = section || "—";
+      $("m_roll").textContent = toBn(field(student, "রোল"));
+      $("examTitle").textContent = `${exams.join(" + ")} • ${year}`;
+
+
+      ["বিষয়সমূহ", ...exams].forEach(text => {
+        const th = document.createElement("th");
+        th.textContent = text;
+        $("subjectHeadRow").appendChild(th);
+      });
+
+
+      const lowerClass = ["১ম", "২য়"].map(normalize).includes(klass);
+      const order = lowerClass
+        ? ["বাংলা", "ইংরেজি", "গণিত", "পরিবেশ পরিচিতি", "ধর্ম", "অন্যান্য"]
+        : ["বাংলা", "ইংরেজি", "গণিত", "বিজ্ঞান", "বাংলাদেশ ও বিশ্বপরিচয়", "বাওবি", "পরিবেশ পরিচিতি", "ধর্ম", "অন্যান্য"];
+
+
+      order.filter(s => chosen.some(r => r && hasValue(field(r, s)))).forEach(subject => {
+        $("subjectRows").appendChild(
+          makeRow(subject, chosen.map(r => r ? field(r, subject) : "")));
+      });
+
+
+      const totals = chosen.map(r => r ? totalOf(r) : null);
+      const positions = chosen.map((r, i) => {
+        if (!r) return "";
+        const saved = field(r, "বর্তমান অবস্থান");
+        if (hasValue(saved)) return saved;
+        const peers = records.filter(p =>
+          sameClassYear(p) &&
+          normalize(field(p, "শাখা")) === section &&
+          getExam(p) === exams[i]).map(totalOf);
+        return rankOf(peers, totals[i]);
+      });
+
+
+      const foot = $("subjectFoot");
+      foot.append(makeRow("মোট", totals), makeRow("বর্তমান অবস্থান", positions));
+
+
+      // তিন পরীক্ষা: সব শাখা মিলিয়ে সম্মিলিত মেধাক্রম
+      if (exams.length === 3) {
+        const complete = chosen.every(Boolean);
+        const grand = totals.reduce((sum, t) => sum + (t ?? 0), 0);
+        const all = new Map();
+        records.filter(r => sameClassYear(r) && exams.includes(getExam(r))).forEach(r => {
+          const key = normalize(field(r, "শাখা")) + "-" + rollKey(field(r, "রোল"));
+          if (!all.has(key)) all.set(key, new Map());
+          if (!all.get(key).has(getExam(r))) all.get(key).set(getExam(r), totalOf(r));
+        });
+        const combined = [...all.values()]
+          .filter(m => m.size === 3)
+          .map(m => [...m.values()].reduce((a, b) => a + b, 0));
+
+
+        foot.append(
+          makeRow("সর্বমোট", [grand], 3),
+          makeRow("সম্মিলিত মেধাক্রম", [complete ? rankOf(combined, grand) : ""], 3));
+      }
+
+
+      $("sheet").classList.remove("hide");
+    }
+
+
+    const updatePrintTime = () => $("printTime").textContent = new Date().toLocaleString("bn-BD");
+    window.addEventListener("beforeprint", updatePrintTime);
+
+
+    $("year").addEventListener("change", () => { clearResult(); updateNotice(); });
+    $("formSearchBtn").addEventListener("click", onSearch);
+    $("roll").addEventListener("keydown", e => { if (e.key === "Enter") onSearch(); });
+
+
+    $("clearBtn").addEventListener("click", () => {
+      ["roll", "class", "section", "year"].forEach(id => $(id).value = "");
+      [...examSelect.options].forEach(o => o.selected = false);
+      $("year2026Notice").classList.add("hide");
+      clearResult();
+      setStatus("warn", "রিসেট করা হয়েছে");
     });
-    const signatures=clonedSheet.querySelector(".signatures");
-    if(signatures){
-     signatures.style.marginTop="5mm";
-     signatures.style.breakInside="avoid";
-     signatures.style.pageBreakInside="avoid";
-    }
-    clonedSheet.querySelectorAll(".signatures .line").forEach(line=>{
-     line.style.fontSize="10pt";
+
+
+    // ===== PDF ডাউনলোড: এক পেজে, বাম দিকে না কেটে =====
+    $("downloadBtn").addEventListener("click", async () => {
+      if ($("sheet").classList.contains("hide")) return alert("ডাউনলোডের আগে ফলাফল সার্চ করুন।");
+      const jsPDF = window.jspdf && window.jspdf.jsPDF;
+      if (!jsPDF || !window.html2canvas) return alert("PDF ডাউনলোডের লাইব্রেরি পাওয়া যায়নি।");
+
+      const btn = $("downloadBtn");
+      const scrollX = window.scrollX, scrollY = window.scrollY;
+
+      // নম্বরপত্রের একটি কপি পেজের উপরের বাম কোণায় বসানো হয়
+      const overlay = document.createElement("div");
+      overlay.style.cssText =
+        "position:fixed;left:0;top:0;width:100vw;height:100vh;overflow:auto;" +
+        "background:#fff;z-index:2147483647;";
+
+      const clone = $("sheet").cloneNode(true);
+      clone.removeAttribute("id");
+      clone.classList.remove("hide");
+      Object.assign(clone.style, {
+        width: "190mm", maxWidth: "190mm", margin: "0", padding: "8mm",
+        border: "0", borderRadius: "0", boxSizing: "border-box"
+      });
+      overlay.appendChild(clone);
+      document.body.appendChild(overlay);
+
+      btn.disabled = true;
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+
+      try {
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        if (document.fonts) await document.fonts.ready;
+
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 1024,
+          windowHeight: Math.max(clone.scrollHeight + 100, window.innerHeight),
+          logging: false
+        });
+
+        const pdf = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+        const pageW = pdf.internal.pageSize.getWidth();   // 210mm
+        const pageH = pdf.internal.pageSize.getHeight();  // 297mm
+        const margin = 6;
+
+        const maxW = pageW - margin * 2;
+        const maxH = pageH - margin * 2;
+        const ratio = canvas.width / canvas.height;
+
+        // প্রস্থ ও উচ্চতা দুটোই মেপে এক পেজে ফিট করা হয়
+        let w = Math.min(maxW, 190);
+        let h = w / ratio;
+        if (h > maxH) {
+          h = maxH;
+          w = h * ratio;
+        }
+
+        const x = (pageW - w) / 2;   // আনুভূমিকভাবে মাঝখানে
+        pdf.addImage(canvas.toDataURL("image/jpeg", 0.98), "JPEG", x, margin, w, h);
+        pdf.save("result_sheet.pdf");
+      } catch (err) {
+        console.error(err);
+        alert("PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।");
+      } finally {
+        overlay.remove();
+        btn.disabled = false;
+        window.scrollTo(scrollX, scrollY);
+      }
     });
-    const footer=clonedSheet.querySelector(".print-footer");
-    if(footer){
-     footer.style.display="none";
-    }
-   }
-  },
-  jsPDF:{
-   unit:"mm",
-   format:"a4",
-   orientation:"portrait"
-  },
-  pagebreak:{
-   mode:["avoid-all","css","legacy"]
-  }
- };
- try{
-  await html2pdf()
-   .set(options)
-   .from(sheet)
-   .save();
- }catch(error){
-  console.error("PDF তৈরি করতে সমস্যা হয়েছে:",error);
-  alert("PDF তৈরি করা যায়নি। আবার চেষ্টা করুন।");
- }
-});
-$("loadJsonBtn").addEventListener("click",()=>{
- const file=$("jsonFile").files[0];
- if(!file){
-  alert("প্রথমে JSON ফাইল নির্বাচন করুন।");
-  return;
- }
- const reader=new FileReader();
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   records=Array.isArray(data)?data:(data.records||[]);
-   setStatus(
-    "ok",
-    "JSON আপলোড হয়েছে",
-    "রেকর্ড: "+toBnDigits(records.length)
-   );
-   updateYear2026Notice();
-  }catch(e){
-   setStatus(
-    "err",
-    "JSON পড়া যায়নি",
-    "ফাইলের JSON ফরম্যাট পরীক্ষা করুন।"
-   );
-   alert("JSON ফাইলটি সঠিক নয়।");
-  }
- };
- reader.readAsText(file,"UTF-8");
-});
-window.addEventListener("beforeprint",updatePrintTime);
-</script>
+
+
+    $("loadJsonBtn").addEventListener("click", async () => {
+      const file = $("jsonFile").files[0];
+      if (!file) return alert("প্রথমে JSON ফাইল নির্বাচন করুন।");
+      try {
+        clearResult();
+        useData(JSON.parse(await file.text()));
+      } catch {
+        setStatus("err", "JSON পড়া যায়নি", "ফাইলের ফরম্যাট পরীক্ষা করুন।");
+      }
+    });
+
+
+    loadData();
+  })();
+  </script>
 </body>
 </html>
