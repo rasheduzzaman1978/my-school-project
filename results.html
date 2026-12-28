@@ -194,10 +194,11 @@
   <!-- include: school-site/partials/nav.html -->
 <nav class="nav_bar" id="navbar" aria-label="প্রধান নেভিগেশন">
   <div class="nav-links" id="navLinks">
+    <a href="index.html">হোম</a>
     <a href="school-info.html">বিদ্যালয়ের তথ্য</a>
     <a href="teachers.html">শিক্ষক</a>
     <a href="students.html">শিক্ষার্থী</a>
-    <a href="results.html">ফলাফল</a>
+    <a href="results.html" class="active" aria-current="page">ফলাফল</a>
     <a href="notices.html">নোটিশ বোর্ড</a>
     <a href="gallery.html">গ্যালারি</a>
     <a href="admission.html">ভর্তি</a>
@@ -221,8 +222,7 @@
 
   <button type="button" class="menu-toggle" id="menuToggle" aria-label="মেনু টগল" aria-expanded="false" aria-controls="navLinks">☰</button>
 </nav>
-  <!-- /include: school-site/partials/nav.html -->
-  <!-- include: school-site/partials/marquee.html -->
+  
 <div class="notice-marquee" id="noticeMarquee" aria-label="সর্বশেষ নোটিশ">
   <div class="notice-label">
     <span class="pulse-dot" aria-hidden="true"></span>
@@ -242,9 +242,7 @@
     </div>
   </div>
 </div>
-  <!-- /include: school-site/partials/marquee.html -->
-
-
+  
   <!-- Main Layout: মূল কন্টেন্ট + ডান পাশের সাইডবার -->
   <div class="main-container">
     <main class="content-main">
@@ -327,7 +325,7 @@
 
 
     <!-- সাইডবার (সব পেজে একই) -->
-    <!-- include: school-site/partials/sidebar.html -->
+    
 <aside class="right-sidebar">
 
   <div class="sidebar-box sidebar-schedule">
@@ -364,12 +362,12 @@
 
   <button type="button" id="feedbackBtn">💬 মতামত দিন</button>
 </aside>
-    <!-- /include: school-site/partials/sidebar.html -->
+    
   </div>
 
 
   <!-- Footer ও Widgets (সব পেজে একই) -->
-  <!-- include: school-site/partials/footer.html -->
+  
 <footer class="site-footer" aria-label="ফুটার">
 
   <div class="footer-grid">
@@ -407,6 +405,7 @@
     <div class="footer-col">
       <h4>দ্রুত লিংক</h4>
       <ul class="footer-links">
+        <li><a href="index.html">হোম</a></li>
         <li><a href="school-info.html">বিদ্যালয়ের তথ্য</a></li>
         <li><a href="teachers.html">শিক্ষকবৃন্দ</a></li>
         <li><a href="students.html">শিক্ষার্থীবৃন্দ</a></li>
@@ -494,8 +493,7 @@
   </div>
 
 </footer>
-  <!-- /include: school-site/partials/footer.html -->
-  <!-- include: school-site/partials/widgets.html -->
+  
 <button type="button" id="backToTop" aria-label="উপরে যান">↑</button>
 
 <div class="feedback-form" id="feedbackForm" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
@@ -508,9 +506,7 @@
     </div>
   </form>
 </div>
-  <!-- /include: school-site/partials/widgets.html -->
-
-
+  
   <!-- Partial লোডার ও build-info -->
   <script src="school-site/js/components.js"></script>
 

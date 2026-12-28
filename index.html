@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="school-site/css/layout.css" />
   <link rel="stylesheet" href="school-site/css/sections.css" />
   <link rel="stylesheet" href="school-site/css/footer.css" />
+  <link rel="stylesheet" href="school-site/css/chatbot.css" />
+
 </head>
 <body>
 
@@ -310,10 +312,34 @@
     </div>
   </form>
 </div>
-  <!-- /include: school-site/partials/widgets.html -->
-
+  
   <!-- Partial লোডার ও index.js (সবশেষে) -->
   
+  <button
+  type="button"
+  id="schoolBotToggle"
+  class="school-bot-toggle"
+  aria-expanded="false"
+  aria-controls="schoolBotPanel"
+>
+  🤖 সহায়তা বট
+</button>
+
+<aside id="schoolBotPanel" class="school-bot-panel" aria-label="স্কুল সহায়তা চ্যাটবট">
+  <div class="school-bot-header">
+    <span>স্কুল সহায়তা</span>
+    <button type="button" id="schoolBotClose" aria-label="বন্ধ করুন">×</button>
+  </div>
+  <div id="schoolBotMessages" class="school-bot-messages" aria-live="polite"></div>
+  <div id="schoolBotChips" class="school-bot-chips"></div>
+  <form id="schoolBotForm" class="school-bot-form">
+    <input type="text" id="schoolBotInput" placeholder="প্রশ্ন লিখুন..." autocomplete="off" />
+    <button type="submit">পাঠান</button>
+  </form>
+</aside>
+
+<script src="school-site/js/chatbot.js" defer></script>
+
 <script src="school-site/js/components.js"></script>
 </body>
 </html>

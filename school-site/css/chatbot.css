@@ -1,0 +1,128 @@
+:root {
+  --bot-bg: #F0F2BD;
+  --bot-surface: #FFFFFF;
+  --bot-accent: #78C841;
+  --bot-soft: #DDF6D2;
+  --bot-border: #B8CFCE;
+  --bot-text: #1F2D2B;
+}
+
+.school-bot-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 74px; /* backToTop বাটনের সাথে সংঘর্ষ এড়াতে */
+  z-index: 998;
+  border: 1px solid var(--bot-border);
+  background: var(--bot-accent);
+  color: #102010;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.school-bot-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 126px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: 460px;
+  display: none;
+  flex-direction: column;
+  background: var(--bot-surface);
+  border: 1px solid var(--bot-border);
+  border-radius: 14px;
+  overflow: hidden;
+  z-index: 998;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+}
+
+.school-bot-panel.is-open {
+  display: flex;
+}
+
+.school-bot-header {
+  background: var(--bot-bg);
+  color: var(--bot-text);
+  padding: 12px 14px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.school-bot-header button {
+  border: 0;
+  background: transparent;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--bot-text);
+}
+
+.school-bot-messages {
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.bot-msg {
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+  background: var(--bot-soft);
+  color: var(--bot-text);
+}
+
+.bot-msg.user {
+  align-self: flex-end;
+  background: var(--bot-bg);
+}
+
+.school-bot-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 12px 10px;
+}
+
+.school-bot-chips button {
+  border: 1px solid var(--bot-border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.school-bot-form {
+  display: flex;
+  border-top: 1px solid var(--bot-border);
+}
+
+.school-bot-form input {
+  flex: 1;
+  border: 0;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.school-bot-form button {
+  border: 0;
+  background: var(--bot-accent);
+  padding: 0 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media print {
+  .school-bot-toggle,
+  .school-bot-panel {
+    display: none !important;
+  }
+}
