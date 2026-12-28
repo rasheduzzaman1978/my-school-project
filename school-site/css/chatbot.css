@@ -5,13 +5,16 @@
   --bot-soft: #DDF6D2;
   --bot-border: #B8CFCE;
   --bot-text: #1F2D2B;
+  --bot-bot-text: #0F3A3F;
+  --bot-highlight: #156B46;
 }
 
 .school-bot-toggle {
   position: fixed;
   right: 20px;
-  bottom: 74px; /* backToTop বাটনের সাথে সংঘর্ষ এড়াতে */
-  z-index: 998;
+  bottom: 74px; /* backToTop / back-home বাটনের সাথে সংঘর্ষ এড়াতে */
+  z-index: 2147483000;
+  isolation: isolate;
   border: 1px solid var(--bot-border);
   background: var(--bot-accent);
   color: #102010;
@@ -26,14 +29,15 @@
   right: 20px;
   bottom: 126px;
   width: min(360px, calc(100vw - 32px));
-  max-height: 460px;
+  max-height: min(460px, calc(100vh - 150px));
   display: none;
   flex-direction: column;
   background: var(--bot-surface);
   border: 1px solid var(--bot-border);
   border-radius: 14px;
   overflow: hidden;
-  z-index: 998;
+  z-index: 2147483000;
+  isolation: isolate;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
 }
 
@@ -73,14 +77,23 @@
   padding: 9px 12px;
   border-radius: 10px;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.5;
   background: var(--bot-soft);
-  color: var(--bot-text);
+  color: var(--bot-bot-text);
+  text-align: justify;
+  white-space: pre-line;
 }
 
 .bot-msg.user {
   align-self: flex-end;
   background: var(--bot-bg);
+  color: var(--bot-text);
+  text-align: left;
+}
+
+.bot-highlight {
+  color: var(--bot-highlight);
+  font-weight: 700;
 }
 
 .school-bot-chips {
@@ -93,6 +106,7 @@
 .school-bot-chips button {
   border: 1px solid var(--bot-border);
   background: #fff;
+  color: var(--bot-text);
   border-radius: 999px;
   padding: 5px 10px;
   font-size: 12px;
@@ -109,12 +123,15 @@
   border: 0;
   padding: 10px 12px;
   font-size: 14px;
+  color: var(--bot-text);
+  background: var(--bot-surface);
   outline: none;
 }
 
 .school-bot-form button {
   border: 0;
   background: var(--bot-accent);
+  color: #102010;
   padding: 0 14px;
   font-weight: 600;
   cursor: pointer;
@@ -125,22 +142,4 @@
   .school-bot-panel {
     display: none !important;
   }
-}
-
-.school-bot-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 74px;
-  z-index: 2147483000;
-  isolation: isolate;
-}
-
-.school-bot-panel {
-  position: fixed;
-  right: 20px;
-  bottom: 126px;
-  width: min(360px, calc(100vw - 32px));
-  max-height: min(460px, calc(100vh - 150px));
-  z-index: 2147483000;
-  isolation: isolate;
 }
