@@ -126,3 +126,21 @@
     display: none !important;
   }
 }
+
+.school-bot-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 74px;
+  z-index: 2147483000;
+  isolation: isolate;
+}
+
+.school-bot-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 126px;
+  width: min(360px, calc(100vw - 32px));
+  max-height: min(460px, calc(100vh - 150px));
+  z-index: 2147483000;
+  isolation: isolate;
+}
